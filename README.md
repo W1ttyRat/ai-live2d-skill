@@ -34,6 +34,23 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 
 To resume later, tell Claude "continue from the last session"; it reads `manifest.json` to see where it stopped.
 
+## What you can do with the finished model
+
+The export is a plain `.moc3` plus texture atlas, which any Live2D runtime can load. Typical uses:
+
+- **Desktop pet:** an always-on-top window that shows the model, for example built with the Cubism SDK for Web, Unity or
+  Native. The standing model is the base; the optional walk and seated models let it move around or perch.
+- **App or game mascot:** an animated character in your own app, website or game through the Cubism SDK.
+- **Avatar:** a VTuber-style avatar in tools that load Live2D models. Eyes, mouth, head angles and breathing are
+  already parameters, so face tracking can drive them (the free edition's 30-parameter cap limits how rich the rig is).
+- **Further work:** open the `.cmo3` in Cubism Editor to add parameters, physics and motions, or upgrade to PRO to pass
+  the free edition's caps.
+
+The skill stops at the exported model. Wiring it into a pet window or app is a separate job, and you map the model's
+parameter ids in that app. Live2D's licence applies when you ship: free commercial use covers general users and small
+businesses (under 10 million yen in yearly sales), larger organisations need PRO, and publishing content that embeds the
+Cubism SDK needs a separate publication agreement. Confirm current terms on live2d.com before releasing anything.
+
 ## The skill uses your computer
 
 Parts of the pipeline are done by Claude operating your machine, not just writing files:
