@@ -45,8 +45,8 @@ before you send each part prompt. Never claim a reference was attached without s
 
 ## Loop per image
 1. Open the tool, new chat, attach the reference if any, paste the prompt, send.
-2. Wait for the image (poll with `get_page_text` or a screenshot; images take up to a minute or two).
-3. Take a screenshot of the result and **show it to the user** with the prompt used. Do not download yet.
+2. Wait for the image (poll with `get_page_text` or `find`, not screenshots; images take up to a minute or two).
+3. At the checkpoint only, **show the results to the user** (one contact sheet) with the prompts used. Do not download yet.
 4. On a checkpoint approval, ask permission to download, naming the files you will save and the folder
    (`art-src/ai/` in the project folder). Downloads are an explicit-permission action; one yes per batch is enough.
 5. Use the tool's "download full size" control, pick the file that is new after the click (Gemini names files
@@ -60,4 +60,8 @@ before you send each part prompt. Never claim a reference was attached without s
    side by side. User approves or lists which to redo. Bad parts cost layer and rig time later.
 3. **Layer preview:** after splitting, show `composite_preview.py` output with and without front layers. User approves
    before Krita and Cubism work starts.
-Between checkpoints keep chat short: one line per step, and a screenshot only when something changed.
+Between checkpoints stay silent: no per-step messages, no screenshots of uploads, typing or waiting. Verify the
+reference thumbnail with one zoomed, low-scale screenshot. Generate all part images first, then open each result once
+and build a single contact sheet for checkpoint 2 (save the page images, or screenshot the chat once per image, then
+combine with Pillow). Details: `token-budget.md`. This phase ends at checkpoint 2: save the manifest and suggest a new
+session for layers.

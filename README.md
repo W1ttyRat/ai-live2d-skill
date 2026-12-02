@@ -10,7 +10,7 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 ## What is in this repo
 
 - `ai-live2d-pet/SKILL.md`: entry point and principles
-- `ai-live2d-pet/references/`: art prompts, layer splitting, Krita, Cubism rigging, export and licensing, drive mode, landscape
+- `ai-live2d-pet/references/`: art prompts, layer splitting, Krita, Cubism rigging, export and licensing, drive mode, landscape, token budget
 - `ai-live2d-pet/scripts/`: key background, write .ora, composite preview, moc3 audit (Python, Pillow, numpy, scipy)
 - `ai-live2d-pet/evals/`: test cases (`claude plugin eval .` from the skill folder)
 - `kohaku/`: the example project (manifest and the per-character split script; art, rig and export files stay local)
@@ -33,6 +33,10 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
    Check Live2D's licence terms before shipping a model.
 
 To resume later, tell Claude "continue from the last session"; it reads `manifest.json` to see where it stopped.
+
+To keep token use low, work in one session per phase (art, then layers and Krita, then rigging, then export). The skill
+saves its progress and a `next` step in the manifest at each phase end and tells you when to start a fresh session.
+It also stays quiet between checkpoints and takes few screenshots (see `ai-live2d-pet/references/token-budget.md`).
 
 ## Example: the prompt that made Kohaku
 

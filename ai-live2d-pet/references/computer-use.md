@@ -15,7 +15,8 @@ Only use when the user chose drive mode. Prefer shell commands for anything that
 - Coordinates from old notes assume a maximised 1389x868 frame; re-screenshot, do not trust remembered pixels.
 - Box-drag and key-point operations are fragile: select another part first, then the warp, then drag; verify by reopening
   the key. See the traps in `cubism-rigging.md`.
-- Do one parameter at a time and screenshot to confirm before the next.
+- Do one parameter at a time, but verify once per parameter, not per click. Batch the clicks and keys, then take one
+  zoomed or low-scale screenshot (see `token-budget.md`). No narration between actions.
 - Do not click "Replace"/delete prompts blindly; read what they say.
 - Never enter licence keys or account credentials; the user signs in and starts any trial.
 

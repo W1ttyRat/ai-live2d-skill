@@ -18,6 +18,13 @@ character sheet (AI, flat key background)
 Read only the reference for the stage you are in. Start with `references/landscape.md` if the user asks what
 tools exist or whether to do this by hand at all.
 
+## Token discipline (always on, details in `references/token-budget.md`)
+- **Quiet:** no step-by-step narration. Speak only at checkpoints, blockers, permission asks and phase ends.
+- **Few screenshots:** batch actions, verify once per group, prefer text reads, use zoom or low scale. Show the user
+  images only at checkpoints, as one contact sheet.
+- **One session per phase:** art, then layers/Krita, then rig, then export. At each phase end save `stage`, `notes` and
+  `next` in the manifest and tell the user to start a new session and resume from the manifest.
+
 ## End-to-end flow (when the user gives just an idea)
 1. Create the project folder and `manifest.json` (`scripts/init_project.py`, `references/project-state.md`). On a
    returning session read the manifest and continue from its `stage`.
@@ -27,7 +34,8 @@ tools exist or whether to do this by hand at all.
 3. **Checkpoint 1, sheet:** show candidates, the user picks one. **Checkpoint 2, parts:** show the part images, the user
    approves or lists redos. Ask permission before each download batch.
 4. Key and split into layers, write the `.ora`, **Checkpoint 3, layer preview:** show it, the user approves.
-5. Krita to `.psd`, then Cubism rigging and export (guide or drive mode). Confirm each rig stage with a screenshot.
+5. Krita to `.psd`, then Cubism rigging and export (guide or drive mode). Verify a rig stage with one cheap check
+   (zoomed or low-scale screenshot), not one per click.
 Never mark a checkpoint done without the user's own approval, and never go past one on your own.
 
 ## First, settle these with the user (one short question each, skip what is already known)

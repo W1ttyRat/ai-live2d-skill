@@ -30,8 +30,11 @@ from `stage`.
   "stage": "sheet",
   "images": [{"file": "art-src/ai/sheet-1.jpg", "kind": "sheet", "approved": true, "prompt": "...", "notes": ""}],
   "checkpoints": {"sheet": false, "parts": false, "layers": false},
-  "rig": {"parameters": 0, "meshes": 0, "deformers": 0}
+  "rig": {"parameters": 0, "meshes": 0, "deformers": 0},
+  "notes": "pivots in PSD px, mesh settings, traps hit, deformer decisions",
+  "next": "one concrete sentence for the next session"
 }
 ```
+End each phase in its own session (`token-budget.md`): write `notes` and `next` so the next session needs nothing else.
 `stage` is one of: `idea, sheet, parts, split, krita, rig, export, done`. Set a checkpoint to true only after
 the user's own approval message.

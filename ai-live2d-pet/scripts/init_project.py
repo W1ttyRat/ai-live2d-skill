@@ -23,7 +23,7 @@ def main() -> None:
         "name": a.name, "idea": "", "originality_confirmed": False, "browser": a.browser, "image_tool": a.tool,
         "mode": "guide", "cubism_edition": "free", "models": ["stand"], "key_colour": "magenta", "stage": "idea",
         "images": [], "checkpoints": {"sheet": False, "parts": False, "layers": False},
-        "rig": {"parameters": 0, "meshes": 0, "deformers": 0},
+        "rig": {"parameters": 0, "meshes": 0, "deformers": 0}, "notes": "", "next": "",
     }, indent=2), encoding="utf-8")
     gi = root / ".gitignore"
     if not gi.exists():
