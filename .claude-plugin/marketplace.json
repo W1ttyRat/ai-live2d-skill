@@ -1,0 +1,12 @@
+{
+  "name": "ai-live2d-skill",
+  "description": "Claude skill for taking AI-generated characters to rigged Live2D models.",
+  "owner": { "name": "Tanel Metshein" },
+  "plugins": [
+    {
+      "name": "ai-live2d-pet",
+      "source": "./",
+      "description": "Turn an AI-generated character into a rigged Live2D model (.moc3 + textures) for desktop pets and avatars."
+    }
+  ]
+}

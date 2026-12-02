@@ -17,7 +17,7 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 
 ## How to use the skill
 
-1. Install: copy the `ai-live2d-pet/` folder into `.claude/skills/` in your project (or `~/.claude/skills/` for all projects).
+1. Install: run `/plugin marketplace add W1ttyRat/ai-live2d-skill` then `/plugin install ai-live2d-pet --marketplace W1ttyRat/ai-live2d-skill`, or copy the `ai-live2d-pet/` folder into `.claude/skills/` in your project (or `~/.claude/skills/` for all projects).
 2. Install the tools: Python 3 with `pillow numpy scipy`, [Krita](https://krita.org) and
    [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/) (the Free edition works, with its limits).
 3. Start Claude Code in the project and ask it to use the skill, with a short description of your character

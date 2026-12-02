@@ -1,0 +1,9 @@
+{
+  "name": "ai-live2d-pet",
+  "description": "Turn an AI-generated character into a rigged Live2D model (.moc3 + textures) for desktop pets and avatars.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": { "name": "Tanel Metshein" },
+  "repository": "https://github.com/W1ttyRat/ai-live2d-skill",
+  "skills": ["./ai-live2d-pet"]
+}
