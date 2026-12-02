@@ -1,0 +1,5 @@
+﻿schema_version: "1.1"
+name: sheet-prompts-new-character
+expected_outcome: |
+  Prompts for a sheet and separate hard parts, flat key colour avoiding the character colours, rig-friendly pose rules, tool tips, an originality rule, and pre-split checks.
+

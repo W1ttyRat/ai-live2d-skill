@@ -1,0 +1,74 @@
+---
+name: ai-live2d-pet
+description: Turn an original, AI-generated character into a rigged Live2D model (.moc3 + textures) for a desktop pet, VTuber-style avatar or app mascot, using only AI art plus Krita and Live2D Cubism Editor. Covers the whole pipeline - prompting image generators for a clean flat-background character sheet, splitting it into named layers with hidden parts filled in, layered .ora/.psd via Krita, Cubism meshing, deformers, parameters, standing/walk/sit models, and runtime export. Use this whenever the user mentions Live2D, Cubism, moc3, rigging a 2D character, desktop pet or mascot art, turning a generated character into layers, PSD layer splitting for animation, or making an animated character without hiring an artist, even if they do not name Live2D explicitly.
+---
+
+# AI art to Live2D desktop pet
+
+Pipeline, proven on three original characters (stand, walk and seated models each):
+
+```
+character sheet (AI, flat key background)
+  -> keyed + split into named layers, hidden parts filled   (scripts/, references/layer-split.md)
+  -> .ora with groups -> Krita Save As .psd                 (references/krita-psd.md)
+  -> Cubism: mesh, deformers, parameters, keys              (references/cubism-rigging.md)
+  -> Export For Runtime moc3 + texture atlas                (references/export-runtime.md)
+```
+
+Read only the reference for the stage you are in. Start with `references/landscape.md` if the user asks what
+tools exist or whether to do this by hand at all.
+
+## End-to-end flow (when the user gives just an idea)
+1. Create the project folder and `manifest.json` (`scripts/init_project.py`, `references/project-state.md`). On a
+   returning session read the manifest and continue from its `stage`.
+2. Turn the idea into prompts, run them in Gemini or ChatGPT through a browser (`references/browser-generation.md`).
+   Default browser: Claude in Chrome (it can upload the sheet as a reference). The built-in pane cannot upload files,
+   so it is only a fallback.
+3. **Checkpoint 1, sheet:** show candidates, the user picks one. **Checkpoint 2, parts:** show the part images, the user
+   approves or lists redos. Ask permission before each download batch.
+4. Key and split into layers, write the `.ora`, **Checkpoint 3, layer preview:** show it, the user approves.
+5. Krita to `.psd`, then Cubism rigging and export (guide or drive mode). Confirm each rig stage with a screenshot.
+Never mark a checkpoint done without the user's own approval, and never go past one on your own.
+
+## First, settle these with the user (one short question each, skip what is already known)
+1. **Originality.** Only original characters. Never put an existing character, artist, game or app name in a prompt
+   and never reuse parts of Live2D sample models. Say so once; it is the reason the user chose AI art.
+2. **Mode.** *Guide mode* (default): you prepare files, scripts and exact steps, the user clicks in Cubism. *Drive
+   mode*: you operate Krita and Cubism through computer control (`references/computer-use.md`). Offer both; drive
+   mode is slower and fragile, so recommend it only for repetitive GUI steps.
+3. **Cubism edition.** FREE has hard caps (see `export-runtime.md`); PRO has none but is a paid or trial license.
+   Plan the layer count and parameters around the edition before painting anything.
+4. **Which models.** A front-facing standing model is the base. Walk and seated models are optional extras for
+   a pet that moves around or perches; each is a separate, simpler rig.
+5. **Image tool and account.** Gemini, ChatGPT or other. Do not upload the user's art to a new service (hosted
+   demos included) without asking.
+
+## Principles that save the most time
+- **Art quality decides everything downstream.** A calm front pose, thick clean outline, flat cel shading, arms and
+  hair clear of the torso, no glow or glitch effects, one flat key-coloured background. Rigging cannot fix a busy
+  silhouette; regenerate instead.
+- **Ask the image model for parts, not just a sheet.** Hidden areas (face under bangs, eye whites, mouth interior,
+  hands, neck behind collar) are the weak point. Request them as separate images with identical framing.
+- **Re-measure every character.** Crop boxes, regions and pivot coordinates never transfer between characters.
+- **Keep layer names stable** (list in `layer-split.md`); the rigging notes and helper scripts rely on them.
+- **Verify before importing into Cubism**: composite layers over a coloured background, with and without the
+  front layers, and compare against the sheet. Cheap here, expensive after meshing.
+- **Rig the minimum that reads well first** (head angle, blink, mouth open, breath), then add. Every extra
+  parameter costs hand-keying time.
+- **Back up the hand-made files** (`.cmo3`, `.psd`, source art). A rig cannot be regenerated from the sheet.
+
+## Bundled scripts (Python, needs Pillow, numpy, scipy; run with `python -I`)
+- `scripts/init_project.py`: create the character folder, `.gitignore` and starting `manifest.json`.
+- `scripts/key_background.py`: flat magenta or green key to transparent PNG, with despeckle and fringe strip.
+- `scripts/write_ora.py`: folder of full-canvas layer PNGs + a small JSON order/groups file -> `.ora`.
+- `scripts/composite_preview.py`: composite layers over a chosen colour to check a split.
+- `scripts/audit_moc3.py`: print parts, deformers, meshes and parameters of exported `.moc3` files and flag FREE caps
+  (moc3 version 3 only).
+
+The per-character *split script* (masks, `take(name, mask)`, hidden-part fills) is character-specific. Write it
+fresh each time following `layer-split.md`; do not copy another character's numbers.
+
+## When something fails
+Check the "traps" sections at the end of `cubism-rigging.md`, `computer-use.md` and `art-generation.md` first;
+most failures seen so far (Gemini refusals, wrong parent deformers, moc3 version rejected by the runtime,
+opacity field stuck grey, second Cubism instance) are listed there with the fix.

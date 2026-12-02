@@ -1,0 +1,5 @@
+﻿schema_version: "1.1"
+name: layer-plan-halo-character
+expected_outcome: |
+  A layer split plan with named layers including halo, tails and sleeves, hidden-part fills, groups, left/right convention, .ora to Krita to PSD, and verification before Cubism import.
+

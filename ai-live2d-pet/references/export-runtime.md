@@ -1,0 +1,29 @@
+# Export and licensing
+
+## Cubism edition limits (observed on Editor 5.3 FREE; re-check on live2d.com)
+- Max 2 parameters per object, 1 texture (2048x2048), 30 parameters, 100 meshes, 50 deformers. Start with
+  "Start as FREE version". Past the caps the file cannot be saved or exported. Typical finished stand model: 28 meshes,
+  25 deformers, 27 parameters; walk and seated models are far smaller.
+- PRO has no such caps; there is a time-limited trial (the user starts it; confirm it was not used before) and
+  paid months. Edits past the caps need PRO, files exported during a licence stay usable.
+- Licence: FREE commercial use is limited to general users and small businesses (sales under 10 million yen per year);
+  larger organisations need PRO. Trial use is for evaluation, not commercial. Publishing content that embeds the
+  Cubism SDK runtime needs a separate publication agreement and payment. Confirm current terms before shipping.
+- Never copy parts from Live2D sample models.
+
+## Export
+1. Texture Atlas > Edit, new 2048x2048, Automatic layout (before the first export).
+2. File > Export For Runtime > moc3, **Export Version = SDK 4.0 / Cubism 4.0**. The 5.3 default writes moc3 v6 which a
+   Core 5.1.0 runtime rejects ("Core unsupport later than moc3 ver 5"). Use the oldest version your runtime accepts.
+   Confirm overwrite prompts. Cubism opens Explorer after each export.
+3. Copy `<name>.moc3` and `<name>.2048/texture_00.png` into the app's model folder (walk and seated models: use
+   hyphenated names, e.g. `mychar-walk.moc3`).
+4. `python -I scripts/audit_moc3.py path/to/model.moc3` to check counts and parameter ids (v3 files only).
+5. Texture clean-up: stray pixels at the atlas edge or overlapping layers show as specks at runtime. Clear them by
+   hand-listed boxes in atlas pixels, only on that model's atlas, and recheck after any layout change.
+6. Physics (`physics3.json`) is authored in the editor; confirm the runtime reads it before spending time on it.
+
+## Pet-runtime handoff (out of scope)
+The result is a plain `.moc3` + textures that any Live2D runtime loads. Wiring a model into an always-on-top pet
+window is a separate topic; define the app's own manifest (names of the stand/walk/sit models, parameter id mapping
+such as `ParamMouthForm` -> the model's id, seat height for the seated model).
