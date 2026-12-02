@@ -1,0 +1,7 @@
+art-src/
+rig/
+export/
+*.psd
+*.cmo3
+*.ora
+.env

@@ -5,7 +5,7 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 
 ![Kohaku, the example model made with this skill](docs/kohaku-model.png)
 
-*Kohaku, a nine-tailed fox spirit girl, made end to end with this skill (standing model, Cubism Free edition).*
+*Kohaku, a nine-tailed fox spirit girl, made end to end with this skill (standing model, Cubism Free edition; picture rendered from the final layers at the default pose).*
 
 ## What is in this repo
 
@@ -13,6 +13,7 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 - `ai-live2d-pet/references/`: art prompts, layer splitting, Krita, Cubism rigging, export and licensing, drive mode, landscape
 - `ai-live2d-pet/scripts/`: key background, write .ora, composite preview, moc3 audit (Python, Pillow, numpy, scipy)
 - `ai-live2d-pet/evals/`: test cases (`claude plugin eval .` from the skill folder)
+- `kohaku/`: the example project (manifest and the per-character split script; art, rig and export files stay local)
 
 ## How to use the skill
 

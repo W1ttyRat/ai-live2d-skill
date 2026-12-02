@@ -1,0 +1,112 @@
+{
+  "name": "Kohaku",
+  "idea": "original cheerful nine-tailed fox spirit girl, fluffy ears and tails, short oversized cream hoodie, small bell charm, warm pastel palette",
+  "originality_confirmed": true,
+  "browser": "chrome",
+  "image_tool": "gemini",
+  "mode": "drive",
+  "cubism_edition": "free",
+  "models": [
+    "stand"
+  ],
+  "key_colour": "magenta",
+  "stage": "export",
+  "images": [
+    {
+      "file": "art-src/ai/sheet-1.jpg",
+      "kind": "sheet",
+      "approved": true,
+      "prompt": "older (about 20) nine-tailed fox girl, cream hoodie, gold bell, front view, magenta bg",
+      "notes": "approved by user; lowest tails touch legs, sleeves close to torso"
+    },
+    {
+      "file": "art-src/ai/head-open-eyes.jpg",
+      "kind": "part",
+      "approved": true,
+      "prompt": "see session",
+      "notes": "clean"
+    },
+    {
+      "file": "art-src/ai/head-open-mouth.jpg",
+      "kind": "part",
+      "approved": true,
+      "prompt": "see session",
+      "notes": "clean"
+    },
+    {
+      "file": "art-src/ai/head-closed-eyes.jpg",
+      "kind": "part",
+      "approved": true,
+      "prompt": "see session",
+      "notes": "clean"
+    },
+    {
+      "file": "art-src/ai/hair-back.jpg",
+      "kind": "part",
+      "approved": true,
+      "prompt": "see session",
+      "notes": "clean"
+    },
+    {
+      "file": "art-src/ai/arm.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "see session",
+      "notes": "download has stray pink tail/glow shapes around it, preview was clean | strays removed in art-src/layers/clean/"
+    },
+    {
+      "file": "art-src/ai/tail.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "see session",
+      "notes": "download has a small stray pink tail fragment on the left, preview was clean | strays removed in art-src/layers/clean/"
+    },
+    {
+      "file": "art-src/ai/hair-front.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "see session",
+      "notes": "download has stray ear tip on top and legs/shoes at bottom, preview was clean | strays removed in art-src/layers/clean/"
+    }
+  ],
+  "checkpoints": {
+    "sheet": true,
+    "parts": false,
+    "layers": true
+  },
+  "rig": {
+    "parameters": 10,
+    "meshes": 18,
+    "deformers": 17
+  },
+  "layers": {
+    "file": "art-src/layers/kohaku.ora",
+    "order": [
+      "tail_R",
+      "tail_L",
+      "hair_back",
+      "legs_R",
+      "legs_L",
+      "shoes",
+      "shorts",
+      "hoodie",
+      "arm_R",
+      "arm_L",
+      "face_base",
+      "face",
+      "ear_R",
+      "ear_L",
+      "lid_R",
+      "lid_L",
+      "mouth_open",
+      "hair_front"
+    ],
+    "note": "tail_R/arm_R/legs_R/ear_R/lid_R are image-left (character right); Cubism L = image right",
+    "known_issues": [
+      "face from AI part differs slightly from sheet face",
+      "right-cheek seam near hair",
+      "hidden under-hair areas only from AI face part"
+    ]
+  },
+  "psd": "rig/kohaku_v1.psd"
+}
