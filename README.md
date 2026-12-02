@@ -3,9 +3,13 @@
 A Claude skill that takes an original, AI-generated character to a rigged Live2D model (`.moc3` + textures) for
 desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 
-![Kohaku, the example model made with this skill](docs/kohaku-model.png)
+<img src="docs/kohaku-model.png" alt="Kohaku, the example model made with this skill" width="450">
 
 *Kohaku, a nine-tailed fox spirit girl, made end to end with this skill (standing model, Cubism Free edition; picture rendered from the final layers at the default pose).*
+
+![Kohaku animated: head turn, blink, breathing, hair sway and a smile](docs/kohaku-demo.gif)
+
+*The exported `.moc3` driven by parameters (head turn, blink, breathing, hair sway, smile), rendered with pixi-live2d-display.*
 
 ## What is in this repo
 
@@ -102,7 +106,7 @@ Follow-up messages used across the build: "make her a bit older", "Approve and d
 
 The approved character sheet (magenta key background, generated with Gemini):
 
-![Approved character sheet](docs/kohaku-sheet.jpg)
+<img src="docs/kohaku-sheet.jpg" alt="Approved character sheet" width="450">
 
 ## Kohaku run: model and token usage (before the token changes)
 
