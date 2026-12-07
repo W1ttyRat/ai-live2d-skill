@@ -1,6 +1,6 @@
 # Phase 0 result: psd2live 3.9.1
 
-Tested 2026-12-07 on the Volt v16 PSD (issue #2). Status: **proposed no-go, waiting for the author's approval.**
+Tested 2026-12-07 on the Volt v16 PSD (issue #2). Status: **go, decided by the author**, who judges the current model better than their earlier ones.
 
 ## Go criteria
 
@@ -8,7 +8,7 @@ Tested 2026-12-07 on the Volt v16 PSD (issue #2). Status: **proposed no-go, wait
 | --- | --- |
 | `.cmo3` opens, saves and reopens in Cubism 5.3 | Pass, after the input workarounds below |
 | `.moc3` loads in the target app | Pass. The SDK 4.0 file ran as the desktop pet in a copy of desktop-hub |
-| Blink, mouth, head angles, hair physics need less fixing than a hand rig | Not shown. Defects below, and no fix effort was measured |
+| Blink, mouth, head angles, hair physics need less fixing than a hand rig | Accepted on the author's judgement. Fix effort was not measured, and the defects below remain |
 
 ## Compared with the shipped Volt hand rig (SDK 4.0 export, same loader and parameter values)
 
@@ -47,7 +47,7 @@ shipped hand rig also exceeds the parameter cap (44).
 `cmp_face.png`, `cmp_angles_app.png`, `cmp_angles_full.png`, `cmp_body.png`, `cmp_hair.png`, `cmp_40_vs_50.png`
 (top row hand rig, bottom row psd2live; in the last one top is 4.0, bottom is 5.0), `harness\`.
 
-## If revisited
+## Next steps
 
-Worth another look as a first draft for new characters on the PRO path if the blush, eyelid and head-angle fixes in
-Cubism prove quick. A re-export from psd2live overwrites such hand fixes.
+Use psd2live as the first draft on the PRO path, then fix blush, eyelids and head angles in Cubism. A re-export from
+psd2live overwrites such hand fixes.
