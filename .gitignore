@@ -6,3 +6,5 @@ evals/results/
 *.cmo3
 *.psd
 .env
+ai-live2d-pet.zip
+listing/

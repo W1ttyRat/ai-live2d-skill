@@ -56,3 +56,19 @@ viewer. <clip>. Identical scale and framing. No motion blur, no glitch effects. 
 
 ## Optional: layer decomposition tool
 See `landscape.md`. Use See-through output only as masks and underpaint. Ask before uploading art to a hosted demo.
+
+## Prompts for painted parts that worked (attach the sheet, green background)
+Replace the bracketed words; end each with "Nothing else in the frame, solid plain bright green background."
+- Face: "head and bust only, bangs lifted away so the whole forehead is visible, both eyes fully open with complete
+  irises and eye whites, mouth closed, flat even skin tone, no cast shadow".
+- Mouth: "same face, zoomed in, flat skin, mouth wide open in a happy smile showing teeth, tongue and dark interior".
+- Lids: "a 3 by 1 row of the same face: eyes fully open, half closed, fully closed with a curved lash line".
+- Back hair: "same character seen from directly behind, head and shoulders only, showing the full back of the hair".
+- Jacket fill: "only the [jacket] from the front with both arms removed, no head, shoulder seams and armholes open".
+- Thighs: "legs only" keeps cutting them off. Ask for the whole figure, head to boots, "dressed only in a plain grey
+  t-shirt and short shorts ending high on the thigh", with margin.
+- Hands: "three copies of the left arm stacked vertically, elbow to fingertips, pointing right, in the same [sleeve]:
+  closed fist, relaxed hand, pointing index finger".
+- Pose arm: "only the left arm, shoulder to fingertips, [pose]. The sleeve exactly as on the sheet: [width, cuff,
+  straps, trim]. Same arm length as on the sheet." Without the sleeve description the arm comes out too slim.
+  Raised arms with wide sleeves were refused repeatedly: reuse the pointing arm, rotated upward and mirrored.

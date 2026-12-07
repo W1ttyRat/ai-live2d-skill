@@ -17,11 +17,16 @@
    Core 5.1.0 runtime rejects ("Core unsupport later than moc3 ver 5"). Use the oldest version your runtime accepts.
    Confirm overwrite prompts. Cubism opens Explorer after each export.
 3. Copy `<name>.moc3` and `<name>.2048/texture_00.png` into the app's model folder (walk and seated models: use
-   hyphenated names, e.g. `mychar-walk.moc3`).
+   hyphenated names, e.g. `mychar-walk.moc3`),
+   plus `<name>.physics3.json` if the model has physics. Restart the app or dev server after swapping model files, a
+   reload can mix old and new.
 4. `python -I scripts/audit_moc3.py path/to/model.moc3` to check counts and parameter ids (v3 files only).
 5. Texture clean-up: stray pixels at the atlas edge or overlapping layers show as specks at runtime. Clear them by
    hand-listed boxes in atlas pixels, only on that model's atlas, and recheck after any layout change.
-6. Physics (`physics3.json`) is authored in the editor; confirm the runtime reads it before spending time on it.
+6. Physics (`physics3.json`) is authored in the editor; confirm the runtime loads it before spending time on it. The
+   app must then stop writing the physics output parameters (it overwrites the result) and must write the physics
+   inputs before the physics step. In `pixi-live2d-display`, physics runs before `beforeModelUpdate`, so values set
+   there arrive too late for it.
 
 ## Pet-runtime handoff (out of scope)
 The result is a plain `.moc3` + textures that any Live2D runtime loads. Wiring a model into an always-on-top pet

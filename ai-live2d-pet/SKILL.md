@@ -1,6 +1,6 @@
 ---
 name: ai-live2d-pet
-description: Turn an original, AI-generated character into a rigged Live2D model (.moc3 + textures) for a desktop pet, VTuber-style avatar or app mascot, using only AI art plus Krita and Live2D Cubism Editor. Covers the whole pipeline - prompting image generators for a clean flat-background character sheet, splitting it into named layers with hidden parts filled in, layered .ora/.psd via Krita, Cubism meshing, deformers, parameters, standing/walk/sit models, and runtime export. Use this whenever the user mentions Live2D, Cubism, moc3, rigging a 2D character, desktop pet or mascot art, turning a generated character into layers, PSD layer splitting for animation, or making an animated character without hiring an artist, even if they do not name Live2D explicitly.
+description: Turn an original, AI-generated character into a rigged Live2D model (.moc3 + textures) for a desktop pet, VTuber-style avatar or app mascot, using only AI art and Live2D Cubism Editor (Krita optional). Covers the whole pipeline - prompting image generators for a clean flat-background character sheet, splitting it into named layers with hidden parts filled in, layered .ora/.psd (script or Krita), Cubism meshing, deformers, parameters, standing/walk/sit models, and runtime export. Use this whenever the user mentions Live2D, Cubism, moc3, rigging a 2D character, desktop pet or mascot art, turning a generated character into layers, PSD layer splitting for animation, or making an animated character without hiring an artist, even if they do not name Live2D explicitly.
 ---
 
 # AI art to Live2D desktop pet
@@ -10,7 +10,7 @@ Pipeline, proven on three original characters (stand, walk and seated models eac
 ```
 character sheet (AI, flat key background)
   -> keyed + split into named layers, hidden parts filled   (scripts/, references/layer-split.md)
-  -> .ora with groups -> Krita Save As .psd                 (references/krita-psd.md)
+  -> .ora with groups -> .psd (export_psd.py or Krita)      (references/krita-psd.md)
   -> Cubism: mesh, deformers, parameters, keys              (references/cubism-rigging.md)
   -> Export For Runtime moc3 + texture atlas                (references/export-runtime.md)
 ```
@@ -33,8 +33,8 @@ tools exist or whether to do this by hand at all.
    so it is only a fallback.
 3. **Checkpoint 1, sheet:** show candidates, the user picks one. **Checkpoint 2, parts:** show the part images, the user
    approves or lists redos. Ask permission before each download batch.
-4. Key and split into layers, write the `.ora`, **Checkpoint 3, layer preview:** show it, the user approves.
-5. Krita to `.psd`, then Cubism rigging and export (guide or drive mode). Verify a rig stage with one cheap check
+4. Key and split into layers (paint hidden areas from part images), write the `.ora`, **Checkpoint 3, layer preview:** show it, the user approves.
+5. Export the `.psd`, then Cubism rigging and export (guide or drive mode). Verify a rig stage with one cheap check
    (zoomed or low-scale screenshot), not one per click.
 Never mark a checkpoint done without the user's own approval, and never go past one on your own.
 
@@ -57,6 +57,11 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   silhouette; regenerate instead.
 - **Ask the image model for parts, not just a sheet.** Hidden areas (face under bangs, eye whites, mouth interior,
   hands, neck behind collar) are the weak point. Request them as separate images with identical framing.
+- **Paint gestures, do not rotate flat arms.** Rotating arm layers at shoulder and elbow does not read as a gesture.
+  Generate a separate painted arm per pose and crossfade to it (`cubism-rigging.md`).
+  Each one costs a parameter: FREE has about 3 to spare past the standard 27, so more gestures need PRO.
+- **Judge at the size it will be shown.** Small brow bends and eye smiles vanish on a mascot; check in the target app,
+  not only in the Editor, before keying more subtle shapes.
 - **Re-measure every character.** Crop boxes, regions and pivot coordinates never transfer between characters.
 - **Keep layer names stable** (list in `layer-split.md`); the rigging notes and helper scripts rely on them.
 - **Verify before importing into Cubism**: composite layers over a coloured background, with and without the
@@ -69,6 +74,9 @@ Never mark a checkpoint done without the user's own approval, and never go past 
 - `scripts/init_project.py`: create the character folder, `.gitignore` and starting `manifest.json`.
 - `scripts/key_background.py`: flat magenta or green key to transparent PNG, with despeckle and fringe strip.
 - `scripts/write_ora.py`: folder of full-canvas layer PNGs + a small JSON order/groups file -> `.ora`.
+- `scripts/export_psd.py`: `.ora` -> layered 8-bit PSD with groups, faint edge halos cleaned (needs psd-tools).
+- `scripts/check_psd.py`: validate a PSD before Cubism import: depth, mode, duplicate or empty layers, masks, halos
+  (needs psd-tools).
 - `scripts/composite_preview.py`: composite layers over a chosen colour to check a split.
 - `scripts/audit_moc3.py`: print parts, deformers, meshes and parameters of exported `.moc3` files and flag FREE caps
   (moc3 version 3 only).

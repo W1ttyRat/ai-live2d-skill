@@ -1,7 +1,7 @@
 # ai-live2d-skill
 
 A Claude skill that takes an original, AI-generated character to a rigged Live2D model (`.moc3` + textures) for
-desktop pets and avatars, using only AI art, Krita and Cubism Editor.
+desktop pets and avatars, using only AI art and Cubism Editor (Krita optional).
 
 <img src="docs/kohaku-model.png" alt="Kohaku, the example model made with this skill" width="450">
 
@@ -15,14 +15,14 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 
 - `ai-live2d-pet/SKILL.md`: entry point and principles
 - `ai-live2d-pet/references/`: art prompts, layer splitting, Krita, Cubism rigging, export and licensing, drive mode, landscape, token budget
-- `ai-live2d-pet/scripts/`: key background, write .ora, composite preview, moc3 audit (Python, Pillow, numpy, scipy)
+- `ai-live2d-pet/scripts/`: key background, write .ora, export and check .psd, composite preview, moc3 audit (Python, Pillow, numpy, scipy; psd-tools for .psd)
 - `ai-live2d-pet/evals/`: test cases (`claude plugin eval .` from the skill folder)
 - `kohaku/`: the example project (manifest and the per-character split script; art, rig and export files stay local)
 
 ## How to use the skill
 
 1. Install: run `/plugin marketplace add W1ttyRat/ai-live2d-skill` then `/plugin install ai-live2d-pet --marketplace W1ttyRat/ai-live2d-skill`, or copy the `ai-live2d-pet/` folder into `.claude/skills/` in your project (or `~/.claude/skills/` for all projects).
-2. Install the tools: Python 3 with `pillow numpy scipy`, [Krita](https://krita.org) and
+2. Install the tools: Python 3 with `pillow numpy scipy psd-tools`, optionally [Krita](https://krita.org), and
    [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/) (the Free edition works, with its limits).
 3. Start Claude Code in the project and ask it to use the skill, with a short description of your character
    (see the example prompt below). It creates a project folder with a `manifest.json` that tracks progress.
@@ -30,7 +30,7 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
    and shows it to you before downloading anything. Ask for changes ("make her a bit older") until you like it,
    then say "Approve and download".
 5. Claude generates the hidden parts (head states, back hair, arms, tails), keys out the background, splits the art
-   into named layers and writes a layered `.psd`/`.ora` for Krita and Cubism.
+   into named layers and writes a layered `.ora` and `.psd` for Cubism.
 6. In Cubism Editor, Claude can either guide you step by step or drive the app itself (say "Switch to drive mode").
    It builds meshes, deformers and parameters (eyes, mouth, head and body angles, breathing, tail sway).
 7. Export the runtime files (`.moc3`, `.model3.json`, texture atlas) and load them in your desktop pet or app.
