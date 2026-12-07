@@ -61,9 +61,9 @@ Each ends with a user checkpoint.
 | 1 | Quality harness: script that renders each parameter at min and max, plus head X/Y/Z and body combinations, into one contact sheet. First choose the renderer (Cubism Core in a headless browser, the target app, or psd2live) | Shows defects that were listed by hand for one existing model before the run |
 | 2 | Image source: ask where to generate, support web tools, a local AI and user-supplied images; define how a local AI is called and update `init_project.py`, which accepts only `gemini` and `chatgpt`. Image input: accept a user's picture, check it is usable (pose, resolution; ask the user to confirm the rights), redraw to a rig-ready sheet | One image-based character reaches an approved layer preview; a local AI produces one sheet |
 | 3 | Splitting: reusable helpers for keying, alignment, colour match and hidden-part fill | A new character needs only measurements, not a new script from scratch |
-| 4 | PRO rigging path from phase 0 result, with a fixed polish checklist; then the reduced FREE variant | One new PRO character passes the quality bar; one FREE model stays within the caps |
+| 4 | PRO rigging path from phase 0 result, with a fixed polish checklist; then the reduced FREE variant | One new PRO character passes the quality bar; one FREE model passes the quality bar as far as the caps allow |
 | 5 | Optional upgrades: local GPU part generation and decomposition | Each shows a visible gain, else dropped |
-| 6 | Release: update skill, evals, README, licence notes | A fresh user finishes a model from text and one from an image |
+| 6 | Release: update skill, evals, README, licence notes; decide the default Cubism edition (`init_project.py` sets `free`) | A fresh user finishes a model from text and one from an image |
 
 ### Phase 0 details
 - Input: the latest Volt PSD (painted split). Kohaku's older split is too simple to judge the tool.
@@ -90,7 +90,7 @@ user which kind of request it is, checks the edition caps and lists what it need
 desktop-hub drives most movement from code, so it needs motion file playback before step A is useful there.
 
 ## Constraints and risks
-- PRO work needs an active licence or trial. The author's trial ends about mid January 2027; check Live2D's price and
+- PRO work needs an active licence or trial. Trial use is for evaluation, not commercial use. The author's trial ends about mid January 2027; check Live2D's price and
   terms before relying on a paid licence.
 - The FREE caps limit the basic tier's quality.
 - A generated `.cmo3` may not survive a save and reopen in Cubism. Phase 0 must test it.

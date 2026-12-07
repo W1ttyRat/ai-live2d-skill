@@ -15,7 +15,7 @@ Tested 2026-12-07 on the Volt v16 PSD (issue #2). Status: **proposed no-go, wait
 | Area | psd2live |
 | --- | --- |
 | Blink | Closes, but leaves a dark diagonal line on each eyelid |
-| Mouth | Fixed in version 3: clean closed line, teeth and tongue. A Cubism export needs `patch_mouth_uv.py` afterwards, because Cubism takes the open mouth's texture coordinates from the closed shape. Frown while closed is only a flat line |
+| Mouth | Fixed in the third test export: clean closed line, teeth and tongue. A Cubism export needs `patch_mouth_uv.py` afterwards, because Cubism takes the open mouth's texture coordinates from the closed shape. Frown while closed is only a flat line |
 | Blush | Fixed by hand in Cubism: the unused `ParamCheek` blend shape was replaced with a normal parameter that keys blush opacity 0 to 100. A new psd2live export loses this |
 | Brows | Drawn heavier and over the bangs |
 | Head angles | Turns much further than the hand rig, with fragments near ribbons, pigtails and jaw at the app's limits (X 17, Y 14) and worse at 30 |
