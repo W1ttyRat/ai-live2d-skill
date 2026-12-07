@@ -21,6 +21,10 @@
    plus `<name>.physics3.json` if the model has physics. Restart the app or dev server after swapping model files, a
    reload can mix old and new.
 4. `python -I scripts/audit_moc3.py path/to/model.moc3` to check counts and parameter ids (v3 files only).
+   `python -I scripts/contact_sheet.py path/to/model.model3.json sheet.png` renders every parameter limit and the head
+   and body combinations into one PNG; read it for gaps, specks and doubled parts (`--crop 0.2,0,0.6,0.35` zooms on
+   the head). It needs Edge or Chrome, internet access and a `.model3.json`; these tiles are static. Add `--motion`
+   (needs Pillow) for an animated WebP with physics and motion files, and watch it for popping and fragments.
 5. Texture clean-up: stray pixels at the atlas edge or overlapping layers show as specks at runtime. Clear them by
    hand-listed boxes in atlas pixels, only on that model's atlas, and recheck after any layout change.
 6. Physics (`physics3.json`) is authored in the editor; confirm the runtime loads it before spending time on it. The
