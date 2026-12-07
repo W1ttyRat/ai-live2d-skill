@@ -44,3 +44,24 @@ Groups (become PSD groups, then Cubism parts): `P_Face, P_EyeL, P_EyeR, P_BrowL,
 `python -I scripts/write_ora.py layers.json out.ora` (see script header for the JSON). Then
 `python -I scripts/composite_preview.py out.ora --bg "#7f7f7f"` and compare with the sheet, also with front
 layers hidden (`--hide hair_front,face`). Fix before opening Krita.
+
+## 6. Painted hidden areas (instead of smears)
+Smears are fine for a first rig. For quality, replace them with part images (`art-generation.md`) and leave the
+segmentation of the visible sheet unchanged, so the character stays the same.
+- **Align** each piece to the sheet with an affine fit of hand-measured landmarks (iris centres, chin tip, mouth
+  centre; for legs: sock top, sole, knee width), read off 4-6x crops with a pixel grid. Re-measure per generation.
+- **Colour:** match generated pieces to the sheet per channel (mean and std) over the pixels visible in both. When the
+  generated design differs from the sheet, take only its tone and blend it with the flat fill.
+- **Key:** despill and borrow the 2 px edge colours from inside. If the background came out a muted green, key by
+  colour distance from it instead of `G - max(R,B)`.
+- **Face:** `face` is skin only; `eyewhite_*` and `iris_*` complete (inpaint the highlights out of the iris).
+- **Eyes per side:** `lash_open/half/closed_*` and `lid_half/closed_*`. All states stay visible in the file; the rig
+  fades them. **Mouth:** oversized `mouth_inside`, `mouth_cover_upper/lower` (skin copies of the face over it),
+  `mouth_lip_upper/lower`.
+- **Arms:** `upper_arm_*`, `forearm_*` (cut at the elbow with an overlap, about 25 px on one character), `hand_*` with
+  the wrist carried under the cuff. Painted pose arms are their own layers (`arm_wave_*`, `arm_think_*`,
+  `arm_point_*`), hidden in the composite; fit their length and sleeve width to the sheet arm or they look pasted on.
+- **Strands:** tails in 2 segments and front hair in 3 locks, 10-20 px overlap.
+- **Check composites** beyond the plain one: eyes open/half/closed and mouth open; arms out and in (what sleeve
+  overlaps uncover); legs with skirt and jacket hidden. Trim hair or cloth fill that only the arms hid, or it shows
+  when an arm is swapped out.

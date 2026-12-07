@@ -9,7 +9,7 @@ and tell the user to back the folder up.
   manifest.json
   art-src/ai/        approved generated images (sheet, parts)
   art-src/layers/    keyed and split full-canvas PNG layers, .ora, preview
-  rig/               .psd per iteration, .cmo3
+  rig/               .psd per iteration, .cmo3 (new name after each rigging block)
   export/            .moc3, texture_00.png
 ```
 

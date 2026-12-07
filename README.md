@@ -15,7 +15,7 @@ desktop pets and avatars, using only AI art, Krita and Cubism Editor.
 
 - `ai-live2d-pet/SKILL.md`: entry point and principles
 - `ai-live2d-pet/references/`: art prompts, layer splitting, Krita, Cubism rigging, export and licensing, drive mode, landscape, token budget
-- `ai-live2d-pet/scripts/`: key background, write .ora, composite preview, moc3 audit (Python, Pillow, numpy, scipy)
+- `ai-live2d-pet/scripts/`: key background, write .ora, export and check .psd, composite preview, moc3 audit (Python, Pillow, numpy, scipy; psd-tools for .psd)
 - `ai-live2d-pet/evals/`: test cases (`claude plugin eval .` from the skill folder)
 - `kohaku/`: the example project (manifest and the per-character split script; art, rig and export files stay local)
 

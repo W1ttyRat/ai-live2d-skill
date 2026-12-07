@@ -9,7 +9,7 @@ Finish a phase, save state, then tell the user to start a new session. Do not ca
 | Session | Covers | Ends at |
 | --- | --- | --- |
 | A. Art | idea, prompts, Gemini sheet and parts, downloads | checkpoint 2 approved, files in `art-src/ai/` |
-| B. Layers | key, split script, `.ora`, Krita `.psd` | checkpoint 3 approved, `.psd` saved |
+| B. Layers | key, split script, `.ora`, `.psd` | checkpoint 3 approved, `.psd` saved |
 | C. Rig | Cubism import, mesh, deformers, parameters | all planned parameters keyed |
 | D. Export | Export For Runtime, `audit_moc3.py`, test load | `.moc3` verified |
 

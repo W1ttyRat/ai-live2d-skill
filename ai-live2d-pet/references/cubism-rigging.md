@@ -54,3 +54,28 @@ Swing warp per leg. Head Tilt about +-6 deg at Angle Z +-30. Head Turn (Angle X/
 - Dragging the centre of an unselected warp moves the whole warp: box-select points.
 - "Add parameter" inserts after the selected row.
 - Plan every parameter beyond the standard 27 against the edition cap before adding it (FREE: 30).
+
+## Richer standing rig (PRO, past the FREE caps)
+Proven on one character (about 40 parameters). Save under a new name after each block (`name_g1.cmo3`, `_g2`, ...).
+Keep the existing parameter IDs: the app writes them by name.
+- **Hierarchy:** Breath on top, then a Body Rotation (pivot at the belt) and Body Warp over torso, arms, neck and Face
+  Rotation. Legs and skirt stay outside so the feet stay planted.
+- **Eyelid:** keys 0 / 0.5 / 1 on EyeOpen, swap open, half and closed lash and lid meshes by opacity, and also squash
+  the eye warp about the eye centre (about 0.85 at 0.5, 0.7 at 0) so it deforms, not only fades. If a double lash
+  shows, narrow the crossfade (extra keys at 0.25 / 0.75).
+- **Mouth:** all mouth layers in one warp. Open: inside appears by 0.25, lower lip and cover move down, upper up a
+  little. Form -1/0/+1 moves the corners. Synthesize corners, then check the 3x3 grid and with the head turned.
+- **Body:** `ParamBodyAngleX` (twist), `Y` (lean), optional custom lean / weight shift.
+- **Arms:** a painted arm per gesture, one 0..1 parameter each (`ParamArmWaveL`, `ParamArmThinkL`, ...): its opacity
+  goes 0 to 100 while a warp over the resting arm goes 100 to 0. Key a forearm swing for a wave. The app should switch
+  quickly: during a crossfade both arms show ghosted.
+- **Expressions:** `ParamCheek` (blush), `ParamBrowLAngle/RAngle`, `ParamBrowLForm/RForm`, `ParamEyeLSmile/RSmile`,
+  custom `ParamTear`. Key only what the app will write; the rest never show.
+- **Physics:** outputs `ParamHairFront/Side/Back`, plus own parameters and chains for ribbons and coat if they should
+  swing; inputs Angle X/Z and Body Angle X/Z. Paint what is behind anything that now swings.
+
+## More traps
+- Tiny strokes (brows, lip lines) get empty meshes from auto mesh and degenerate warps. Mesh them by hand, move them
+  to a sound warp, Modeling > Edit Form > Revert to Original on each keyform, then redo the atlas Automatic layout.
+- Layers sharing a draw order with overlapping art (walk legs) can look wrong: give each its own draw order.
+- Eye warp names can end up crossed against layer sides and parameters: go by the layer name and verify with a wink.
