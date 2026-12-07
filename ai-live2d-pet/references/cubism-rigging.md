@@ -1,7 +1,7 @@
 # Cubism rigging recipe (standing model)
 
-Values are starting points from earlier characters; tune by eye. Editor 5.3 UI labels; the editor has no scripting API,
-so these steps are manual (guide mode) or driven by computer control (`computer-use.md`).
+Values are starting points from earlier characters; tune by eye. Editor 5.3 UI labels; the official external API cannot
+edit meshes, deformers or keys, so these steps are manual (guide mode) or driven by computer control (`computer-use.md`).
 
 ## Setup
 1. ctrl+o the PSD, "Create new model from PSD file". Select all, ArtMesh, Automatic mesh generation, outside interval

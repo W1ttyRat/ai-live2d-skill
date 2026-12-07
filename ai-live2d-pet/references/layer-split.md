@@ -29,6 +29,8 @@ Richer upgrade (needs PRO past the FREE caps): `upper_arm, forearm, hand` per si
 front in 3 locks plus `hair_side_L/R`, `hair_back` in 2, tails in 2 segments, `highlight`, `teeth`, `tongue`,
 `torso`, front/back jacket panels, skirt in 2 layers.
 
+The painted split (section 6) replaces some of these names with finer ones; use its names there.
+
 Groups (become PSD groups, then Cubism parts): `P_Face, P_EyeL, P_EyeR, P_BrowL, P_BrowR, P_Mouth`.
 **Left/right trap:** Cubism "L" is the character's left, which is the image right. Put `*_R` layers in `P_EyeL` and
 `P_BrowL`.
@@ -60,7 +62,7 @@ segmentation of the visible sheet unchanged, so the character stays the same.
   `mouth_lip_upper/lower`.
 - **Arms:** `upper_arm_*`, `forearm_*` (cut at the elbow with an overlap, about 25 px on one character), `hand_*` with
   the wrist carried under the cuff. Painted pose arms are their own layers (`arm_wave_*`, `arm_think_*`,
-  `arm_point_*`), hidden in the composite; fit their length and sleeve width to the sheet arm or they look pasted on.
+  `arm_point_*`), left visible in the file like the eye states; preview the resting pose with `--hide`. Fit their length and sleeve width to the sheet arm or they look pasted on.
 - **Strands:** tails in 2 segments and front hair in 3 locks, 10-20 px overlap.
 - **Check composites** beyond the plain one: eyes open/half/closed and mouth open; arms out and in (what sleeve
   overlaps uncover); legs with skirt and jacket hidden. Trim hair or cloth fill that only the arms hid, or it shows

@@ -1,6 +1,6 @@
 ---
 name: ai-live2d-pet
-description: Turn an original, AI-generated character into a rigged Live2D model (.moc3 + textures) for a desktop pet, VTuber-style avatar or app mascot, using only AI art plus Krita and Live2D Cubism Editor. Covers the whole pipeline - prompting image generators for a clean flat-background character sheet, splitting it into named layers with hidden parts filled in, layered .ora/.psd (script or Krita), Cubism meshing, deformers, parameters, standing/walk/sit models, and runtime export. Use this whenever the user mentions Live2D, Cubism, moc3, rigging a 2D character, desktop pet or mascot art, turning a generated character into layers, PSD layer splitting for animation, or making an animated character without hiring an artist, even if they do not name Live2D explicitly.
+description: Turn an original, AI-generated character into a rigged Live2D model (.moc3 + textures) for a desktop pet, VTuber-style avatar or app mascot, using only AI art and Live2D Cubism Editor (Krita optional). Covers the whole pipeline - prompting image generators for a clean flat-background character sheet, splitting it into named layers with hidden parts filled in, layered .ora/.psd (script or Krita), Cubism meshing, deformers, parameters, standing/walk/sit models, and runtime export. Use this whenever the user mentions Live2D, Cubism, moc3, rigging a 2D character, desktop pet or mascot art, turning a generated character into layers, PSD layer splitting for animation, or making an animated character without hiring an artist, even if they do not name Live2D explicitly.
 ---
 
 # AI art to Live2D desktop pet
@@ -59,6 +59,7 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   hands, neck behind collar) are the weak point. Request them as separate images with identical framing.
 - **Paint gestures, do not rotate flat arms.** Rotating arm layers at shoulder and elbow does not read as a gesture.
   Generate a separate painted arm per pose and crossfade to it (`cubism-rigging.md`).
+  Each one costs a parameter: FREE has about 3 to spare past the standard 27, so more gestures need PRO.
 - **Judge at the size it will be shown.** Small brow bends and eye smiles vanish on a mascot; check in the target app,
   not only in the Editor, before keying more subtle shapes.
 - **Re-measure every character.** Crop boxes, regions and pivot coordinates never transfer between characters.
