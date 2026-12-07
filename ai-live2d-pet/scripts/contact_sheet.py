@@ -117,7 +117,11 @@ try {
 
   async function motion() {
     const physics = model.internalModel.physics
-    if (!physics) throw new Error('the model3.json loads no physics file')
+    // Self-check of sample(), one known value per segment type.
+    for (const [type, points, want] of [[0, [1, 1], 0.5], [1, [1 / 3, 0, 2 / 3, 0, 1, 1], 0.125], [2, [1, 1], 0], [3, [1, 1], 1]]) {
+      const got = sample([0, 0, type, ...points], 0.5)
+      if (Math.abs(got - want) > 1e-4) throw new Error(`sample() segment type ${type}: ${got}, expected ${want}`)
+    }
     const FPS = 20
     const wave = (t) => Math.sin(2 * Math.PI * t)          // default to max to min and back
     const bump = (t) => Math.sin(Math.PI * t) ** 2         // default to one side and back
@@ -160,7 +164,7 @@ try {
     for (const [n, { values }] of frames.entries()) {
       // Only inputs are written, so physics outputs keep their state from frame to frame.
       for (const i of inputs) core.setParameterValueByIndex(i, values[i] ?? def[i])
-      physics.evaluate(core, 1 / FPS)
+      physics?.evaluate(core, 1 / FPS)
       ids.forEach((id, i) => {
         if (inputs.includes(i)) return
         const value = core.getParameterValueByIndex(i)
@@ -242,7 +246,7 @@ def main() -> None:
     p.add_argument("--tile", type=int, default=300, help="tile width in pixels")
     p.add_argument("--cols", type=int, default=10)
     p.add_argument("--motion", action="store_true", help="animate with physics into a WebP (needs Pillow)")
-    p.add_argument("--play", type=Path, nargs="+", default=[], help="extra .motion3.json (with --motion) or .exp3.json files")
+    p.add_argument("--play", type=Path, nargs="+", default=[], help="extra .motion3.json files with --motion, else extra .exp3.json files")
     p.add_argument("--browser", help="path to Edge or Chrome")
     p.add_argument("--timeout", type=int, default=180)
     a = p.parse_args()
@@ -252,6 +256,9 @@ def main() -> None:
 
     if not a.model.is_file() or not a.model.name.endswith(".model3.json"):
         sys.exit(f"{a.model}: not a .model3.json file")
+    used = ".motion3.json" if a.motion else ".exp3.json"
+    if unused := [str(f) for f in a.play if not f.name.endswith(used)]:
+        sys.exit(f"--play takes only {used} files {'with' if a.motion else 'without'} --motion: {', '.join(unused)}")
     names = ("msedge", "chrome", "chromium", "google-chrome")
     browser = a.browser or next(filter(None, [shutil.which(n) for n in names] + [b for b in BROWSERS if Path(b).is_file()]), None)
     if not browser:
@@ -269,7 +276,7 @@ def main() -> None:
     config = {"model": "/" + quote(a.model.name), "crop": [float(v) for v in a.crop.split(",")], "tile": a.tile, "cols": a.cols, "motion": a.motion, "motions": motions, "expressions": expressions}
     handler = functools.partial(Handler, directory=str(a.model.resolve().parent))
     server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    server.page = PAGE.replace("__CONFIG__", json.dumps(config).replace("<", "\u003c")).encode()
+    server.page = PAGE.replace("__CONFIG__", json.dumps(config).replace("<", "\\u003c")).encode()
     server.done, server.result, server.frames = threading.Event(), None, []
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
