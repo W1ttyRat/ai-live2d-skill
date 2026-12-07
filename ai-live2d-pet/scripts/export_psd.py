@@ -1,12 +1,14 @@
-"""Write a layered 8-bit RGB PSD from an OpenRaster file (layers and groups kept, names unique, no masks), cleaning faint
-edge halos on the way: alpha below 6% is dropped and colours under soft edges are pulled from the solid interior.
+"""Write a layered 8-bit RGB PSD from an OpenRaster file (layers, groups, visibility, opacity and blend mode kept,
+names unique, no masks), cleaning faint edge halos on the way:
+alpha below 6% is dropped and colours under soft edges are pulled from the solid interior.
 Usage: python -I scripts/export_psd.py in.ora out.psd
-Needs psd-tools, numpy and Pillow."""
+Needs psd-tools, numpy and Pillow. Uses private psd-tools fields: tested with psd-tools 1.27.0."""
 import io, sys, zipfile
 import xml.etree.ElementTree as ET
 import numpy as np
 from PIL import Image
 from psd_tools import PSDImage
+from psd_tools.constants import BlendMode
 from psd_tools.api.layers import Group, PixelLayer
 
 def shift(a, dy, dx):
@@ -42,10 +44,21 @@ W, H = int(root.get("w")), int(root.get("h"))
 psd = PSDImage.new("RGB", (W, H), depth=8)
 seen = set()
 
+def style(target, el):
+    target.visible = el.get("visibility", "visible") != "hidden"
+    target.opacity = round(float(el.get("opacity", 1)) * 255)
+    op = el.get("composite-op", "svg:src-over")
+    if op != "svg:src-over":
+        key = "LINEAR_DODGE" if op == "svg:plus" else op.removeprefix("svg:").replace("-", "_").upper()
+        if key not in BlendMode.__members__: sys.exit(f"{el.get('name')}: unsupported blend mode {op}")
+        target.blend_mode = BlendMode[key]
+
 def add(node, parent):
     for el in reversed(list(node)):                             # OpenRaster lists the top layer first, PSD the bottom first
         if el.tag == "stack":
-            add(el, Group.new(parent, el.get("name")))
+            group = Group.new(parent, el.get("name"))
+            style(group, el)
+            add(el, group)
         elif el.tag == "layer":
             name = el.get("name")
             assert name not in seen, "duplicate layer " + name
@@ -60,6 +73,7 @@ def add(node, parent):
                 r.channel_info[a].length, lay._channels[a] = r.channel_info[m].length, lay._channels[m]
                 del r.channel_info[m]; del lay._channels[m]
             r.mask_data = None
+            style(lay, el)
 
 add(root.find("stack"), psd)
 psd.save(dst)
