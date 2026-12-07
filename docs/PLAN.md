@@ -13,11 +13,13 @@ In this plan, "user" means the person running the skill and "author" means the m
   AI (the user gives its address or how to run it), or images the user supplies. The choice is saved in the manifest.
   Art is not uploaded to a service the user did not pick.
 - Output: `.moc3`, textures, `physics3.json` and an editable `.cmo3`.
-- The default path is free. Cubism PRO and local GPU models are optional quality upgrades.
+- Cubism PRO is the quality target. FREE stays as a basic tier with a lower bar. Local GPU models are optional upgrades.
 - FREE caps: 30 parameters, 2 parameters per object, 100 meshes, 50 deformers, one 2048 texture.
 - Not in scope: 3D, a standalone app, copying existing characters.
 
-## Quality bar (a model is done when all pass, judged in the target app at real size)
+## Quality bar (a PRO model is done when all pass, judged in the target app at real size)
+A FREE model is held to the same checks only as far as the FREE caps allow.
+
 1. Same identity as the approved sheet.
 2. No gaps, specks, halos or doubled parts at the limits of every parameter, alone and combined (head X/Y/Z, body).
 3. Blink, mouth open and form, breathing and hair physics move without popping.
@@ -59,8 +61,8 @@ Each ends with a user checkpoint.
 | 1 | Quality harness: script that renders each parameter at min and max, plus head X/Y/Z and body combinations, into one contact sheet. First choose the renderer (Cubism Core in a headless browser, the target app, or psd2live) | Shows defects that were listed by hand for one existing model before the run |
 | 2 | Image source: ask where to generate, support web tools, a local AI and user-supplied images; define how a local AI is called and update `init_project.py`, which accepts only `gemini` and `chatgpt`. Image input: accept a user's picture, check it is usable (pose, resolution; ask the user to confirm the rights), redraw to a rig-ready sheet | One image-based character reaches an approved layer preview; a local AI produces one sheet |
 | 3 | Splitting: reusable helpers for keying, alignment, colour match and hidden-part fill | A new character needs only measurements, not a new script from scratch |
-| 4 | Rigging path from phase 0 result, with a fixed polish checklist | One new character passes the quality bar |
-| 5 | Optional upgrades: PRO rig in the skill, local GPU part generation and decomposition | Each shows a visible gain over the free path, else dropped |
+| 4 | PRO rigging path from phase 0 result, with a fixed polish checklist; then the reduced FREE variant | One new PRO character passes the quality bar; one FREE model stays within the caps |
+| 5 | Optional upgrades: local GPU part generation and decomposition | Each shows a visible gain, else dropped |
 | 6 | Release: update skill, evals, README, licence notes | A fresh user finishes a model from text and one from an image |
 
 ### Phase 0 details
@@ -88,8 +90,9 @@ user which kind of request it is, checks the edition caps and lists what it need
 desktop-hub drives most movement from code, so it needs motion file playback before step A is useful there.
 
 ## Constraints and risks
-- PRO-only comparisons need an active PRO licence or trial, so do them in phase 0.
-- The FREE caps limit the free path's quality.
+- PRO work needs an active licence or trial. The author's trial ends about mid January 2027; check Live2D's price and
+  terms before relying on a paid licence.
+- The FREE caps limit the basic tier's quality.
 - A generated `.cmo3` may not survive a save and reopen in Cubism. Phase 0 must test it.
 - Licence terms for third-party generated files and for publishing with the Cubism SDK need a check before release.
 - Fully automatic output at this quality bar is not proven by anything found. Expect hand polish.
