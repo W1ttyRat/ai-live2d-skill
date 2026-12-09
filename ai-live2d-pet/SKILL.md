@@ -73,6 +73,8 @@ Never mark a checkpoint done without the user's own approval, and never go past 
 ## Bundled scripts (Python, needs Pillow, numpy, scipy; run with `python -I`)
 - `scripts/init_project.py`: create the character folder, `.gitignore` and starting `manifest.json`.
 - `scripts/key_background.py`: flat magenta or green key to transparent PNG, with despeckle and fringe strip.
+- `scripts/split_lib.py`: helpers for the per-character split script (`Splitter.take`, polygon masks, `smear`, colour
+  match, landmark affine fit, key by distance, despill). Needs opencv-python too.
 - `scripts/write_ora.py`: folder of full-canvas layer PNGs + a small JSON order/groups file -> `.ora`.
 - `scripts/export_psd.py`: `.ora` -> layered 8-bit PSD with groups, faint edge halos cleaned (needs psd-tools).
 - `scripts/check_psd.py`: validate a PSD before Cubism import: depth, mode, duplicate or empty layers, masks, halos
@@ -81,8 +83,8 @@ Never mark a checkpoint done without the user's own approval, and never go past 
 - `scripts/audit_moc3.py`: print parts, deformers, meshes and parameters of exported `.moc3` files and flag FREE caps
   (moc3 version 3 only).
 
-The per-character *split script* (masks, `take(name, mask)`, hidden-part fills) is character-specific. Write it
-fresh each time following `layer-split.md`; do not copy another character's numbers.
+The per-character *split script* is a short file of measurements (polygons, landmarks, colour thresholds) that calls
+`split_lib.py`; see `layer-split.md`. Do not copy another character's numbers.
 
 ## When something fails
 Check the "traps" sections at the end of `cubism-rigging.md`, `computer-use.md` and `art-generation.md` first;

@@ -9,17 +9,19 @@ alpha = `1 - clip((m-70)/110, 0, 1)`, binary opening to remove speckle, strip a 
 mirror formula `G - max(R,B)`. Glitch bars or specks on the outline: rebuild rows along the edge slope (symmetric art:
 mirror pixels). Do not inpaint every key-coloured pixel, it smears the glow rim.
 
-## 2. Write the split script (per character, never reused)
+## 2. Write the split script (measurements only, helpers in `scripts/split_lib.py`)
+`sys.path.insert(0, "<skill>/scripts"); from split_lib import *`. Only the numbers are per character; the logic is shared:
+`Splitter(sheet).take(name, mask)` (first claim wins), `poly`, `ellipse`, `hull`, `diag(path)`, `smear`,
+`hair_back_blob`, `dilate_into`, `match_channels`, `fit_affine` + `warp`, `key_by_distance`, `despill`.
 - Re-measure the crop box and each region on a downscaled preview (for example a 2000-px-wide frame with `S =
   width/2000`) or polygons read off 2x crops. Draw masks by colour regions, polygons or both.
-- Apply masks in priority order with `take(name, mask)`: the first layer to claim a pixel wins. Write a `_diag.png`
-  coloured by layer and inspect it.
-- Fill hidden parts so rigging can move things apart: `smear()` (nearest colour + blur) for face under bangs and eye
-  holes, neck behind the collar, legs under skirt, `hair_back` (a blob around 0.75x the hair colour), jacket under
+- Apply masks in priority order with `take(name, mask)`. Write `diag()` (coloured by layer) and inspect it.
+- Fill hidden parts so rigging can move things apart: `smear(rgba, known, region, blur)` (nearest colour + blur) for face under bangs and eye
+  holes, neck behind the collar, legs under skirt, `hair_back` (`hair_back_blob`, about 0.75x the hair colour), jacket under
   each sleeve. Prefer a separate AI part image (art-generation.md) over smears when quality matters.
 - Eyes: lash = darkest, iris = most saturated, eyewhite = pale near the iris plus convex hull. Blink uses drawn `lid_L/R`
   layers (skin patch plus lash curve). `mouth_open` is a drawn ellipse unless an AI part image exists.
-- Dilate structural layers ~3 px into real neighbours to avoid seams. A light line at jacket/skirt means extend the
+- `dilate_into` structural layers ~3 px into real neighbours to avoid seams. A light line at jacket/skirt means extend the
   skirt under the jacket. Split sleeves along a seam and fill the jacket under them.
 
 ## 3. Layer names (keep)
@@ -50,12 +52,12 @@ layers hidden (`--hide hair_front,face`). Fix before opening Krita.
 ## 6. Painted hidden areas (instead of smears)
 Smears are fine for a first rig. For quality, replace them with part images (`art-generation.md`) and leave the
 segmentation of the visible sheet unchanged, so the character stays the same.
-- **Align** each piece to the sheet with an affine fit of hand-measured landmarks (iris centres, chin tip, mouth
+- **Align** each piece to the sheet with `fit_affine` + `warp` on hand-measured landmarks (iris centres, chin tip, mouth
   centre; for legs: sock top, sole, knee width), read off 4-6x crops with a pixel grid. Re-measure per generation.
-- **Colour:** match generated pieces to the sheet per channel (mean and std) over the pixels visible in both. When the
+- **Colour:** (`match_channels`) match generated pieces to the sheet per channel (mean and std) over the pixels visible in both. When the
   generated design differs from the sheet, take only its tone and blend it with the flat fill.
 - **Key:** despill and borrow the 2 px edge colours from inside. If the background came out a muted green, key by
-  colour distance from it instead of `G - max(R,B)`.
+  colour distance from it (`key_by_distance`, `despill`) instead of `G - max(R,B)`.
 - **Face:** `face` is skin only; `eyewhite_*` and `iris_*` complete (inpaint the highlights out of the iris).
 - **Eyes per side:** `lash_open/half/closed_*` and `lid_half/closed_*`. All states stay visible in the file; the rig
   fades them. **Mouth:** oversized `mouth_inside`, `mouth_cover_upper/lower` (skin copies of the face over it),
