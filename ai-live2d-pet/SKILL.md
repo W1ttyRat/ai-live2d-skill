@@ -28,9 +28,11 @@ tools exist or whether to do this by hand at all.
 ## End-to-end flow (when the user gives just an idea)
 1. Create the project folder and `manifest.json` (`scripts/init_project.py`, `references/project-state.md`). On a
    returning session read the manifest and continue from its `stage`.
-2. Turn the idea into prompts, run them in Gemini or ChatGPT through a browser (`references/browser-generation.md`).
-   Default browser: Claude in Chrome (it can upload the sheet as a reference). The built-in pane cannot upload files,
-   so it is only a fallback.
+2. Before any image, ask where it comes from (once; skip if the manifest already has `image_tool`) and save the
+   answer (`references/image-source.md`): a web tool, a local AI or the user's own images. If the user brings a
+   picture, follow that file first. Turn the idea into prompts. For a web tool, run them through a browser
+   (`references/browser-generation.md`). Default browser: Claude in Chrome (it can upload the sheet as a reference).
+   The built-in pane cannot upload files, so it is only a fallback.
 3. **Checkpoint 1, sheet:** show candidates, the user picks one. **Checkpoint 2, parts:** show the part images, the user
    approves or lists redos. Ask permission before each download batch.
 4. Key and split into layers (paint hidden areas from part images), write the `.ora`, **Checkpoint 3, layer preview:** show it, the user approves.
@@ -48,8 +50,8 @@ Never mark a checkpoint done without the user's own approval, and never go past 
    Plan the layer count and parameters around the edition before painting anything.
 4. **Which models.** A front-facing standing model is the base. Walk and seated models are optional extras for
    a pet that moves around or perches; each is a separate, simpler rig.
-5. **Image tool and account.** Gemini, ChatGPT or other. Do not upload the user's art to a new service (hosted
-   demos included) without asking.
+5. **Image source.** Web tool (Gemini, ChatGPT), local AI or user-supplied images. Never upload art to a service the
+   user did not pick (hosted demos included).
 
 ## Principles that save the most time
 - **Art quality decides everything downstream.** A calm front pose, thick clean outline, flat cel shading, arms and

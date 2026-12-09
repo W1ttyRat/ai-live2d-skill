@@ -26,7 +26,7 @@ desktop pets and avatars, using only AI art and Cubism Editor (Krita optional).
    [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/) (the Free edition works, with its limits).
 3. Start Claude Code in the project and ask it to use the skill, with a short description of your character
    (see the example prompt below). It creates a project folder with a `manifest.json` that tracks progress.
-4. Approve at the checkpoints. Claude generates the character sheet in your browser image tool (Gemini by default)
+4. Approve at the checkpoints. Claude generates the character sheet in your browser image tool (Gemini, ChatGPT, a local AI or your own pictures)
    and shows it to you before downloading anything. Ask for changes ("make her a bit older") until you like it,
    then say "Approve and download".
 5. Claude generates the hidden parts (head states, back hair, arms, tails), keys out the background, splits the art
