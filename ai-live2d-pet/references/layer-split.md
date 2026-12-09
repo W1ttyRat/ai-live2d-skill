@@ -11,11 +11,11 @@ mirror pixels). Do not inpaint every key-coloured pixel, it smears the glow rim.
 
 ## 2. Write the split script (measurements only, helpers in `scripts/split_lib.py`)
 `sys.path.insert(0, "<skill>/scripts"); from split_lib import *`. Only the numbers are per character; the logic is shared:
-`Splitter(sheet).take(name, mask)` (first claim wins), `poly`, `ellipse`, `hull`, `diag(path)`, `smear`,
+`Splitter(sheet).take(name, mask)` (first claim wins), `poly`, `ellipse`, `hull`, `Splitter.diag(path)`, `smear`,
 `hair_back_blob`, `dilate_into`, `match_channels`, `fit_affine` + `warp`, `key_by_distance`, `despill`.
 - Re-measure the crop box and each region on a downscaled preview (for example a 2000-px-wide frame with `S =
   width/2000`) or polygons read off 2x crops. Draw masks by colour regions, polygons or both.
-- Apply masks in priority order with `take(name, mask)`. Write `diag()` (coloured by layer) and inspect it.
+- Apply masks in priority order with `take(name, mask)`. Write `sp.diag(path)` (coloured by layer) and inspect it.
 - Fill hidden parts so rigging can move things apart: `smear(rgba, known, region, blur)` (nearest colour + blur) for face under bangs and eye
   holes, neck behind the collar, legs under skirt, `hair_back` (`hair_back_blob`, about 0.75x the hair colour), jacket under
   each sleeve. Prefer a separate AI part image (art-generation.md) over smears when quality matters.

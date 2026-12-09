@@ -70,11 +70,11 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   parameter costs hand-keying time.
 - **Back up the hand-made files** (`.cmo3`, `.psd`, source art). A rig cannot be regenerated from the sheet.
 
-## Bundled scripts (Python, needs Pillow, numpy, scipy; run with `python -I`)
+## Bundled scripts (Python, needs Pillow, numpy, scipy, plus opencv-python for `split_lib.py`; run with `python -I`)
 - `scripts/init_project.py`: create the character folder, `.gitignore` and starting `manifest.json`.
 - `scripts/key_background.py`: flat magenta or green key to transparent PNG, with despeckle and fringe strip.
 - `scripts/split_lib.py`: helpers for the per-character split script (`Splitter.take`, polygon masks, `smear`, colour
-  match, landmark affine fit, key by distance, despill). Needs opencv-python too.
+  match, landmark affine fit, key by distance, despill).
 - `scripts/write_ora.py`: folder of full-canvas layer PNGs + a small JSON order/groups file -> `.ora`.
 - `scripts/export_psd.py`: `.ora` -> layered 8-bit PSD with groups, faint edge halos cleaned (needs psd-tools).
 - `scripts/check_psd.py`: validate a PSD before Cubism import: depth, mode, duplicate or empty layers, masks, halos

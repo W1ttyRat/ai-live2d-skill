@@ -111,9 +111,13 @@ def fit_affine(src_pts, dst_pts):
 
 
 def warp(img, m, size):
-    """Warp an RGBA part onto the canvas (size = (w, h)) with a 2x3 matrix; transparent outside."""
-    return cv2.warpAffine(img, m, size, flags=cv2.INTER_AREA if abs(m[0, 0]) < 1 else cv2.INTER_LINEAR,
-                          borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    """Warp an RGBA part onto the canvas (size = (w, h)) with a 2x3 matrix; transparent outside.
+    Interpolates premultiplied so transparent pixels do not darken the edge."""
+    f = img.astype(np.float32)
+    f[..., :3] *= f[..., 3:] / 255
+    f = cv2.warpAffine(f, m, size, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    f[..., :3] = f[..., :3] * 255 / np.maximum(f[..., 3:], 1e-6)
+    return np.clip(f + 0.5, 0, 255).astype(np.uint8)
 
 
 def key_by_distance(rgb, bg, lo=30, hi=80):
@@ -123,15 +127,17 @@ def key_by_distance(rgb, bg, lo=30, hi=80):
 
 
 def despill(rgba, key="green"):
-    """Clamp the key channel to the max of the other two on edge pixels (alpha < 255) to remove the coloured fringe."""
+    """Remove the key-coloured fringe on edge pixels (alpha < 255). Green: clamp G to max(R, B).
+    Magenta: subtract the amount min(R, B) exceeds G from both R and B."""
     out = rgba.copy()
     e = out[..., 3] < 255
     r, g, b = (out[..., i].astype(int) for i in range(3))
     if key == "green":
         out[..., 1][e] = np.minimum(g, np.maximum(r, b))[e]
     else:
-        out[..., 0][e] = np.minimum(r, np.maximum(g, b))[e]
-        out[..., 2][e] = np.minimum(b, np.maximum(g, r))[e]
+        spill = np.maximum(np.minimum(r, b) - g, 0)
+        out[..., 0][e] = (r - spill)[e]
+        out[..., 2][e] = (b - spill)[e]
     return out
 
 
@@ -157,4 +163,12 @@ if __name__ == "__main__":
     src = np.full((H, W, 3), 50, np.uint8)
     src[::2] = 60
     assert abs(float(match_channels(src, ref, np.ones((H, W), bool))[..., 0].mean()) - 120) < 1
+    edge = np.zeros((2, 2, 4), np.uint8)
+    edge[...] = (200, 50, 200, 100)
+    assert (despill(edge, "magenta")[0, 0, :3] == (50, 50, 50)).all()
+    assert despill(np.uint8([[[50, 200, 50, 100]]]))[0, 0, 1] == 50
+    px = np.zeros((4, 4, 4), np.uint8)
+    px[1:3, 1:3] = (200, 100, 50, 255)
+    w = warp(px, np.float32([[1, 0, 0.5], [0, 1, 0]]), (4, 4))
+    assert (w[1, 3, :3] == (200, 100, 50)).all() and 0 < w[1, 3, 3] < 255
     print("ok")
