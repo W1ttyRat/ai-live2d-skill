@@ -42,7 +42,7 @@ shipped hand rig also exceeds the parameter cap (44).
 
 ## Files (local, not in this repo)
 
-`Documents\l2d-test\psd2live\`: `rename_volt.py`, `patch_mouth_uv.py` with `mouth_uvs.json`, `v3-sdk40\` (current),
+`rename_volt.py`, `patch_mouth_uv.py` and `mouth_uvs.json` are copied to [phase0-scripts](phase0-scripts/). The rest is in `Documents\l2d-test\psd2live\`: `v3-sdk40\` (current),
 `cmp_v3_sdk40.png`, `hair_motion.gif`, `cli-v3\` (5.0), `cmp_mouth_v3.png`, `cli-v2\` (5.0), `v2-sdk40\`, captures
 `cmp_face.png`, `cmp_angles_app.png`, `cmp_angles_full.png`, `cmp_body.png`, `cmp_hair.png`, `cmp_40_vs_50.png`
 (top row hand rig, bottom row psd2live; in the last one top is 4.0, bottom is 5.0), `harness\`.
