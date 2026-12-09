@@ -14,6 +14,8 @@ def main() -> None:
     p.add_argument("--local", default="")
     p.add_argument("--browser", choices=["chrome", "built-in"], default="chrome")
     a = p.parse_args()
+    if a.local and a.tool != "local":
+        p.error("--local needs --tool local")
 
     root = Path(a.folder)
     for sub in ["art-src/ai", "art-src/layers", "rig", "export"]:
