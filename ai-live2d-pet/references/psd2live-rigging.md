@@ -13,6 +13,9 @@ manual recipe in `cubism-rigging.md`.
    - Mouth: one closed and one open drawing, not skin covers. Closed lip line as one curve, open drawing at 70%.
    - Fill holes in the face layer under the lips (`check_psd.py` does not detect them, so look at the layer itself).
    - Hidden art for turns: see the section below; psd2live cannot invent art that the PSD lacks.
+   - If a closed mouth shows a double line, turn off psd2live's `mouthOutlineEnabled` (reported by others on 3.4.2,
+     not checked here).
+   - Remove faint leftover alpha: psd2live meshes it as solid, which shows as a coloured block.
    - Worked examples: `docs/phase0-scripts/rename_volt.py` (hand-made Volt) and `rename_ember.py` (AI-split Ember:
      eye white fill, neck extension, mouth redraw; names and coordinates are re-measured per character). `docs/` is in
      the [repo](https://github.com/W1ttyRat/ai-live2d-skill/tree/main/docs/phase0-scripts), not in a copied skill folder.
@@ -29,15 +32,39 @@ manual recipe in `cubism-rigging.md`.
 4. **Fix in Cubism** (the known weak spots, in this order): blush parameter (replace unused `ParamCheek` with a normal
    parameter keying blush opacity 0 to 100), eyelids (iris opacity 0 at eye open 0), mouth corners at form -1, head
    angle limits, brows, hidden-part art behind hair and jaw.
-5. **Export for SDK 4.0** (not psd2live's 5.0 default) from Cubism, then fix the open mouth's texture coordinates
+5. **Prefer psd2live's own `.moc3`** (Cubism 5.0) with the latest psd2live and runtime. Check the target app's Cubism
+   Core loads moc version 5 (Core 5.1.0 does). It needs no Editor export and no mouth fix.
+   Only if the app needs an older version: export for SDK 4.0 from Cubism, then fix the open mouth's texture coordinates
    (Cubism takes them from the closed shape) with `docs/phase0-scripts/patch_mouth_uv.py` and a per-character
    `mouth_uvs.json` (bad values from the Cubism export, good ones from psd2live's own `.moc3`). No script extracts
    them: load each `.moc3` in Cubism Core and copy the open mouth mesh's vertex UVs (`drawables.vertexUvs`) into
    `bad` and `good`.
 6. **Run the polish checklist below.**
 
-A psd2live re-export overwrites every hand fix. After step 4, edit only inside Cubism; if the art changes, use
+A psd2live re-export overwrites every fix made in Cubism. After the first Cubism fix, edit only inside Cubism; if the art changes, use
 "Replace [old .psd]" (`cubism-rigging.md`), not a new psd2live run. Back up the `.cmo3` after each block.
+
+## Fix in psd2live first, through its MCP (not tried here)
+psd2live is also an editor with an MCP server: it can change deformers, meshes, keyforms and parameters, and render
+poses itself. This is much cheaper than driving Cubism with screenshots. Read from its docs for 3.9.1, so try it on a
+copy before relying on it.
+- Set up: open the desktop app, Settings -> MCP, copy the config for the host (HTTP on port 23871 with a token; keep the
+  token out of the repo). Keep the default slim toolset.
+- Read with `workspace_overview` / `workspace_inspect` (text), edit with `keyform_apply`, `rig_deform` and the
+  `parameter` tools, and check with `view_render_poses` (1 to 9 poses on one labelled sheet, no desktop screenshot).
+- Do the step 4 list (blush, eyelids, mouth corners, head limits, brows) here, before the `.cmo3` export. Fixes made in
+  psd2live stay in its `.psd2live` project; fixes made in Cubism are lost on the next export.
+- Head turns too strong: lower "Head Range" (or `rigTuning` through `settings_update`) and render again, instead of
+  only capping the app's angles.
+- One layer that must be both in front of and behind another (collar around the neck, braid or accessory around hair):
+  right-click it -> "Depth Split", pick the middle part, then erase from the front copy what belongs behind. The back
+  copy keeps all pixels and the two are glued, so no art has to be cut beforehand.
+- Hair, braid or tail that sways wrongly: the Swing tool builds the sway on one part, with the pivot at the real root,
+  and has a pendulum setting for physics.
+- Newer psd2live version on an existing project: "Model -> Update Generated Results" keeps manual edits; preview it
+  first.
+- Changed art: "Model -> Reload PSD" updates the textures and keeps the rig. Save the project first.
+- Open the exported `.cmo3` in Cubism and rerun step 3 and the checklist; the Cubism export steps still apply.
 
 ## Hidden art for head turns (what made Ember choppy)
 Measured on Ember (AI-split art): finer psd2live meshes (`--mesh-spacing 24`) changed nothing, so choppy turns come from
