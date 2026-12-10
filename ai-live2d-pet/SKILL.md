@@ -5,7 +5,7 @@ description: Turn an original, AI-generated character into a rigged Live2D model
 
 # AI art to Live2D desktop pet
 
-Pipeline (the Cubism rigging fallback made three original characters; the psd2live path is not yet run end to end):
+Pipeline (the Cubism rigging fallback made three original characters; the psd2live path has made one, see `docs/PLAN.md` in the repo):
 
 ```
 character sheet (AI, flat key background)

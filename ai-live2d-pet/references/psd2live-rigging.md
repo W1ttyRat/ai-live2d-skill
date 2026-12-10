@@ -10,7 +10,7 @@ recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix
    - Rename layers to psd2live's names (left and right are the character's own). Check its layer spec first.
    - Keep every alternate state out of the first run, because psd2live cannot switch them and draws them all at once:
      pose arms, extra hand shapes (fist, pointing), half-closed lashes, lid layers and tears. The closed lashes stay,
-     as `eye close`. Gesture arms are added in step 4. Trim each layer to its pixels, flatten groups (groups give invalid part IDs).
+     as `eye close`. Gesture arm layers go into the PSD only for step 3's import. Trim each layer to its pixels, flatten groups (groups give invalid part IDs).
    - Move one side hair layer to the top of the stack (else the `.cmo3` is corrupt).
    - Mouth: one closed and one open drawing, not skin covers. Closed lip line as one curve, open drawing at 70%.
    - Fill holes in the face layer under the lips (`check_psd.py` does not detect them, so look at the layer itself).
@@ -33,26 +33,28 @@ recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix
    `PSD2Live.exe --input character.psd --output out`. Run step 5's audit and `contact_sheet.py` on the output, and
    record the psd2live version in the manifest. `--help` lists the options (`--head-strength`, `--mesh-spacing`).
 3. **Open the project in psd2live** and save it as `.psd2live`: import the same prepared PSD in the desktop app, or
-   through MCP (`project_import_psd`). The test run does not make a project. Not tried here.
+   through MCP (`project` tool, `import_psd`, then `save_as`). The test run does not make a project. Before any other
+   edit, follow the invalid parameter ids recipe below (it imports with `modifiers: minimal`), and have the gesture arm
+   layers already in this PSD: importing again later loses manual edits.
 4. **Fix through the MCP** (section below), in this order: blush, eyelids (iris opacity 0 at eye open 0), mouth corners
-   at form -1, head angle limits, brows, hidden-part art, then gesture arms if the target app drives them.
+   at form -1, brows, hidden-part art, gesture arms if the target app drives them, and head angle limits last (see
+   "Recipes").
 5. **Export the `.moc3`** (Cubism 5.0, the default) and the `.cmo3` from psd2live. Run
    `python -I scripts/audit_moc3.py <model>.moc3`. If it prints BAD IDS or cannot read the file, stop and tell the
    user: the choice is the test run's output (no MCP fixes) or the Cubism Editor fallback. Check
-   that the target app's Cubism Core loads moc version 5 (Core 5.1.0 does). Export from the app after edits is not
-   tried here.
+   that the target app's Cubism Core loads moc version 5 (Core 5.1.0 does). Export from the app after edits works.
 6. **Run the polish checklist below.** Failures go back to step 4, art problems to the images or PSD.
 
-## Fix through the MCP (not tried here)
-psd2live's MCP server changes deformers, meshes, keyforms and parameters, and renders poses itself. Read from its docs
-for 3.9.1, so try it on a copy before relying on it.
+## Fix through the MCP
+psd2live's MCP server changes deformers, meshes, keyforms and parameters, and renders poses itself. Tried on 3.9.1
+with one character (Yumi, 2026-12-11); edits survive "export model" from the app.
 - Set up: open the desktop app (the server is on by default), copy the host config from Settings -> MCP (HTTP on port
   23871 with a token; keep the token out of the repo). Keep the default slim toolset.
 - Read with `workspace_overview` / `workspace_inspect` (text), edit with `keyform_apply`, `rig_deform` and the
   `parameter` tools, and check with `view_render_poses` (1 to 9 poses on one labelled sheet, no desktop screenshot).
 - Head turns too strong: lower `rigTuning` through `settings_update` and render again, instead of only capping the
   app's angles.
-- Gesture arms: add each painted arm as its own layer ("Model -> Reload PSD" or a new import), then one 0 to 1
+- Gesture arms: each painted arm is its own layer, in the PSD from step 3 (a new import loses edits), with one 0 to 1
   parameter per arm, named as the target app expects, that crossfades it with the resting arm (`cubism-rigging.md`,
   "Arms").
 - One layer that must be both in front of and behind another (collar around the neck, braid or accessory around hair):
@@ -63,6 +65,48 @@ for 3.9.1, so try it on a copy before relying on it.
 - Newer psd2live version on an existing project: "Model -> Update Generated Results" keeps manual edits; preview it
   first.
 - Changed art: "Model -> Reload PSD" updates the textures and keeps the rig. Save the project first.
+
+## Recipes (tried on 3.9.1)
+Calls are `tool` then its `op`. Every edit needs the current `state` from `workspace_overview`, a `project_id` and a
+new `request_id`. Jobs wait at most 30000 ms (`wait_ms`). A rejected geometry edit lists its reason under
+`diagnostics`. `view` `render_poses` takes `poses` as bare parameter maps and a `viewport` in canvas pixels (read the
+canvas size from the overview; a wrong rectangle renders blank).
+
+- **Invalid parameter ids after the app's own PSD import.** The command-line run writes `ParamHair...` ids, but a
+  project made with `import_psd` generates hair chain, simulation and swing parameters named `modifier:...`, which
+  `audit_moc3.py` rejects. `modifiers: minimal` drops the simulation ones only. The swing tool ignores the parameter
+  ids it is given. Do not use `import_cmo3` on the command-line `.cmo3` either: its ids are valid but the open mouth's
+  texture is scrambled. What worked, in this order:
+  1. `project` `import_psd` with `modifiers: minimal`.
+  2. `modifier` `stack`, then `remove` the `hair` entry.
+  3. `modifier` `add` `hair/legacy` (version 1, `config` `{"scaffold": "<rig.scaffold id>"}`, `targets` the hair and
+     ribbon meshes).
+  4. `author_axis` once for each of `ParamHairFront`, `ParamHairSide`, `ParamHairBack`: `mirror: true`, one shape at
+     value 1 on the matching hair warp, operation `arc` (`root` `[0.5, 0.05]`, `tip` `[0.5, 1]`, `root_pin` 0.2, 3 to 5
+     degrees). Bending the hair meshes instead was rejected as invalid topology.
+  5. `modifier` `add` `physics` for each: `targets` that warp, `config` with `id`, `name`, `inputs` (AngleX, AngleZ,
+     BodyAngleX, BodyAngleZ), `outputs` and `segments`. `author_physics` refuses generated parameters as inputs.
+- **Gesture arms** (think, wave; Yumi, shown in desktop-hub). Generate each posed arm alone, shoulder to fingertips,
+  on the key colour with the sheet attached. Scale it by hand and forearm length (the generator draws it larger,
+  about 1.7x here). Think: shift the forearm so the elbow stays in the cuff and the finger reaches the chin; put the
+  layer above the face. Wave: place sleeve and forearm below `topwear`, so the flat shoulder edge is hidden, as two
+  layers with skin painted on under the cuff. Name them `handwear N-*` with numbers the resting arm layers do not use
+  (2 and 3 on Yumi). After import: `parameter` `create`
+  (`ParamArmThinkL`, `ParamArmWaveR`, 0 to 1; `ParamHandR`, -1 to 1), `keyform_apply` `set` `opacity` 0 and 1 on the
+  gesture meshes and 1 and 0 on the resting arm they replace, then `rig_deform` `rotate` (+-10 degrees, `pivot`
+  normalised to the mesh bounds, at the elbow) on the forearm at `ParamHandR` -1 and 1. `author_axis` with
+  `mirror: true` reported success for this rotation but did not move the mesh. desktop-hub's wave pose drives
+  `ParamArmWaveR` and `ParamHandR`; the thinking state drives `ParamArmThinkL`.
+- **Head angle limits in the model.** `parameter` `update` with `min` and `max` on `ParamAngleX/Y/Z`. The export clamps
+  and the rig stays the same inside the limits, so no byte patching is needed. Do this **last**: with narrowed limits,
+  later geometry edits fail ("Geometry cannot be evaluated"), because the keys at 45 and 30 degrees are out of range.
+- **Reimport replaces the project.** It loses manual edits, so keep the calls in a script and replay them.
+- **Check the export, not only the app view.** Run `audit_moc3.py` and `contact_sheet.py` (also `--motion`) on it.
+
+## Target app (desktop-hub character pack)
+Zip `character.json` (`format` 1, `name`, `persona`, `voice`, `motion.gains`, `models.stand`), the `.moc3` and the
+texture, then Mascot, Look, "Import zip...". A pack does not load `physics3.json`: the app moves `ParamHair*` itself,
+so those exact ids must exist. Set `motion.arms: true` only when the arm parameters exist.
 
 ## Cubism Editor fallback
 Only for what psd2live cannot fix, after all psd2live fixes: open the exported `.cmo3`, save, close and reopen it, then
@@ -82,7 +126,9 @@ running it, check the PSD for each of these (the first two are scripted in `rena
 - **Eye whites carry no skin.** A skin patch on the eye-white layer squashes into a smudge when the eye closes. Cut the
   layer to the eye opening, fill it flat white and repaint the face around it as plain skin (`rename_ember.py`).
 - **Neck runs up behind the jaw.** A neck that starts at the chin shows back hair through the gap when the head tilts up.
-  Extend it up inside the face outline with its own top colour.
+  Extend it up inside the face outline with its own top colour. Run it well up behind the jaw and leave spare skin under
+  the collar, or a tilt opens a gap (Yumi).
+- **Back hair stays behind the face and the front hair** in the layer order.
 - **Back hair is a depth layer.** psd2live shifts it against the head as the head turns, so a flat back hair shows as a
   brown dome at the extreme angles (X 45, Y 30). Pulling its outline in by 16 px and widening the neck behind the jaw
   were tried on Ember and did not remove it (the neck widening added visible patches), so do not rely on art for the
@@ -102,7 +148,7 @@ model for the same character turned about 20 degrees left and right and tilted a
 framing, flat key background), plus the back hair and neck from those angles. Use them as reference to paint the covered
 edges, back hair and neck-behind-braid, or as extra poses to crossfade, so the extremes can be shipped instead of capped.
 Shipping the caps in the model itself (moc3 parameter min/max, Ember: AngleX 12, Y 10, Z 20) makes any app clamp;
-this repo has no script for that patch.
+see "Head angle limits in the model" under "Recipes".
 
 Even with this, set a head cap in the app and run the polish checklist; it reduces choppy turns, it does not remove
 the need to check them.

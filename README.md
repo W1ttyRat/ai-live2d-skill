@@ -11,6 +11,13 @@ desktop pets and avatars, using only AI art and Cubism Editor (Krita optional).
 
 *The exported `.moc3` driven by parameters (head turn, blink, breathing, hair sway, smile), rendered with pixi-live2d-display.*
 
+## Status
+
+The main rigging path is now [psd2live](https://github.com/tsunehimatoi/psd2live), with the Cubism Editor only as a
+fallback. One character has gone through it from Gemini art to the desktop-hub desktop pet, including gesture arms.
+Kohaku above and parts of the text below describe the earlier Cubism Editor path. Progress and next steps:
+[docs/PLAN.md](docs/PLAN.md).
+
 ## What is in this repo
 
 - `ai-live2d-pet/SKILL.md`: entry point and principles
