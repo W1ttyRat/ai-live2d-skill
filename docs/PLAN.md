@@ -41,14 +41,24 @@ text or image -> approved sheet -> part images (list in references/art-generatio
 5. The user approves a short preview recording.
 
 Arms are part of the model. Gesture poses the target app drives (desktop-hub) are painted arms with parameters added
-through the MCP (not tried).
+through the MCP (recipe in `references/psd2live-rigging.md`, tried on one character).
 
 ## What is known
 - Phase 0 (psd2live 3.9.1, [result](phase0-psd2live.md)): go. On the Volt model five defects remained: dark line on the eyelids in a
   blink, flat frown, heavy brows over the bangs, fragments at the head angle limits, unused blush parameter.
 - desktop-hub's Cubism Core 5.1.0 loads psd2live's 5.0 `.moc3` (checked 2026-12-10, loading only).
-- psd2live's MCP can edit keys, deformers and parameters and render poses (from its docs, not tried).
+- psd2live's MCP can edit keys, deformers and parameters and render poses, and the edits survive the app's export
+  (tried 2026-12-11). The app's own PSD import gives invalid parameter ids; the workaround is in `psd2live-rigging.md`.
 - Choppy head turns came from missing hidden art, not mesh density.
+
+## Progress (2026-12-11)
+First new character (Yumi, a kyudo archer; images from Gemini, psd2live 3.9.1):
+- Phase A done: the app export passes `audit_moc3.py` (moc3 v5) and animates in desktop-hub. 13 image generations,
+  1 retry. Token use was not recorded.
+- Phase B: head limits 12/10/20 are in the model, thinking and waving arms work in desktop-hub, and the author
+  approved the preview, identity and arms. Known defect: brows show through the bangs. The motion preview and a
+  preview recording were not redone after the arms were added.
+- Next: phase C.
 
 ## Phases
 Each ends with a user checkpoint. Earlier phases (psd2live test, quality harness, image input, splitting helpers,
