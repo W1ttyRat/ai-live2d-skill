@@ -1,0 +1,103 @@
+# Rigging path: psd2live first draft, Cubism polish
+
+Chosen in Phase 0 (go, psd2live 3.9.1, see `docs/phase0-psd2live.md`). psd2live is GPL-3.0: run it, never copy its
+code into this repo. It turns the layered PSD into a first rig (meshes, deformers, 80 parameters, physics, `.cmo3`,
+`.moc3`), so it serves the PRO path only (FREE caps are 30 parameters). For FREE, or if psd2live fails, use the
+manual recipe in `cubism-rigging.md`.
+
+## Steps
+1. **Prepare the PSD** (the workarounds that Phase 0 needed; each failed without it):
+   - Rename layers to psd2live's names (left and right are the character's own). Check its layer spec first.
+   - Drop alternate poses, trim each layer to its pixels, flatten groups (groups give invalid part IDs).
+   - Move one side hair layer to the top of the stack (else the `.cmo3` is corrupt).
+   - Mouth: one closed and one open drawing, not skin covers. Closed lip line as one curve, open drawing at 70%.
+   - Fill holes in the face layer under the lips (`check_psd.py` does not detect them, so look at the layer itself).
+   - Hidden art for turns: see the section below; psd2live cannot invent art that the PSD lacks.
+   - Worked examples: `docs/phase0-scripts/rename_volt.py` (hand-made Volt) and `rename_ember.py` (AI-split Ember:
+     eye white fill, neck extension, mouth redraw; names and coordinates are re-measured per character). `docs/` is in
+     the [repo](https://github.com/W1ttyRat/ai-live2d-skill/tree/main/docs/phase0-scripts), not in a copied skill folder.
+   - Name maps (`-l` / `-r` suffixes with the character's own sides). Both: `hair_back` to `back hair`, `hair_side` to
+     `front hair 4`, `iris` to `irides`, `brows` to `eyebrow`.
+     Volt: `hair_front_a/b/c` to `front hair 1/2/3`, `hair_tail` to `back hair 1/2`, `leg` to `legwear`,
+     `upper_arm/forearm/hand` to `handwear 1/2/3`, `lash_open` to `eyelash`, `lash_closed` to `eye close`, `ribbon` to
+     `headwear`.
+     Ember: `hair_front` to `front hair 1`, `hair_tail` to `back hair 1`, `lash` to `eyelash`, `sleeve/hand` to
+     `handwear 1/2`, `jacket/shirt` to `topwear 1/2`, `bow` to `neckwear`, `skirt` to `bottomwear`, `legs/socks` to
+     `legwear 1/2`, `boots` to `footwear`.
+2. **Run from the command line** (the GUI export gave invalid IDs). Record the psd2live version in the manifest.
+3. **Open the `.cmo3` in Cubism, save, close, reopen.** If it does not survive, stop: adapt the PSD, rerun.
+4. **Fix in Cubism** (the known weak spots, in this order): blush parameter (replace unused `ParamCheek` with a normal
+   parameter keying blush opacity 0 to 100), eyelids (iris opacity 0 at eye open 0), mouth corners at form -1, head
+   angle limits, brows, hidden-part art behind hair and jaw.
+5. **Export for SDK 4.0** (not psd2live's 5.0 default) from Cubism, then fix the open mouth's texture coordinates
+   (Cubism takes them from the closed shape) with `docs/phase0-scripts/patch_mouth_uv.py` and a per-character
+   `mouth_uvs.json` (bad values from the Cubism export, good ones from psd2live's own `.moc3`). No script extracts
+   them: load each `.moc3` in Cubism Core and copy the open mouth mesh's vertex UVs (`drawables.vertexUvs`) into
+   `bad` and `good`.
+6. **Run the polish checklist below.**
+
+A psd2live re-export overwrites every hand fix. After step 4, edit only inside Cubism; if the art changes, use
+"Replace [old .psd]" (`cubism-rigging.md`), not a new psd2live run. Back up the `.cmo3` after each block.
+
+## Hidden art for head turns (what made Ember choppy)
+Measured on Ember (AI-split art): finer psd2live meshes (`--mesh-spacing 24`) changed nothing, so choppy turns come from
+missing art, not from mesh density. psd2live turns parts as depth layers and shows whatever is behind them. Before
+running it, check the PSD for each of these (the first two are scripted in `rename_ember.py`):
+- **Eye whites solid under the iris.** psd2live clips each iris to its eye white; a hole in the white where the iris
+  sits makes the iris vanish. Fill the white under the iris and any enclosed hole.
+- **Eye whites carry no skin.** A skin patch on the eye-white layer squashes into a smudge when the eye closes. Cut the
+  layer to the eye opening, fill it flat white and repaint the face around it as plain skin (`rename_ember.py`).
+- **Neck runs up behind the jaw.** A neck that starts at the chin shows back hair through the gap when the head tilts up.
+  Extend it up inside the face outline with its own top colour.
+- **Back hair is a depth layer.** psd2live shifts it against the head as the head turns, so a flat back hair shows as a
+  brown dome at the extreme angles (X 45, Y 30). Pulling its outline in by 16 px and widening the neck behind the jaw
+  were tried on Ember and did not remove it (the neck widening added visible patches), so do not rely on art for the
+  extremes: cap the head angles. Inside the caps the dome is gone.
+- **Body art behind the braid.** If the braid hid the collar and shoulder, a tilt shows grey there. Generate the sheet
+  again with the braid behind the back (`art-generation.md`), check it lines up with the sheet, and fill the hidden
+  jacket pixels from it, plus a still copy of the neck base under the collar opening (`rename_ember.py`). Worked on
+  Ember. Mirroring the other side of the body into the hole looked worse.
+- **Covered edges of hair pieces, braids and sleeves are drawn, not cut.** Hair pieces end where the head hid them; at
+  a tilt that edge shows as a chopped end. Paint 20 to 40 px past the covered edge, and put body art behind a braid.
+- **Check by turning, not at rest.** Run `contact_sheet.py` face crop and look at X, Y and Z at the cap and at the
+  extreme; the scripted `--motion` preview drives head, body X, blink, mouth and breath to their full ranges (head 45/30/30), so judge a preview
+  made on a copy with the ranges patched to the caps (Ember: X 12, Y 10, Z 20), or it shows poses no app will use.
+
+**Next character: generate turned and tilted art.** Parallax of front art cannot invent the hidden sides. Ask the image
+model for the same character turned about 20 degrees left and right and tilted about 15 degrees left and right (same
+framing, flat key background), plus the back hair and neck from those angles. Use them as reference to paint the covered
+edges, back hair and neck-behind-braid, or as extra poses to crossfade, so the extremes can be shipped instead of capped.
+Shipping the caps in the model itself (moc3 parameter min/max, Ember: AngleX 12, Y 10, Z 20) makes any app clamp;
+this repo has no script for that patch.
+
+Even with this, set a head cap in the app and run the polish checklist; it reduces choppy turns, it does not remove
+the need to check them.
+
+## Polish checklist
+Run in order, at the real display size, in the target app. Any failure goes back to step 4. A FREE model is held to
+these checks only as far as the caps allow; gestures (item 9) are PRO only.
+
+1. Layer names and parent deformers: face parts under Face Rotation, arms and sleeves under Breath, no stray parts.
+2. `audit_moc3.py` on the export: parameter ids match what the app writes, caps noted, moc3 version loads.
+3. `contact_sheet.py` on the export: no gaps, specks, halos or doubled parts at any parameter min and max.
+4. Head turns: X, Y, Z alone and combined at the app's own limits, no fragments at hair, ribbons, jaw or neck.
+   Cap the limits where artifacts start.
+5. Blink: full and half closed, no dark line on the lid, no iris showing through.
+6. Mouth: open 0 to 1 and form -1, 0, +1 alone and with the head turned, no teeth or tongue outside the lips.
+7. Brows and expressions: every `.exp3.json` and each blush or tear parameter in its own tile, no pieces or leaks.
+8. Motion: `contact_sheet.py --motion` with physics. Hair, breath and fades move without popping.
+9. PRO only: each gesture reads at mascot size; both arm layers do not ghost during the crossfade.
+10. Identity: side by side with the approved sheet; same face, colours and proportions.
+11. Loads in the Cubism runtime at the intended export version, in the target app.
+12. Short preview recording; the user approves it.
+
+Record the outcome per item in the manifest `notes` (pass, fail with fix, or accepted defect with the reason).
+
+## FREE variant (reduced)
+psd2live's output (80 parameters, 38 meshes, 43 warps) is over the FREE parameter cap, so FREE does not use it as is.
+Rig by hand with `cubism-rigging.md` (standing model: about 28 meshes, 25 deformers, 27 parameters), and use psd2live's
+export only as a reference for names and keyform values. Stay inside the caps in `export-runtime.md`: 30 parameters,
+2 per object, 100 meshes, 50 deformers, one 2048 texture. Keep the standard parameters (head X/Y/Z, body, eye open,
+mouth open and form, brows, breath) and drop the extras first: gesture arms, tears, blush, eye smiles, extra physics
+chains. Run the polish checklist with these differences: item 9 is skipped, items 3 to 8 cover only the parameters
+that exist, and the manifest `notes` say which were dropped for the caps.

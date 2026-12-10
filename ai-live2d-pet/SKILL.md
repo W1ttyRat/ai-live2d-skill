@@ -12,6 +12,7 @@ character sheet (AI, flat key background)
   -> keyed + split into named layers, hidden parts filled   (scripts/, references/layer-split.md)
   -> .ora with groups -> .psd (export_psd.py or Krita)      (references/krita-psd.md)
   -> Cubism: mesh, deformers, parameters, keys              (references/cubism-rigging.md)
+     PRO: psd2live first rig, then polish checklist         (references/psd2live-rigging.md)
   -> Export For Runtime moc3 + texture atlas                (references/export-runtime.md)
 ```
 
@@ -59,6 +60,9 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   silhouette; regenerate instead.
 - **Ask the image model for parts, not just a sheet.** Hidden areas (face under bangs, eye whites, mouth interior,
   hands, neck behind collar) are the weak point. Request them as separate images with identical framing.
+- **Hidden art decides how turns look.** The rig only moves what is drawn. Ask for hair pieces and braids drawn
+  past where they are covered and a neck that runs up under the jaw, and expect to cap the head angles (psd2live's depth
+  layers show back hair at the extremes); check the PSD before psd2live (`psd2live-rigging.md`, section on hidden art for head turns).
 - **Paint gestures, do not rotate flat arms.** Rotating arm layers at shoulder and elbow does not read as a gesture.
   Generate a separate painted arm per pose and crossfade to it (`cubism-rigging.md`).
   Each one costs a parameter: FREE has about 3 to spare past the standard 27, so more gestures need PRO.

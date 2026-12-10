@@ -63,7 +63,16 @@ Replace the bracketed words; end each with "Nothing else in the frame, solid pla
   irises and eye whites, mouth closed, flat even skin tone, no cast shadow".
 - Mouth: "same face, zoomed in, flat skin, mouth wide open in a happy smile showing teeth, tongue and dark interior".
 - Lids: "a 3 by 1 row of the same face: eyes fully open, half closed, fully closed with a curved lash line".
+- Turned and tilted heads: "same character, head and shoulders, turned 20 degrees to her left" (then right), and "head tilted 15 degrees to the side" (then other side), same framing and scale. Used to paint hidden hair, neck and braid edges for head turns.
+- Moving parts, decided on Ember: generate more art than the rest pose needs. Each part that moves on its own (every
+  hair lock and the braid, back hair, neck) is drawn complete, including what other parts cover, and the body behind it
+  too. Cutting these from the one sheet leaves flat edges that show as cuts when the head turns.
+- Uncovered body (when a braid or long lock hides the collar or shoulder): "edit this illustration: keep everything
+  identical (framing, size, pose, outfit, background) and change only the hair: the braid now hangs behind the back, so
+  the collar and shoulders are uncovered". On Ember the result was pixel-aligned with the sheet.
 - Back hair: "same character seen from directly behind, head and shoulders only, showing the full back of the hair".
+  Ask for braids and side locks drawn complete. A flat back hair shows as a dome at extreme head turns
+  (`psd2live-rigging.md`); that is limited by capping the angles, not by the art.
 - Jacket fill: "only the [jacket] from the front with both arms removed, no head, shoulder seams and armholes open".
 - Thighs: "legs only" keeps cutting them off. Ask for the whole figure, head to boots, "dressed only in a plain grey
   t-shirt and short shorts ending high on the thigh", with margin.
