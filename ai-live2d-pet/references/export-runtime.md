@@ -8,9 +8,10 @@
 - PRO has no such caps; there is a time-limited trial (the user starts it; confirm it was not used before) and
   paid months. Edits past the caps need PRO, files exported during a licence stay usable.
 - Licence: FREE commercial use is limited to general users and small businesses (sales under 10 million yen per year);
-  larger organisations need PRO. Trial use is for evaluation, not commercial. Publishing with the Cubism SDK is exempt
-  from the SDK Release License for individuals and small businesses, except for "expandable applications" (avatar or
-  streaming apps that take any number of models; a pet that loads user models may count). Checked 2026-12-10, confirm
+  larger organisations need PRO. Trial use is for evaluation, not commercial. Publishing with the Cubism SDK needs
+  an SDK Release License and a fee for larger businesses; individuals and small businesses are exempt, except for
+  "expandable applications" (avatar or streaming apps that take any number of models; a pet that loads user models may
+  count), which need Live2D's review and a special publication agreement before release. Checked 2026-12-10, confirm
   current terms on live2d.com before shipping.
 - Never copy parts from Live2D sample models.
 

@@ -61,9 +61,10 @@ Checked 2026-12-10; a summary, not legal advice. Terms change, so read the linke
   and includes none of its code. Its README and third-party notices say nothing about who owns the files it generates.
 - **Cubism FREE:** commercial use only for general users and small businesses (yearly sales under 10 million yen).
   Larger organisations need PRO. ([comparison](https://www.live2d.com/en/cubism/comparison/))
-- **Publishing with the Cubism SDK:** individuals and small businesses need no SDK Release License, except for
-  "expandable applications" (for example avatar or live streaming apps that take any number of models). A desktop pet
-  that loads user models may count; ask Live2D. ([SDK license](https://www.live2d.com/en/sdk/license/))
+- **Publishing with the Cubism SDK:** larger businesses need an SDK Release License and pay for it.
+  Individuals and small businesses are exempt, except for "expandable applications" (for example avatar or live streaming
+  apps that take any number of models), which need Live2D's review and a special publication agreement before release.
+  A desktop pet that loads user models may count; ask Live2D. ([SDK license](https://www.live2d.com/en/sdk/license/))
 - **Image tools:** the [OpenAI terms](https://openai.com/policies/terms-of-use/) forbid automatically or
   programmatically extracting output, and [Google's terms](https://policies.google.com/terms) forbid automated access
   against a site's machine-readable instructions. Having Claude drive the web page may break them and put your account

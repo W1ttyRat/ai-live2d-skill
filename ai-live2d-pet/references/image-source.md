@@ -19,6 +19,6 @@ For a character picture to build from (any `image_tool`):
    `art-generation.md`: one figure, front view, full body, figure about 2000 px tall, arms and hair clear of the torso,
    flat key background, no effects. List what fails.
 3. **Redraw** unless everything passes. Copy the picture to `art-src/ai/input.<ext>`, attach it to the chosen web tool
-   and use the Live2D-clean prompt from `art-generation.md`. If `image_tool` is `user`, there is no generator:
-   give the user the list of failures and ask for a new picture or a generator.
+   and use the Live2D-clean prompt from `art-generation.md`. If `image_tool` is `user`, give the user the
+   list of failures and that prompt to run in their own image tool; if they have none, ask for a new picture.
 4. The redraw (or the passing picture) goes to checkpoint 1: the user compares it with the original for identity.
