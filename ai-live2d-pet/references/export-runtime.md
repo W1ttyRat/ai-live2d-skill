@@ -24,7 +24,7 @@
    hyphenated names, e.g. `mychar-walk.moc3`),
    plus `<name>.physics3.json` if the model has physics. Restart the app or dev server after swapping model files, a
    reload can mix old and new.
-4. `python -I scripts/audit_moc3.py path/to/model.moc3` to check counts and parameter ids (v3 files only).
+4. `python -I scripts/audit_moc3.py path/to/model.moc3` to check counts and parameter ids (moc3 3 to 5).
    `python -I scripts/contact_sheet.py path/to/model.model3.json sheet.png` renders every parameter limit and the head
    and body combinations into one PNG; read it for gaps, specks and doubled parts (`--crop 0.2,0,0.6,0.35` zooms on
    the head). It needs Edge or Chrome, internet access and a `.model3.json`; these tiles are static. Add `--motion`

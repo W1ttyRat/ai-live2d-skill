@@ -88,7 +88,7 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   (needs psd-tools).
 - `scripts/composite_preview.py`: composite layers over a chosen colour to check a split.
 - `scripts/audit_moc3.py`: print parts, deformers, meshes and parameters of exported `.moc3` files and flag FREE caps
-  (moc3 version 3 only).
+  (moc3 3 to 5; also flags invalid parameter ids).
 
 The per-character *split script* is a short file of measurements (polygons, landmarks, colour thresholds) that calls
 `split_lib.py`; see `layer-split.md`. Do not copy another character's numbers.
