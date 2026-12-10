@@ -65,7 +65,8 @@ Ask for each as its own image, same framing and scale as the sheet, same backgro
   Use Gemini first, ChatGPT for hands and cuffs. Always attach the sheet and keep prompts short and plain.
 - Start Gemini prompts with "Generate an image:", otherwise it may answer with text only. If it only generates on a
   second message, attach the sheet in the first. At most two chats at a time.
-- Gemini often refused or failed the extras (bald head, bent forearm). Reword to "arm from elbow to fingertips".
+- Gemini often failed the extras (bald head, bent forearm). For arms, ask for "arm from elbow to fingertips" from the
+  start. For refusals see "Writing part prompts".
   "Held by the collar" and "lying on her side" prompts were refused or errored.
 - ChatGPT free plan gave about 3 images then a daily limit. Hitting a limit: wait, do not upgrade.
 - "Download full size" saves a `*_Generated_Image_*.jpg`; pick the file that is new after the click.

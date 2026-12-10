@@ -8,8 +8,9 @@ recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix
 ## Steps
 1. **Prepare the PSD** (the workarounds that Phase 0 needed; each failed without it):
    - Rename layers to psd2live's names (left and right are the character's own). Check its layer spec first.
-   - Keep alternate poses (gesture arms) out of the first run, because psd2live draws them all at once; add them in
-     step 4. Trim each layer to its pixels, flatten groups (groups give invalid part IDs).
+   - Keep every alternate state out of the first run, because psd2live cannot switch them and draws them all at once:
+     pose arms, extra hand shapes (fist, pointing), half-closed lashes, lid layers and tears. The closed lashes stay,
+     as `eye close`. Gesture arms are added in step 4. Trim each layer to its pixels, flatten groups (groups give invalid part IDs).
    - Move one side hair layer to the top of the stack (else the `.cmo3` is corrupt).
    - Mouth: one closed and one open drawing, not skin covers. Closed lip line as one curve, open drawing at 70%.
    - Fill holes in the face layer under the lips (`check_psd.py` does not detect them, so look at the layer itself).
@@ -28,14 +29,16 @@ recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix
      Ember: `hair_front` to `front hair 1`, `hair_tail` to `back hair 1`, `lash` to `eyelash`, `sleeve/hand` to
      `handwear 1/2`, `jacket/shirt` to `topwear 1/2`, `bow` to `neckwear`, `skirt` to `bottomwear`, `legs/socks` to
      `legwear 1/2`, `boots` to `footwear`.
-2. **First run from the command line** (in Phase 0 the GUI export gave invalid parameter ids). Record the psd2live
-   version in the manifest. Check the output with step 5's audit.
+2. **Test run from the command line**, to find PSD problems before editing (tried on 3.9.1):
+   `PSD2Live.exe --input character.psd --output out`. Run step 5's audit and `contact_sheet.py` on the output, and
+   record the psd2live version in the manifest. `--help` lists the options (`--head-strength`, `--mesh-spacing`).
 3. **Open the project in psd2live** and save it as `.psd2live`: import the same prepared PSD in the desktop app, or
-   through MCP (`project_import_psd`). The command-line output is not a project. Not tried here.
+   through MCP (`project_import_psd`). The test run does not make a project. Not tried here.
 4. **Fix through the MCP** (section below), in this order: blush, eyelids (iris opacity 0 at eye open 0), mouth corners
    at form -1, head angle limits, brows, hidden-part art, then gesture arms if the target app drives them.
 5. **Export the `.moc3`** (Cubism 5.0, the default) and the `.cmo3` from psd2live. Run
-   `python -I scripts/audit_moc3.py <model>.moc3`: stop and report if it prints BAD IDS or cannot read the file. Check
+   `python -I scripts/audit_moc3.py <model>.moc3`. If it prints BAD IDS or cannot read the file, stop and tell the
+   user: the choice is the test run's output (no MCP fixes) or the Cubism Editor fallback. Check
    that the target app's Cubism Core loads moc version 5 (Core 5.1.0 does). Export from the app after edits is not
    tried here.
 6. **Run the polish checklist below.** Failures go back to step 4, art problems to the images or PSD.
@@ -108,14 +111,15 @@ the need to check them.
 Run in order, at the real display size, in the target app. Any failure goes back to step 4. A hand-rigged FREE model
 is held to these checks only as far as the caps allow.
 
-1. Layer names and parent deformers: face parts under Face Rotation, arms and sleeves under Breath, no stray parts.
+1. Layers and parents: face parts move with the head, arms and sleeves with the body, no stray parts.
 2. `audit_moc3.py` on the export: no BAD IDS, parameter ids match what the app writes, moc3 version loads.
 3. `contact_sheet.py` on the export: no gaps, specks, halos or doubled parts at any parameter min and max.
 4. Head turns: X, Y, Z alone and combined at the app's own limits, no fragments at hair, ribbons, jaw or neck.
    Cap the limits where artifacts start.
 5. Blink: full and half closed, no dark line on the lid, no iris showing through.
 6. Mouth: open 0 to 1 and form -1, 0, +1 alone and with the head turned, no teeth or tongue outside the lips.
-7. Brows and expressions: every `.exp3.json` and each blush or tear parameter in its own tile, no pieces or leaks.
+7. Brows and expressions: every `.exp3.json` and each blush or other effect parameter in its own tile, no pieces or
+   leaks.
 8. Motion: `contact_sheet.py --motion` with physics. Hair, breath and fades move without popping.
 9. If the target app uses gestures: each one reads at mascot size; both arm layers do not ghost during the crossfade.
 10. Identity: side by side with the approved sheet; same face, colours and proportions.

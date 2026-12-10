@@ -10,8 +10,8 @@ Finish a phase, save state, then tell the user to start a new session. Do not ca
 | --- | --- | --- |
 | A. Art | idea, prompts, Gemini sheet and parts, downloads | checkpoint 2 approved, files in `art-src/ai/` |
 | B. Layers | key, split script, `.ora`, `.psd` | checkpoint 3 approved, `.psd` saved |
-| C. Rig | Cubism import, mesh, deformers, parameters | all planned parameters keyed |
-| D. Export | Export For Runtime, `audit_moc3.py`, test load | `.moc3` verified |
+| C. Rig | psd2live test run, project, fixes through MCP | polish checklist defects fixed |
+| D. Export | psd2live `.moc3` export, `audit_moc3.py`, test load | `.moc3` verified |
 
 Walk and seated models are their own sessions (repeat B to D).
 
