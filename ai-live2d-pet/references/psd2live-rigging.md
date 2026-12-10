@@ -11,13 +11,19 @@ manual recipe in `cubism-rigging.md`.
    - Drop alternate poses, trim each layer to its pixels, flatten groups (groups give invalid part IDs).
    - Move one side hair layer to the top of the stack (else the `.cmo3` is corrupt).
    - Mouth: one closed and one open drawing, not skin covers. Closed lip line as one curve, open drawing at 70%.
-   - Fill holes in the face layer under the lips; run `check_psd.py` first.
+   - Fill holes in the face layer under the lips (`check_psd.py` does not detect them, so look at the layer itself).
    - Hidden art for turns: see the section below; psd2live cannot invent art that the PSD lacks.
    - Worked examples: `docs/phase0-scripts/rename_volt.py` (hand-made Volt) and `rename_ember.py` (AI-split Ember:
-     eye white fill, neck extension, mouth redraw; names and coordinates are re-measured per character). Name map used there: `hair_back` to `back hair`, `hair_front_a/b/c` to `front hair 1/2/3`,
-     `hair_side` to `front hair 4`, `hair_tail` to `back hair 1/2`, `leg` to `legwear`, `upper_arm/forearm/hand` to
-     `handwear 1/2/3`, `iris` to `irides`, `lash_open` to `eyelash`, `lash_closed` to `eye close`, `brows` to
-     `eyebrow`, `ribbon` to `headwear`, and `-l` / `-r` suffixes with the character's own sides.
+     eye white fill, neck extension, mouth redraw; names and coordinates are re-measured per character). `docs/` is in
+     the [repo](https://github.com/W1ttyRat/ai-live2d-skill/tree/main/docs/phase0-scripts), not in a copied skill folder.
+   - Name maps (`-l` / `-r` suffixes with the character's own sides). Both: `hair_back` to `back hair`, `hair_side` to
+     `front hair 4`, `iris` to `irides`, `brows` to `eyebrow`.
+     Volt: `hair_front_a/b/c` to `front hair 1/2/3`, `hair_tail` to `back hair 1/2`, `leg` to `legwear`,
+     `upper_arm/forearm/hand` to `handwear 1/2/3`, `lash_open` to `eyelash`, `lash_closed` to `eye close`, `ribbon` to
+     `headwear`.
+     Ember: `hair_front` to `front hair 1`, `hair_tail` to `back hair 1`, `lash` to `eyelash`, `sleeve/hand` to
+     `handwear 1/2`, `jacket/shirt` to `topwear 1/2`, `bow` to `neckwear`, `skirt` to `bottomwear`, `legs/socks` to
+     `legwear 1/2`, `boots` to `footwear`.
 2. **Run from the command line** (the GUI export gave invalid IDs). Record the psd2live version in the manifest.
 3. **Open the `.cmo3` in Cubism, save, close, reopen.** If it does not survive, stop: adapt the PSD, rerun.
 4. **Fix in Cubism** (the known weak spots, in this order): blush parameter (replace unused `ParamCheek` with a normal
@@ -25,7 +31,9 @@ manual recipe in `cubism-rigging.md`.
    angle limits, brows, hidden-part art behind hair and jaw.
 5. **Export for SDK 4.0** (not psd2live's 5.0 default) from Cubism, then fix the open mouth's texture coordinates
    (Cubism takes them from the closed shape) with `docs/phase0-scripts/patch_mouth_uv.py` and a per-character
-   `mouth_uvs.json` (bad values from the Cubism export, good ones from psd2live's own `.moc3`).
+   `mouth_uvs.json` (bad values from the Cubism export, good ones from psd2live's own `.moc3`). No script extracts
+   them: load each `.moc3` in Cubism Core and copy the open mouth mesh's vertex UVs (`drawables.vertexUvs`) into
+   `bad` and `good`.
 6. **Run the polish checklist below.**
 
 A psd2live re-export overwrites every hand fix. After step 4, edit only inside Cubism; if the art changes, use
@@ -52,14 +60,15 @@ running it, check the PSD for each of these (the first two are scripted in `rena
 - **Covered edges of hair pieces, braids and sleeves are drawn, not cut.** Hair pieces end where the head hid them; at
   a tilt that edge shows as a chopped end. Paint 20 to 40 px past the covered edge, and put body art behind a braid.
 - **Check by turning, not at rest.** Run `contact_sheet.py` face crop and look at X, Y and Z at the cap and at the
-  extreme; the scripted `--motion` preview drives every parameter to its full range (45/30/30), so judge a preview
+  extreme; the scripted `--motion` preview drives head, body X, blink, mouth and breath to their full ranges (head 45/30/30), so judge a preview
   made on a copy with the ranges patched to the caps (Ember: X 12, Y 10, Z 20), or it shows poses no app will use.
 
 **Next character: generate turned and tilted art.** Parallax of front art cannot invent the hidden sides. Ask the image
 model for the same character turned about 20 degrees left and right and tilted about 15 degrees left and right (same
 framing, flat key background), plus the back hair and neck from those angles. Use them as reference to paint the covered
 edges, back hair and neck-behind-braid, or as extra poses to crossfade, so the extremes can be shipped instead of capped.
-Ship the caps in the model itself: patch the moc3 parameter min/max (Ember: AngleX 12, Y 10, Z 20) so any app clamps.
+Shipping the caps in the model itself (moc3 parameter min/max, Ember: AngleX 12, Y 10, Z 20) makes any app clamp;
+this repo has no script for that patch.
 
 Even with this, set a head cap in the app and run the polish checklist; it reduces choppy turns, it does not remove
 the need to check them.
