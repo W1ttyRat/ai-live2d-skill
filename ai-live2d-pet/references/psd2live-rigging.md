@@ -37,14 +37,18 @@ missing art, not from mesh density. psd2live turns parts as depth layers and sho
 running it, check the PSD for each of these (the first two are scripted in `rename_ember.py`):
 - **Eye whites solid under the iris.** psd2live clips each iris to its eye white; a hole in the white where the iris
   sits makes the iris vanish. Fill the white under the iris and any enclosed hole.
+- **Eye whites carry no skin.** A skin patch on the eye-white layer squashes into a smudge when the eye closes. Cut the
+  layer to the eye opening, fill it flat white and repaint the face around it as plain skin (`rename_ember.py`).
 - **Neck runs up behind the jaw.** A neck that starts at the chin shows back hair through the gap when the head tilts up.
   Extend it up inside the face outline with its own top colour.
 - **Back hair is a depth layer.** psd2live shifts it against the head as the head turns, so a flat back hair shows as a
   brown dome at the extreme angles (X 45, Y 30). Pulling its outline in by 16 px and widening the neck behind the jaw
   were tried on Ember and did not remove it (the neck widening added visible patches), so do not rely on art for the
   extremes: cap the head angles. Inside the caps the dome is gone.
-- **Body art behind the braid.** If the braid hid the collar and shoulder, a tilt shows grey there. Mirroring the other
-  side into the hole was tried on Ember and looked worse (ragged blob). Paint it or generate a turned view for it.
+- **Body art behind the braid.** If the braid hid the collar and shoulder, a tilt shows grey there. Generate the sheet
+  again with the braid behind the back (`art-generation.md`), check it lines up with the sheet, and fill the hidden
+  jacket pixels from it, plus a still copy of the neck base under the collar opening (`rename_ember.py`). Worked on
+  Ember. Mirroring the other side of the body into the hole looked worse.
 - **Covered edges of hair pieces, braids and sleeves are drawn, not cut.** Hair pieces end where the head hid them; at
   a tilt that edge shows as a chopped end. Paint 20 to 40 px past the covered edge, and put body art behind a braid.
 - **Check by turning, not at rest.** Run `contact_sheet.py` face crop and look at X, Y and Z at the cap and at the
