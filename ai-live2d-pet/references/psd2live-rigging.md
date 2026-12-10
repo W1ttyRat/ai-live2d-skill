@@ -97,6 +97,17 @@ canvas size from the overview; a wrong rectangle renders blank).
   normalised to the mesh bounds, at the elbow) on the forearm at `ParamHandR` -1 and 1. `author_axis` with
   `mirror: true` reported success for this rotation but did not move the mesh. desktop-hub's wave pose drives
   `ParamArmWaveR` and `ParamHandR`; the thinking state drives `ParamArmThinkL`.
+- **Hair and cloth motion (simulation), untested here.** From psd2live's `docs/en/guide/SIMULATION.md` and
+  `docs/en/agent/MCP_AUTHORING.md`; correct this entry after the first run. The simulation moves each mesh from
+  weights, then bakes to `ParamSim...` parameters and `PhysicsSim_...` pendulums that the export carries.
+  1. `model_apply_preset` `clothing` (then `front_hair`, `back_hair`), or `simulation_put` on the skirt, sleeve, bow
+     and hair meshes.
+  2. Pin weights decide what stays put: 1 follows the body (waistband, shoulder seam, hair roots), 0 swings freely
+     (hem, tips). Fix them with `vertex_group_paint`.
+  3. Inputs must include head and body angles; cloth takes only `ParamBodyAngleY` for vertical motion.
+  4. `simulation_bake`, then `simulation_compare`. A stale or unbaked simulation is not exported.
+  5. Preview with body X and Y moving, and run `audit_moc3.py`: simulation parameters from an app-imported project
+     may be named `modifier:...` (first recipe above), which the audit rejects.
 - **Brows (or lashes) show through the bangs.** psd2live does this on purpose with copies drawn over the hair. Turn it
   off: `modifier` `stack` gives the ids, then `enable` with `enabled: false` on `brow.see-through` (lashes:
   `eye.see-through`). `settings_update` refuses `seeThroughBrows` on a project with a modifier stack.
