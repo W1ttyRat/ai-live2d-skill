@@ -9,11 +9,11 @@ author's desktop pet app, the "target app" below).
 
 In this plan, "user" means the person running the skill and "author" means the maintainer of this repo.
 
-- Before generating any image, the skill asks where to generate it: a web tool (for example Gemini or ChatGPT), a local
-  AI (the user gives its address or how to run it), or images the user supplies. The choice is saved in the manifest.
+- Before generating any image, the skill asks where to generate it: a web tool (for example Gemini or ChatGPT)
+  or images the user supplies. The choice is saved in the manifest.
   Art is not uploaded to a service the user did not pick.
 - Output: `.moc3`, textures, `physics3.json` and an editable `.cmo3`.
-- Cubism PRO is the quality target. FREE stays as a basic tier with a lower bar. Local GPU models are optional upgrades.
+- Cubism PRO is the quality target. FREE stays as a basic tier with a lower bar. No local AI models are used.
 - FREE caps: 30 parameters, 2 parameters per object, 100 meshes, 50 deformers, one 2048 texture.
 - Not in scope: 3D, a standalone app, copying existing characters.
 
@@ -59,10 +59,10 @@ Each ends with a user checkpoint.
 | --- | --- | --- |
 | 0 | Test psd2live (details below) and make any PRO-only comparison | Go or no-go written down, with side by side captures against the hand rig |
 | 1 | Quality harness: script that renders each parameter at min and max, plus head X/Y/Z and body combinations, into one contact sheet. First choose the renderer (Cubism Core in a headless browser, the target app, or psd2live) | Shows defects that were listed by hand for one existing model before the run |
-| 2 | Image source: ask where to generate, support web tools, a local AI and user-supplied images; define how a local AI is called and update `init_project.py`, which accepts only `gemini` and `chatgpt`. Image input: accept a user's picture, check it is usable (pose, resolution; ask the user to confirm the rights), redraw to a rig-ready sheet | One image-based character reaches an approved layer preview; a local AI produces one sheet |
+| 2 | Image source: ask where to generate, support web tools and user-supplied images; update `init_project.py`, which accepts only `gemini` and `chatgpt`. Image input: accept a user's picture, check it is usable (pose, resolution; ask the user to confirm the rights), redraw to a rig-ready sheet | One image-based character reaches an approved layer preview |
 | 3 | Splitting: reusable helpers for keying, alignment, colour match and hidden-part fill | A new character needs only measurements, not a new script from scratch |
 | 4 | PRO rigging path from phase 0 result, with a fixed polish checklist; then the reduced FREE variant | One new PRO character passes the quality bar; one FREE model passes the quality bar as far as the caps allow |
-| 5 | Optional upgrades: local GPU part generation and decomposition | Each shows a visible gain, else dropped |
+| 5 | Dropped 2026-12-10: local GPU part generation and decomposition (see Open questions) | Nothing to do |
 | 6 | Release: update skill, evals, README, licence notes; decide the default Cubism edition (`init_project.py` sets `free`) | A fresh user finishes a model from text and one from an image |
 
 ### Phase 0 details
@@ -98,5 +98,6 @@ desktop-hub drives most movement from code, so it needs motion file playback bef
 - Fully automatic output at this quality bar is not proven by anything found. Expect hand polish.
 
 ## Open questions
-- Which GPU does the author have for testing local models (decides phase 5)?
+- Local AI: dropped 2026-12-10 by the author's decision, so the skill uses none. See-through decomposition on an 8 GB
+  RTX 3070 Ti also produced no layers in three tries.
 - Are walk and seated models required for release, or only the standing one?

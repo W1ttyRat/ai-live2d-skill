@@ -6,7 +6,9 @@ Cubism and the rigging notes expect.
 ## 1. Key the background
 `python -I scripts/key_background.py in.jpg out.png --key magenta` (or `green`). Formula: `m = min(R,B) - G`,
 alpha = `1 - clip((m-70)/110, 0, 1)`, binary opening to remove speckle, strip a 2 px fringe. Green key uses the
-mirror formula `G - max(R,B)`. Glitch bars or specks on the outline: rebuild rows along the edge slope (symmetric art:
+mirror formula `G - max(R,B)`. If an off-shade background (dull pink, not magenta) stays
+opaque, lower the thresholds (for example `--lo 15 --hi 45`): set `--hi` just under the background's own
+`min(R,B) - G` and check the result on a contrasting colour. Glitch bars or specks on the outline: rebuild rows along the edge slope (symmetric art:
 mirror pixels). Do not inpaint every key-coloured pixel, it smears the glow rim.
 
 ## 2. Write the split script (measurements only, helpers in `scripts/split_lib.py`)
