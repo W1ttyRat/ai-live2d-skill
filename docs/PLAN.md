@@ -23,7 +23,7 @@ text or image -> approved sheet -> part images (list in references/art-generatio
   -> split scripts -> layered PSD
   -> psd2live: automatic rig, physics and motions
   -> fixes through psd2live's MCP (art problems go back to the images or PSD, then Reload PSD)
-  -> psd2live .moc3 export -> automated checks -> preview -> user approval
+  -> psd2live .moc3 export (check it in phase A: in phase 0 the GUI export had invalid ids) -> automated checks -> preview -> user approval
 ```
 - Art decides quality: generate every part that moves or is hidden as its own image, complete.
 - Claude does not drive the Cubism Editor. It works through files and psd2live's MCP.
@@ -40,10 +40,11 @@ text or image -> approved sheet -> part images (list in references/art-generatio
 4. Loads in the target app's Cubism runtime.
 5. The user approves a short preview recording.
 
-Arm gestures are not required until psd2live is shown to support them.
+Arms are part of the model. Gesture poses the target app drives (desktop-hub) are painted arms with parameters added
+through the MCP (not tried).
 
 ## What is known
-- Phase 0 (psd2live 3.9.1, [result](phase0-psd2live.md)): go. Five defects remained: dark line on the eyelids in a
+- Phase 0 (psd2live 3.9.1, [result](phase0-psd2live.md)): go. On the Volt model five defects remained: dark line on the eyelids in a
   blink, flat frown, heavy brows over the bangs, fragments at the head angle limits, unused blush parameter.
 - desktop-hub's Cubism Core 5.1.0 loads psd2live's 5.0 `.moc3` (checked 2026-12-10, loading only).
 - psd2live's MCP can edit keys, deformers and parameters and render poses (from its docs, not tried).
@@ -51,13 +52,13 @@ Arm gestures are not required until psd2live is shown to support them.
 
 ## Phases
 Each ends with a user checkpoint. Earlier phases (psd2live test, quality harness, image input, splitting helpers,
-first release docs) are done.
+first release docs) are done. Phase A starts after this plan is merged.
 
 | # | Work | Done when |
 | --- | --- | --- |
-| A | On the existing Ember model: load psd2live's own `.moc3` in the target app, then fix one of the five defects through the MCP | Draws and animates correctly, the fix survives export, token use noted. If not, revisit this plan |
-| B | Fix the remaining defects the same way and record each recipe in `references/psd2live-rigging.md` | Ember passes the quality bar |
-| C | One new character from text with the full image list | Passes the quality bar; images, retries and token use noted |
+| A | One new character through the whole new pipeline, from text, with the full image list | An export from the psd2live app passes `audit_moc3.py` and animates in the target app; images, retries and token use noted. If not, revisit this plan |
+| B | Fix its defects through the MCP, including gesture arms, and record each recipe in `references/psd2live-rigging.md` | The model passes the quality bar |
+| C | Second character, from a user image | Passes the quality bar with the recorded recipes |
 | D | Update the skill: psd2live as the main path, Cubism rigging as fallback, drop the edition question from the main flow; README, evals, licence notes | A fresh user finishes a model from text and one from an image |
 
 ## Later feature: animate command

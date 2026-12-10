@@ -114,9 +114,6 @@ Replace the bracketed words; end each with "Nothing else in the frame, solid pla
   Ask for braids and side locks drawn complete. A flat back hair shows as a dome at extreme head turns
   (`psd2live-rigging.md`); that is limited by capping the angles, not by the art.
 
-The head close-up check, the mask fill and the part prompt rules come from the
-[psd2live-examples](https://github.com/tsunehimatoi/psd2live-examples) write-ups (CC0, other image tools, not tested
-with Gemini or ChatGPT here unless stated).
 - Jacket fill: "only the [jacket] from the front with both arms removed, no head, shoulder seams and armholes open".
 - Thighs: "legs only" keeps cutting them off. Ask for the whole figure, head to boots, "dressed only in a plain grey
   t-shirt and short shorts ending high on the thigh", with margin.
@@ -125,3 +122,7 @@ with Gemini or ChatGPT here unless stated).
 - Pose arm: "only the left arm, shoulder to fingertips, [pose]. The sleeve exactly as on the sheet: [width, cuff,
   straps, trim]. Same arm length as on the sheet." Without the sleeve description the arm comes out too slim.
   Raised arms with wide sleeves were refused repeatedly: reuse the pointing arm, rotated upward and mirrored.
+
+The head close-up check, the mask fill and the part prompt rules come from the
+[psd2live-examples](https://github.com/tsunehimatoi/psd2live-examples) write-ups (CC0, other image tools, not tested
+with Gemini or ChatGPT here unless stated).
