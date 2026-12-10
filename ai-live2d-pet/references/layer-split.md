@@ -39,6 +39,11 @@ Groups (become PSD groups, then Cubism parts): `P_Face, P_EyeL, P_EyeR, P_BrowL,
 **Left/right trap:** Cubism "L" is the character's left, which is the image right. Put `*_R` layers in `P_EyeL` and
 `P_BrowL`.
 
+**For psd2live (the main path)** the first run takes one state of everything: one closed and one open mouth drawing (no
+skin covers or separate lip lines), open lashes and closed lashes only (no half-closed lashes, no `lid_*`), the resting
+arms and no tears. Keep the other states as separate files; renaming and gesture arms are in `psd2live-rigging.md`. The
+lid, cover and all-states layers described below are for the Cubism Editor fallback.
+
 ## 4. Walk and seated variants
 - Walk (3/4, mirrored to face right): about 7 layers. Near and far leg as own layers (boot in the leg layer), thighs
   filled under, tails or pigtails a bottom layer. Compare figure width left and right of the feet against the standing

@@ -1,18 +1,23 @@
-# Rigging path: psd2live first draft, Cubism polish
+# Rigging path: psd2live, fixes through its MCP
 
-Chosen in Phase 0 (go, psd2live 3.9.1, see `docs/phase0-psd2live.md`). psd2live is GPL-3.0: run it, never copy its
-code into this repo. It turns the layered PSD into a first rig (meshes, deformers, 80 parameters, physics, `.cmo3`,
-`.moc3`), so it serves the PRO path only (FREE caps are 30 parameters). For FREE, or if psd2live fails, use the
-manual recipe in `cubism-rigging.md`.
+The main path for every model (Phase 0: go on psd2live 3.9.1, see `docs/phase0-psd2live.md`). psd2live is GPL-3.0:
+run it, never copy its code into this repo. It turns the layered PSD into a rig (meshes, deformers, 80 parameters,
+physics, `.moc3`, `.cmo3`) and is also the editor for fixing it, so no Cubism Editor or licence is needed. The manual
+recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix.
 
 ## Steps
 1. **Prepare the PSD** (the workarounds that Phase 0 needed; each failed without it):
    - Rename layers to psd2live's names (left and right are the character's own). Check its layer spec first.
-   - Drop alternate poses, trim each layer to its pixels, flatten groups (groups give invalid part IDs).
+   - Keep every alternate state out of the first run, because psd2live cannot switch them and draws them all at once:
+     pose arms, extra hand shapes (fist, pointing), half-closed lashes, lid layers and tears. The closed lashes stay,
+     as `eye close`. Gesture arms are added in step 4. Trim each layer to its pixels, flatten groups (groups give invalid part IDs).
    - Move one side hair layer to the top of the stack (else the `.cmo3` is corrupt).
    - Mouth: one closed and one open drawing, not skin covers. Closed lip line as one curve, open drawing at 70%.
    - Fill holes in the face layer under the lips (`check_psd.py` does not detect them, so look at the layer itself).
    - Hidden art for turns: see the section below; psd2live cannot invent art that the PSD lacks.
+   - If a closed mouth shows a double line, turn off psd2live's `mouthOutlineEnabled` (reported by others on 3.4.2,
+     not checked here).
+   - Remove faint leftover alpha: psd2live meshes it as solid, which shows as a coloured block.
    - Worked examples: `docs/phase0-scripts/rename_volt.py` (hand-made Volt) and `rename_ember.py` (AI-split Ember:
      eye white fill, neck extension, mouth redraw; names and coordinates are re-measured per character). `docs/` is in
      the [repo](https://github.com/W1ttyRat/ai-live2d-skill/tree/main/docs/phase0-scripts), not in a copied skill folder.
@@ -24,20 +29,49 @@ manual recipe in `cubism-rigging.md`.
      Ember: `hair_front` to `front hair 1`, `hair_tail` to `back hair 1`, `lash` to `eyelash`, `sleeve/hand` to
      `handwear 1/2`, `jacket/shirt` to `topwear 1/2`, `bow` to `neckwear`, `skirt` to `bottomwear`, `legs/socks` to
      `legwear 1/2`, `boots` to `footwear`.
-2. **Run from the command line** (the GUI export gave invalid IDs). Record the psd2live version in the manifest.
-3. **Open the `.cmo3` in Cubism, save, close, reopen.** If it does not survive, stop: adapt the PSD, rerun.
-4. **Fix in Cubism** (the known weak spots, in this order): blush parameter (replace unused `ParamCheek` with a normal
-   parameter keying blush opacity 0 to 100), eyelids (iris opacity 0 at eye open 0), mouth corners at form -1, head
-   angle limits, brows, hidden-part art behind hair and jaw.
-5. **Export for SDK 4.0** (not psd2live's 5.0 default) from Cubism, then fix the open mouth's texture coordinates
-   (Cubism takes them from the closed shape) with `docs/phase0-scripts/patch_mouth_uv.py` and a per-character
-   `mouth_uvs.json` (bad values from the Cubism export, good ones from psd2live's own `.moc3`). No script extracts
-   them: load each `.moc3` in Cubism Core and copy the open mouth mesh's vertex UVs (`drawables.vertexUvs`) into
-   `bad` and `good`.
-6. **Run the polish checklist below.**
+2. **Test run from the command line**, to find PSD problems before editing (tried on 3.9.1):
+   `PSD2Live.exe --input character.psd --output out`. Run step 5's audit and `contact_sheet.py` on the output, and
+   record the psd2live version in the manifest. `--help` lists the options (`--head-strength`, `--mesh-spacing`).
+3. **Open the project in psd2live** and save it as `.psd2live`: import the same prepared PSD in the desktop app, or
+   through MCP (`project_import_psd`). The test run does not make a project. Not tried here.
+4. **Fix through the MCP** (section below), in this order: blush, eyelids (iris opacity 0 at eye open 0), mouth corners
+   at form -1, head angle limits, brows, hidden-part art, then gesture arms if the target app drives them.
+5. **Export the `.moc3`** (Cubism 5.0, the default) and the `.cmo3` from psd2live. Run
+   `python -I scripts/audit_moc3.py <model>.moc3`. If it prints BAD IDS or cannot read the file, stop and tell the
+   user: the choice is the test run's output (no MCP fixes) or the Cubism Editor fallback. Check
+   that the target app's Cubism Core loads moc version 5 (Core 5.1.0 does). Export from the app after edits is not
+   tried here.
+6. **Run the polish checklist below.** Failures go back to step 4, art problems to the images or PSD.
 
-A psd2live re-export overwrites every hand fix. After step 4, edit only inside Cubism; if the art changes, use
-"Replace [old .psd]" (`cubism-rigging.md`), not a new psd2live run. Back up the `.cmo3` after each block.
+## Fix through the MCP (not tried here)
+psd2live's MCP server changes deformers, meshes, keyforms and parameters, and renders poses itself. Read from its docs
+for 3.9.1, so try it on a copy before relying on it.
+- Set up: open the desktop app (the server is on by default), copy the host config from Settings -> MCP (HTTP on port
+  23871 with a token; keep the token out of the repo). Keep the default slim toolset.
+- Read with `workspace_overview` / `workspace_inspect` (text), edit with `keyform_apply`, `rig_deform` and the
+  `parameter` tools, and check with `view_render_poses` (1 to 9 poses on one labelled sheet, no desktop screenshot).
+- Head turns too strong: lower `rigTuning` through `settings_update` and render again, instead of only capping the
+  app's angles.
+- Gesture arms: add each painted arm as its own layer ("Model -> Reload PSD" or a new import), then one 0 to 1
+  parameter per arm, named as the target app expects, that crossfades it with the resting arm (`cubism-rigging.md`,
+  "Arms").
+- One layer that must be both in front of and behind another (collar around the neck, braid or accessory around hair):
+  right-click it -> "Depth Split", pick the middle part, then erase from the front copy what belongs behind. The back
+  copy keeps all pixels and the two are glued, so no art has to be cut beforehand.
+- Hair, braid or tail that sways wrongly: the Swing tool builds the sway on one part, with the pivot at the real root,
+  and has a pendulum setting for physics.
+- Newer psd2live version on an existing project: "Model -> Update Generated Results" keeps manual edits; preview it
+  first.
+- Changed art: "Model -> Reload PSD" updates the textures and keeps the rig. Save the project first.
+
+## Cubism Editor fallback
+Only for what psd2live cannot fix, after all psd2live fixes: open the exported `.cmo3`, save, close and reopen it, then
+fix it there. A new psd2live export overwrites those changes, so from then on edit only in Cubism ("Replace
+[old .psd]" for changed art, `cubism-rigging.md`) and back up the `.cmo3` after each block. Exporting from Cubism for an
+older runtime (SDK 4.0) breaks the open mouth's texture coordinates; fix them with
+`docs/phase0-scripts/patch_mouth_uv.py` and a per-character `mouth_uvs.json` (bad values from the Cubism export, good
+ones from psd2live's own `.moc3`). No script extracts them: load each `.moc3` in Cubism Core and copy the open mouth
+mesh's vertex UVs (`drawables.vertexUvs`) into `bad` and `good`.
 
 ## Hidden art for head turns (what made Ember choppy)
 Measured on Ember (AI-split art): finer psd2live meshes (`--mesh-spacing 24`) changed nothing, so choppy turns come from
@@ -74,28 +108,29 @@ Even with this, set a head cap in the app and run the polish checklist; it reduc
 the need to check them.
 
 ## Polish checklist
-Run in order, at the real display size, in the target app. Any failure goes back to step 4. A FREE model is held to
-these checks only as far as the caps allow; gestures (item 9) are PRO only.
+Run in order, at the real display size, in the target app. Any failure goes back to step 4. A hand-rigged FREE model
+is held to these checks only as far as the caps allow.
 
-1. Layer names and parent deformers: face parts under Face Rotation, arms and sleeves under Breath, no stray parts.
-2. `audit_moc3.py` on the export: parameter ids match what the app writes, caps noted, moc3 version loads.
+1. Layers and parents: face parts move with the head, arms and sleeves with the body, no stray parts.
+2. `audit_moc3.py` on the export: no BAD IDS, parameter ids match what the app writes, moc3 version loads.
 3. `contact_sheet.py` on the export: no gaps, specks, halos or doubled parts at any parameter min and max.
 4. Head turns: X, Y, Z alone and combined at the app's own limits, no fragments at hair, ribbons, jaw or neck.
    Cap the limits where artifacts start.
 5. Blink: full and half closed, no dark line on the lid, no iris showing through.
 6. Mouth: open 0 to 1 and form -1, 0, +1 alone and with the head turned, no teeth or tongue outside the lips.
-7. Brows and expressions: every `.exp3.json` and each blush or tear parameter in its own tile, no pieces or leaks.
+7. Brows and expressions: every `.exp3.json` and each blush or other effect parameter in its own tile, no pieces or
+   leaks.
 8. Motion: `contact_sheet.py --motion` with physics. Hair, breath and fades move without popping.
-9. PRO only: each gesture reads at mascot size; both arm layers do not ghost during the crossfade.
+9. If the target app uses gestures: each one reads at mascot size; both arm layers do not ghost during the crossfade.
 10. Identity: side by side with the approved sheet; same face, colours and proportions.
-11. Loads in the Cubism runtime at the intended export version, in the target app.
+11. Loads in the target app's Cubism runtime.
 12. Short preview recording; the user approves it.
 
 Record the outcome per item in the manifest `notes` (pass, fail with fix, or accepted defect with the reason).
 
 ## FREE variant (reduced)
-psd2live's output (80 parameters, 38 meshes, 43 warps) is over the FREE parameter cap, so FREE does not use it as is.
-Rig by hand with `cubism-rigging.md` (standing model: about 28 meshes, 25 deformers, 27 parameters), and use psd2live's
+psd2live's output (80 parameters, 38 meshes, 43 warps) is over the FREE parameter cap, so a FREE Editor cannot open it for edits.
+If the user must finish a model in a FREE Editor, rig by hand with `cubism-rigging.md` (standing model: about 28 meshes, 25 deformers, 27 parameters), and use psd2live's
 export only as a reference for names and keyform values. Stay inside the caps in `export-runtime.md`: 30 parameters,
 2 per object, 100 meshes, 50 deformers, one 2048 texture. Keep the standard parameters (head X/Y/Z, body, eye open,
 mouth open and form, brows, breath) and drop the extras first: gesture arms, tears, blush, eye smiles, extra physics

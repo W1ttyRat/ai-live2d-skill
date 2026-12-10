@@ -1,19 +1,19 @@
 ---
 name: ai-live2d-pet
-description: Turn an original, AI-generated character into a rigged Live2D model (.moc3 + textures) for a desktop pet, VTuber-style avatar or app mascot, using only AI art and Live2D Cubism Editor (Krita optional). Covers the whole pipeline - prompting image generators for a clean flat-background character sheet, splitting it into named layers with hidden parts filled in, layered .ora/.psd (script or Krita), Cubism meshing, deformers, parameters, standing/walk/sit models, and runtime export. Use this whenever the user mentions Live2D, Cubism, moc3, rigging a 2D character, desktop pet or mascot art, turning a generated character into layers, PSD layer splitting for animation, or making an animated character without hiring an artist, even if they do not name Live2D explicitly.
+description: Turn an original, AI-generated character into a rigged Live2D model (.moc3 + textures) for a desktop pet, VTuber-style avatar or app mascot, using only AI art and psd2live (Cubism Editor only as a fallback, Krita optional). Covers the whole pipeline - prompting image generators for a clean flat-background character sheet, splitting it into named layers with hidden parts filled in, layered .ora/.psd (script or Krita), Cubism rigging with psd2live or Cubism (meshes, deformers, parameters), standing/walk/sit models, and runtime export. Use this whenever the user mentions Live2D, Cubism, moc3, rigging a 2D character, desktop pet or mascot art, turning a generated character into layers, PSD layer splitting for animation, or making an animated character without hiring an artist, even if they do not name Live2D explicitly.
 ---
 
 # AI art to Live2D desktop pet
 
-Pipeline, proven on three original characters (stand, walk and seated models each):
+Pipeline (the Cubism rigging fallback made three original characters; the psd2live path is not yet run end to end):
 
 ```
 character sheet (AI, flat key background)
   -> keyed + split into named layers, hidden parts filled   (scripts/, references/layer-split.md)
   -> .ora with groups -> .psd (export_psd.py or Krita)      (references/krita-psd.md)
-  -> Cubism: mesh, deformers, parameters, keys              (references/cubism-rigging.md)
-     PRO: psd2live first rig, then polish checklist         (references/psd2live-rigging.md)
-  -> Export For Runtime moc3 + texture atlas                (references/export-runtime.md)
+  -> psd2live: automatic rig, fixes through its MCP         (references/psd2live-rigging.md)
+  -> psd2live moc3 + textures export, polish checklist      (references/psd2live-rigging.md)
+     fallback only: Cubism Editor                           (references/cubism-rigging.md, export-runtime.md)
 ```
 
 Read only the reference for the stage you are in. Start with `references/landscape.md` if the user asks what
@@ -37,19 +37,19 @@ tools exist or whether to do this by hand at all.
 3. **Checkpoint 1, sheet:** show candidates, the user picks one. **Checkpoint 2, parts:** show the part images, the user
    approves or lists redos. Ask permission before each download batch.
 4. Key and split into layers (paint hidden areas from part images), write the `.ora`, **Checkpoint 3, layer preview:** show it, the user approves.
-5. Export the `.psd`, then Cubism rigging and export (guide or drive mode). Verify a rig stage with one cheap check
-   (zoomed or low-scale screenshot), not one per click.
+5. Export the `.psd`, then rig, fix and export with psd2live (`references/psd2live-rigging.md`). Check poses with
+   `view_render_poses` or `contact_sheet.py`, not desktop screenshots.
 Never mark a checkpoint done without the user's own approval, and never go past one on your own.
 
 ## First, settle these with the user (one short question each, skip what is already known)
 1. **Originality.** Only original characters. Never put an existing character, artist, game or app name in a prompt
    and never reuse parts of Live2D sample models. Say so once; it is the reason the user chose AI art.
-2. **Mode.** *Guide mode* (default): you prepare files, scripts and exact steps, the user clicks in Cubism. *Drive
-   mode*: you operate Krita and Cubism through computer control (`references/computer-use.md`). Offer both; drive
+2. **Mode** (only for Krita or the Cubism fallback). *Guide mode* (default): you prepare files, scripts and exact steps,
+   the user clicks. *Drive mode*: you operate Krita and Cubism through computer control (`references/computer-use.md`). Offer both; drive
    mode is slower and fragile, so recommend it only for repetitive GUI steps.
-3. **Cubism edition.** Ask, do not assume: PRO is the quality target but needs a paid or trial licence; FREE has hard
-   caps (see `export-runtime.md`) and a lower bar. Save `cubism_edition` (`pro` or `free`) in the manifest and plan the
-   layer count and parameters around it before painting anything.
+3. **Cubism edition** (only if the Cubism fallback is needed). psd2live needs no licence. For the fallback ask, do not
+   assume: PRO needs a paid or trial licence; FREE has hard caps that psd2live's output exceeds (see
+   `export-runtime.md`). Save `cubism_edition` (`pro` or `free`) in the manifest.
 4. **Which models.** A front-facing standing model is the finished result. Walk and seated models are optional extras for
    a pet that moves around or perches; each is a separate, simpler rig.
 5. **Image source.** Web tool (Gemini, ChatGPT; see the terms warning in `browser-generation.md`) or user-supplied images. Never upload art to a service the
@@ -66,13 +66,13 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   layers show back hair at the extremes); check the PSD before psd2live (`psd2live-rigging.md`, section on hidden art for head turns).
 - **Paint gestures, do not rotate flat arms.** Rotating arm layers at shoulder and elbow does not read as a gesture.
   Generate a separate painted arm per pose and crossfade to it (`cubism-rigging.md`).
-  Each one costs a parameter: FREE has about 3 to spare past the standard 27, so more gestures need PRO.
+  Each one costs a parameter (in a FREE Cubism Editor only about 3 are spare past the standard 27).
 - **Judge at the size it will be shown.** Small brow bends and eye smiles vanish on a mascot; check in the target app,
   not only in the Editor, before keying more subtle shapes.
 - **Re-measure every character.** Crop boxes, regions and pivot coordinates never transfer between characters.
 - **Keep layer names stable** (list in `layer-split.md`); the rigging notes and helper scripts rely on them.
-- **Verify before importing into Cubism**: composite layers over a coloured background, with and without the
-  front layers, and compare against the sheet. Cheap here, expensive after meshing.
+- **Verify before rigging**: composite layers over a coloured background, with and without the
+  front layers, and compare against the sheet. Cheap here, expensive after rigging.
 - **Rig the minimum that reads well first** (head angle, blink, mouth open, breath), then add. Every extra
   parameter costs hand-keying time.
 - **Back up the hand-made files** (`.cmo3`, `.psd`, source art). A rig cannot be regenerated from the sheet.
@@ -88,7 +88,7 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   (needs psd-tools).
 - `scripts/composite_preview.py`: composite layers over a chosen colour to check a split.
 - `scripts/audit_moc3.py`: print parts, deformers, meshes and parameters of exported `.moc3` files and flag FREE caps
-  (moc3 version 3 only).
+  (moc3 3 to 5; also flags invalid parameter ids).
 
 The per-character *split script* is a short file of measurements (polygons, landmarks, colour thresholds) that calls
 `split_lib.py`; see `layer-split.md`. Do not copy another character's numbers.

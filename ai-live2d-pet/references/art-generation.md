@@ -27,13 +27,36 @@ Mouth closed. No halo, no glow, no scanlines, no glitch squares, no pixel effect
 shading, light from the upper left. Flat solid magenta (#FF00FF) background, no shadow, no text.
 ```
 A single front view in 3:4 gives a much taller image than a two-view sheet, which is what the splitter wants.
+For a front view also ask: "strictly front-facing, camera level, head upright, eye line exactly horizontal,
+symmetrical pose". Take the largest size offered: the sheet limits the detail of every layer.
+
+## Images to generate (standing model)
+| # | Image | Notes |
+| --- | --- | --- |
+| 1 | Character sheet, one front view | the master: visible pixels come from it |
+| 2 | Head close-up, head to collarbone | face in a full-body sheet is too small to cut features from |
+| 3 | Bald face, no bangs | one continuous skin with chin, jaw and temples |
+| 4 | Back hair, complete | |
+| 5 | Front and side hair | |
+| 6 | Body without arms | |
+| 7 | Arm with open hand | mirroring one arm only works if both sides match |
+| 8 | Eyes | open, half, closed; full iris circles |
+| 9 | Open mouth | widest opening, teeth and tongue; the closed one is on the sheet |
+| 10 | Neck | complete column running up behind the jaw, flat top edge |
+
+Add one image per painted gesture arm, and one sheet each for walk and seated models. Turned and tilted heads (below)
+are optional reference, not layers.
+
+Check the close-up before cutting anything: the line through the irises is within 1 degree of level, the ears are at
+the same height and the chin is under the midpoint of the eyes. Regenerate a tilted head; rotating it back later
+skews the face.
 
 ## Part images (the hard parts)
 Ask for each as its own image, same framing and scale as the sheet, same background:
 - bald head with full face (forehead and ears visible, no bangs), eyes open with full irises
 - hair pieces on their own (front locks, side locks, back hair, tails)
 - body without arms; separate arm from elbow to fingertips with a clear five-finger open palm
-- closed eyes; open mouth with teeth and tongue; 3/4 head view
+- closed eyes; open mouth with teeth and tongue
 - seated variant: sitting on a thin plain grey ledge, legs hanging in front with a gap between, hands beside hips
 - walk variant: 3/4 view, near and far leg separated
 
@@ -42,7 +65,8 @@ Ask for each as its own image, same framing and scale as the sheet, same backgro
   Use Gemini first, ChatGPT for hands and cuffs. Always attach the sheet and keep prompts short and plain.
 - Start Gemini prompts with "Generate an image:", otherwise it may answer with text only. If it only generates on a
   second message, attach the sheet in the first. At most two chats at a time.
-- Gemini often refused or failed the extras (bald head, bent forearm). Reword to "arm from elbow to fingertips".
+- Gemini often failed the extras (bald head, bent forearm). For arms, ask for "arm from elbow to fingertips" from the
+  start. For refusals see "Writing part prompts".
   "Held by the collar" and "lying on her side" prompts were refused or errored.
 - ChatGPT free plan gave about 3 images then a daily limit. Hitting a limit: wait, do not upgrade.
 - "Download full size" saves a `*_Generated_Image_*.jpg`; pick the file that is new after the click.
@@ -56,6 +80,23 @@ viewer. <clip>. Identical scale and framing. No motion blur, no glitch effects. 
 
 ## Optional: layer decomposition tool
 See `landscape.md`. Use See-through output only as masks and underpaint. Ask before uploading art to a hosted demo.
+
+## Writing part prompts
+- Ask for one element and exclude the rest by name: "ONLY the back hair, no face, no bangs, no ears, no ornaments".
+- Say "viewer's left" and "viewer's right", not left and right.
+- Ask for the same framing and scale, and for hidden areas of the element to be painted complete. Expect it to drift
+  anyway (scale and position differ per image), so align every part to the sheet by landmarks.
+- If a service refuses a prompt (skin and legs often are), do not reword it to get around the filter. Take the visible
+  pixels from the sheet, mirror the other side, or have the user paint it, and note it in the manifest.
+
+## Filling hidden areas by mask
+Best match when a part is mostly visible on the sheet: keep the sheet's pixels and generate only what is covered.
+1. Crop a box around one element (one leg, not both). Fill the area to paint magenta and everything else that is not
+   the element green.
+2. Prompt: "paint ONLY the magenta area so it continues the artwork; where magenta is outside the natural outline, fill
+   it green; no cut edges, hard lines or fading; do not change other pixels; same canvas size".
+3. Resize the result to the box and copy back only the pixels inside the mask. The rest stays from the sheet.
+4. Look at the result: some tools blur or colour-fill with code instead of generating.
 
 ## Prompts for painted parts that worked (attach the sheet, green background)
 Replace the bracketed words; end each with "Nothing else in the frame, solid plain bright green background."
@@ -73,6 +114,7 @@ Replace the bracketed words; end each with "Nothing else in the frame, solid pla
 - Back hair: "same character seen from directly behind, head and shoulders only, showing the full back of the hair".
   Ask for braids and side locks drawn complete. A flat back hair shows as a dome at extreme head turns
   (`psd2live-rigging.md`); that is limited by capping the angles, not by the art.
+
 - Jacket fill: "only the [jacket] from the front with both arms removed, no head, shoulder seams and armholes open".
 - Thighs: "legs only" keeps cutting them off. Ask for the whole figure, head to boots, "dressed only in a plain grey
   t-shirt and short shorts ending high on the thigh", with margin.
@@ -81,3 +123,7 @@ Replace the bracketed words; end each with "Nothing else in the frame, solid pla
 - Pose arm: "only the left arm, shoulder to fingertips, [pose]. The sleeve exactly as on the sheet: [width, cuff,
   straps, trim]. Same arm length as on the sheet." Without the sleeve description the arm comes out too slim.
   Raised arms with wide sleeves were refused repeatedly: reuse the pointing arm, rotated upward and mirrored.
+
+The head close-up check, the mask fill and the part prompt rules come from the
+[psd2live-examples](https://github.com/tsunehimatoi/psd2live-examples) write-ups (CC0, other image tools, not tested
+with Gemini or ChatGPT here unless stated).
