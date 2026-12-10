@@ -40,8 +40,10 @@ before you send each part prompt. Never claim a reference was attached without s
 - Daily image limits: when hit, stop, tell the user, offer to resume tomorrow or switch tool. Do not upgrade, do not
   open a second account.
 - Each failure or refusal: reword once using the safe wordings in `art-generation.md`, then ask the user.
-- Automating a consumer web UI may conflict with the service's terms; mention it once if the user plans to publish
-  the skill or run it at volume.
+- Terms (checked 2026-12-10): OpenAI forbids automatically or programmatically extracting output, Google forbids
+  automated access against its sites' machine-readable instructions. Before the first browser run, tell the user once
+  that this may break the tool's terms and risk their account, and offer the other route: they run your prompts and
+  save the images to `art-src/ai/` (`image_tool: user`). Continue in the browser only if they choose it.
 
 ## Loop per image
 1. Open the tool, new chat, attach the reference if any, paste the prompt, send.

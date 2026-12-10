@@ -37,6 +37,6 @@ from `stage`.
 }
 ```
 End each phase in its own session (`token-budget.md`): write `notes` and `next` so the next session needs nothing else.
-`image_tool` is `gemini`, `chatgpt` or `user`, and empty until the user has chosen. `rights_confirmed` is explained in `image-source.md`. `browser` only matters for the web tools.
+`cubism_edition` is `free` or `pro`; the script writes `free`, so ask the user and overwrite it. `image_tool` is `gemini`, `chatgpt` or `user`, and empty until the user has chosen. `rights_confirmed` is explained in `image-source.md`. `browser` only matters for the web tools.
 `stage` is one of: `idea, sheet, parts, split, krita, rig, export, done`. Set a checkpoint to true only after
 the user's own approval message.

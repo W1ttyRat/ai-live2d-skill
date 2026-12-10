@@ -21,9 +21,9 @@ desktop pets and avatars, using only AI art and Cubism Editor (Krita optional).
 
 ## How to use the skill
 
-1. Install: run `/plugin marketplace add W1ttyRat/ai-live2d-skill` then `/plugin install ai-live2d-pet --marketplace W1ttyRat/ai-live2d-skill`, or copy the `ai-live2d-pet/` folder into `.claude/skills/` in your project (or `~/.claude/skills/` for all projects).
+1. Install: run `/plugin marketplace add W1ttyRat/ai-live2d-skill` then `/plugin install ai-live2d-pet@ai-live2d-skill`, or copy the `ai-live2d-pet/` folder into `.claude/skills/` in your project (or `~/.claude/skills/` for all projects).
 2. Install the tools: Python 3 with `pillow numpy scipy psd-tools`, optionally [Krita](https://krita.org), and
-   [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/) (the Free edition works, with its limits).
+   [Live2D Cubism Editor](https://www.live2d.com/en/cubism/download/) (PRO for the best result; the Free edition works, with its limits, and the skill asks which you have).
 3. Start Claude Code in the project and ask it to use the skill, with a short description of your character
    (see the example prompt below). It creates a project folder with a `manifest.json` that tracks progress.
 4. Approve at the checkpoints. Claude generates the character sheet in your browser image tool (Gemini, ChatGPT or your own pictures)
@@ -43,7 +43,7 @@ To resume later, tell Claude "continue from the last session"; it reads `manifes
 The export is a plain `.moc3` plus texture atlas, which any Live2D runtime can load. Typical uses:
 
 - **Desktop pet:** an always-on-top window that shows the model, for example built with the Cubism SDK for Web, Unity or
-  Native. The standing model is the base; the optional walk and seated models let it move around or perch.
+  Native. The standing model is the release target; walk and seated models are optional extras that let it move around or perch.
 - **App or game mascot:** an animated character in your own app, website or game through the Cubism SDK.
 - **Avatar:** a VTuber-style avatar in tools that load Live2D models. Eyes, mouth, head angles and breathing are
   already parameters, so face tracking can drive them (the free edition's 30-parameter cap limits how rich the rig is).
@@ -51,9 +51,23 @@ The export is a plain `.moc3` plus texture atlas, which any Live2D runtime can l
   the free edition's caps.
 
 The skill stops at the exported model. Wiring it into a pet window or app is a separate job, and you map the model's
-parameter ids in that app. Live2D's licence applies when you ship: free commercial use covers general users and small
-businesses (under 10 million yen in yearly sales), larger organisations need PRO, and publishing content that embeds the
-Cubism SDK needs a separate publication agreement. Confirm current terms on live2d.com before releasing anything.
+parameter ids in that app. Read the licence notes below before you ship.
+
+## Licence notes
+
+Checked 2026-12-10; a summary, not legal advice. Terms change, so read the linked pages before releasing.
+
+- **This repo:** MIT. [psd2live](https://github.com/tsunehimatoi/psd2live) (optional) is GPL-3.0; the skill runs it
+  and includes none of its code. Its README and third-party notices say nothing about who owns the files it generates.
+- **Cubism FREE:** commercial use only for general users and small businesses (yearly sales under 10 million yen).
+  Larger organisations need PRO. ([comparison](https://www.live2d.com/en/cubism/comparison/))
+- **Publishing with the Cubism SDK:** individuals and small businesses need no SDK Release License, except for
+  "expandable applications" (for example avatar or live streaming apps that take any number of models). A desktop pet
+  that loads user models may count; ask Live2D. ([SDK license](https://www.live2d.com/en/sdk/license/))
+- **Image tools:** the [OpenAI terms](https://openai.com/policies/terms-of-use/) forbid automatically or
+  programmatically extracting output, and [Google's terms](https://policies.google.com/terms) forbid automated access
+  against a site's machine-readable instructions. Having Claude drive the web page may break them and put your account
+  at risk. To avoid that, run the prompts yourself and give Claude the image files.
 
 ## The skill uses your computer
 
