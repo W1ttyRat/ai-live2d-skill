@@ -56,9 +56,9 @@ first release docs) are done. Phase A starts after this plan is merged.
 
 | # | Work | Done when |
 | --- | --- | --- |
-| A | One new character through the whole new pipeline, from text, with the full image list | An export from the psd2live app passes `audit_moc3.py` and animates in the target app; images, retries and token use noted. If not, revisit this plan |
+| A | One new character through the whole new pipeline, with the full image list, images made by the author | An export from the psd2live app passes `audit_moc3.py` and animates in the target app; images, retries and token use noted. If not, revisit this plan |
 | B | Fix its defects through the MCP, including gesture arms, and record each recipe in `references/psd2live-rigging.md` | The model passes the quality bar |
-| C | Second character, from a user image | Passes the quality bar with the recorded recipes |
+| C | Second character, from text, images generated through a web tool | Passes the quality bar with the recorded recipes |
 | D | Finish the skill update from what A to C taught (`SKILL.md` already names psd2live as the main path); README, evals, licence notes | A fresh user finishes a model from text and one from an image |
 
 ## Later feature: animate command
