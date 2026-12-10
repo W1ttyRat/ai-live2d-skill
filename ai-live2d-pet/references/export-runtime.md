@@ -1,14 +1,18 @@
 # Export and licensing
 
 ## Cubism edition limits (observed on Editor 5.3 FREE; re-check on live2d.com)
-- Max 2 parameters per object, 1 texture (2048x2048), 30 parameters, 100 meshes, 50 deformers. Start with
+- Max 2 parameters per object, 1 texture (2048x2048), 30 parameters (3 of them blend shapes), 100 meshes,
+  50 deformers, 30 parts, 9x9 warp divisions. Start with
   "Start as FREE version". Past the caps the file cannot be saved or exported. Typical finished stand model: 28 meshes,
   25 deformers, 27 parameters; walk and seated models are far smaller.
 - PRO has no such caps; there is a time-limited trial (the user starts it; confirm it was not used before) and
   paid months. Edits past the caps need PRO, files exported during a licence stay usable.
 - Licence: FREE commercial use is limited to general users and small businesses (sales under 10 million yen per year);
-  larger organisations need PRO. Trial use is for evaluation, not commercial. Publishing content that embeds the
-  Cubism SDK runtime needs a separate publication agreement and payment. Confirm current terms before shipping.
+  larger organisations need PRO. Trial use is for evaluation, not commercial. Publishing with the Cubism SDK needs
+  an SDK Release License and a fee for larger businesses; individuals and small businesses are exempt, except for
+  "expandable applications" (avatar or streaming apps that take any number of models; a pet that loads user models may
+  count), which need Live2D's review and a special publication agreement before release. Checked 2026-12-10, confirm
+  current terms on live2d.com before shipping.
 - Never copy parts from Live2D sample models.
 
 ## Export

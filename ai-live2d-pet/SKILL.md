@@ -47,11 +47,12 @@ Never mark a checkpoint done without the user's own approval, and never go past 
 2. **Mode.** *Guide mode* (default): you prepare files, scripts and exact steps, the user clicks in Cubism. *Drive
    mode*: you operate Krita and Cubism through computer control (`references/computer-use.md`). Offer both; drive
    mode is slower and fragile, so recommend it only for repetitive GUI steps.
-3. **Cubism edition.** FREE has hard caps (see `export-runtime.md`); PRO has none but is a paid or trial license.
-   Plan the layer count and parameters around the edition before painting anything.
-4. **Which models.** A front-facing standing model is the base. Walk and seated models are optional extras for
+3. **Cubism edition.** Ask, do not assume: PRO is the quality target but needs a paid or trial licence; FREE has hard
+   caps (see `export-runtime.md`) and a lower bar. Save `cubism_edition` (`pro` or `free`) in the manifest and plan the
+   layer count and parameters around it before painting anything.
+4. **Which models.** A front-facing standing model is the finished result. Walk and seated models are optional extras for
    a pet that moves around or perches; each is a separate, simpler rig.
-5. **Image source.** Web tool (Gemini, ChatGPT) or user-supplied images. Never upload art to a service the
+5. **Image source.** Web tool (Gemini, ChatGPT; see the terms warning in `browser-generation.md`) or user-supplied images. Never upload art to a service the
    user did not pick (hosted demos included).
 
 ## Principles that save the most time

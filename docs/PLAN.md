@@ -63,7 +63,7 @@ Each ends with a user checkpoint.
 | 3 | Splitting: reusable helpers for keying, alignment, colour match and hidden-part fill | A new character needs only measurements, not a new script from scratch |
 | 4 | PRO rigging path from phase 0 result, with a fixed polish checklist; then the reduced FREE variant | One new PRO character passes the quality bar; one FREE model passes the quality bar as far as the caps allow |
 | 5 | Dropped 2026-12-10: local GPU part generation and decomposition (see Open questions) | Nothing to do |
-| 6 | Release: update skill, evals, README, licence notes; decide the default Cubism edition (`init_project.py` sets `free`) | A fresh user finishes a model from text and one from an image |
+| 6 | Release: update skill, evals, README, licence notes; decide the default Cubism edition (`init_project.py` leaves it empty) | A fresh user finishes a model from text and one from an image |
 
 ### Phase 0 details
 - Input: the latest Volt PSD (painted split). Kohaku's older split is too simple to judge the tool.
@@ -94,10 +94,12 @@ desktop-hub drives most movement from code, so it needs motion file playback bef
   terms before relying on a paid licence.
 - The FREE caps limit the basic tier's quality.
 - A generated `.cmo3` may not survive a save and reopen in Cubism. Phase 0 must test it.
-- Licence terms for third-party generated files and for publishing with the Cubism SDK need a check before release.
+- Licence terms were checked 2026-12-10 (README, Licence notes). Still open: ownership of psd2live output, and whether a
+  desktop pet that loads user models is an "expandable application".
 - Fully automatic output at this quality bar is not proven by anything found. Expect hand polish.
 
 ## Open questions
 - Local AI: dropped 2026-12-10 by the author's decision, so the skill uses none. See-through decomposition on an 8 GB
   RTX 3070 Ti also produced no layers in three tries.
-- Are walk and seated models required for release, or only the standing one?
+- Walk and seated models: decided 2026-12-10, only the standing model is required for release.
+- Default edition: decided 2026-12-10, the skill asks at project start; `init_project.py` leaves it empty.
