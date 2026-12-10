@@ -58,11 +58,11 @@ First new character (Yumi, a kyudo archer; images from Gemini, psd2live 3.9.1):
 - Phase B: head limits 12/10/20 are in the model, thinking and waving arms work in desktop-hub, and the author
   approved the preview, identity and arms. Known defect: brows show through the bangs. The motion preview and a
   preview recording were not redone after the arms were added.
-- Next: phase C.
+- Next: close phase B (brow defect, motion preview, preview recording), then phase C.
 
 ## Phases
 Each ends with a user checkpoint. Earlier phases (psd2live test, quality harness, image input, splitting helpers,
-first release docs) are done. Phase A starts after this plan is merged.
+first release docs) are done.
 
 | # | Work | Done when |
 | --- | --- | --- |
