@@ -97,6 +97,9 @@ canvas size from the overview; a wrong rectangle renders blank).
   normalised to the mesh bounds, at the elbow) on the forearm at `ParamHandR` -1 and 1. `author_axis` with
   `mirror: true` reported success for this rotation but did not move the mesh. desktop-hub's wave pose drives
   `ParamArmWaveR` and `ParamHandR`; the thinking state drives `ParamArmThinkL`.
+- **Brows (or lashes) show through the bangs.** psd2live does this on purpose with copies drawn over the hair. Turn it
+  off: `modifier` `stack` gives the ids, then `enable` with `enabled: false` on `brow.see-through` (lashes:
+  `eye.see-through`). `settings_update` refuses `seeThroughBrows` on a project with a modifier stack.
 - **Head angle limits in the model.** `parameter` `update` with `min` and `max` on `ParamAngleX/Y/Z`. The export clamps
   and the rig stays the same inside the limits, so no byte patching is needed. Do this **last**: with narrowed limits,
   later geometry edits fail ("Geometry cannot be evaluated"), because the keys at 45 and 30 degrees are out of range.
