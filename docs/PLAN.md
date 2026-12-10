@@ -55,10 +55,9 @@ through the MCP (recipe in `references/psd2live-rigging.md`, tried on one charac
 First new character (Yumi, a kyudo archer; images from Gemini, psd2live 3.9.1):
 - Phase A done: the app export passes `audit_moc3.py` (moc3 v5) and animates in desktop-hub. 13 image generations,
   1 retry. Token use was not recorded.
-- Phase B: head limits 12/10/20 are in the model, thinking and waving arms work in desktop-hub, and the author
-  approved the preview, identity and arms. Known defect: brows show through the bangs. The motion preview and a
-  preview recording were not redone after the arms were added.
-- Next: close phase B (brow defect, motion preview, preview recording), then phase C.
+- Phase B done: head limits 12/10/20 are in the model, thinking and waving arms work in desktop-hub, the brows no
+  longer show through the bangs, and the author approved the motion preview with arms.
+- Next: phase C.
 
 ## Phases
 Each ends with a user checkpoint. Earlier phases (psd2live test, quality harness, image input, splitting helpers,
