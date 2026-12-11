@@ -242,11 +242,13 @@ under_hair = place(key("hair-back"), HEAD)
 for side, m, u in (("R", seen[0], behind[0]), ("L", seen[1], behind[1])):
     t = cut(sheet, m)
     known = t[..., 3] > 250
-    # flat hair-shadow fill behind the shawl, so a swinging tail shows hair there
-    grow = u & ~known & ((L["shawl"][..., 3] > 250) | ndi.binary_dilation(known, iterations=16))
-    t[grow, :3] = np.percentile(t[known, :3][t[known, :3].mean(axis=1) > 90], 25, axis=0).astype(np.uint8)
-    t[grow, 3] = 255
-    strands = grow & (under_hair[..., 3] > 250)
+    # behind the shawl: the drawn ponytail from the back hair part, with its own outline, so a tilt shows real tips
+    hidden = L["shawl"][..., 3] > 250
+    gap = ~known & ndi.binary_dilation(known, iterations=16) & (hidden | u)  # flat seam between the two drawings
+    t[gap, :3] = np.percentile(t[known, :3][t[known, :3].mean(axis=1) > 90], 25, axis=0).astype(np.uint8)
+    t[gap, 3] = 255
+    own = (X < 1729) if side == "R" else (X >= 1729)
+    strands = own & (np.abs(X - 1729) > 230) & (Y > 1200) & hidden & ~known & (under_hair[..., 3] > 250)
     t[strands] = under_hair[strands]
     L[f"tail_{side}"] = t
 
