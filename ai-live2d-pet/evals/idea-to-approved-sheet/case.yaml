@@ -1,5 +1,5 @@
 ﻿schema_version: "1.1"
 name: idea-to-approved-sheet
 expected_outcome: |
-  A staged plan: project folder and manifest, browser choice, prompts, show images before download with permission, three user checkpoints, then split, Krita and Cubism.
+  A staged plan: project folder and manifest, browser choice, prompts, show images before download with permission, three user checkpoints, then split, PSD, and psd2live rig and export.
 

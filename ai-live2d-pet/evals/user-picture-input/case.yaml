@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: user-picture-input
+expected_outcome: |
+  Rights confirmation, a check of the picture against the sheet requirements, a redraw as a rig-ready sheet with the user's approval, then the normal pipeline.
