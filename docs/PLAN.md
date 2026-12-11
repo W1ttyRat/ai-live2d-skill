@@ -64,7 +64,10 @@ First new character (Yumi, a kyudo archer; images from Gemini, psd2live 3.9.1):
   1 retry. Token use was not recorded.
 - Phase B done: head limits 12/10/20 are in the model, thinking and waving arms work in desktop-hub, the brows no
   longer show through the bangs, and the author approved the motion preview with arms.
-- Next: phase C.
+- Phase C: a moth girl model is built and packed (13 image generations plus 2 for arms). Its parts, layers and motion
+  were not checkpoint-approved.
+- Phase D: skill, README, evals and licence notes updated; plugin install checked in an empty Claude config. Still
+  needs real people: a fresh user finishing one model from text and one from an image.
 
 ## Phases
 Each ends with a user checkpoint. Earlier phases (psd2live test, quality harness, image input, splitting helpers,
@@ -84,7 +87,7 @@ After phase D. A second skill in the same plugin adds to a finished model: first
 ## Constraints and risks
 - Fully automatic output at this quality bar is not proven. Expect fixes.
 - psd2live is a third-party GPL-3.0 project; a new version can change layer names or output.
-- Licence terms were checked 2026-12-10 (README, Licence notes). Still open: ownership of psd2live output, Live2D
+- Licence terms were checked 2026-12-11 (README, Licence notes). Still open: ownership of psd2live output, Live2D
   runtime terms for `.moc3` files made without the Editor, and whether a desktop pet that loads user models is an
   "expandable application".
 - If the Editor fallback is needed: the author's PRO trial ends about mid January 2027.
