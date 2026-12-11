@@ -94,27 +94,42 @@ canvas size from the overview; a wrong rectangle renders blank).
   layers with skin painted on under the cuff. Name them `handwear N-*` with numbers the resting arm layers do not use
   (2 and 3 on Yumi). After import: `parameter` `create`
   (`ParamArmThinkL`, `ParamArmWaveR`, 0 to 1; `ParamHandR`, -1 to 1), `keyform_apply` `set` `opacity` 0 and 1 on the
-  gesture meshes and 1 and 0 on the resting arm they replace, then `rig_deform` `rotate` (+-10 degrees, `pivot`
+  gesture meshes and 1 and 0 on the resting arm they replace, plus keys at 0.48 (still resting) and 0.52 (swapped): a
+  long crossfade leaves both arms half transparent and the chest shows through. Then `rig_deform` `rotate` (+-10 degrees, `pivot`
   normalised to the mesh bounds, at the elbow) on the forearm at `ParamHandR` -1 and 1. `author_axis` with
   `mirror: true` reported success for this rotation but did not move the mesh. desktop-hub's wave pose drives
   `ParamArmWaveR` and `ParamHandR`; the thinking state drives `ParamArmThinkL`.
-- **Hair and cloth motion (simulation), untested here.** From psd2live's `docs/en/guide/SIMULATION.md` and
-  `docs/en/agent/MCP_AUTHORING.md`; correct this entry after the first run. The simulation moves each mesh from
-  weights, then bakes to `ParamSim...` parameters and `PhysicsSim_...` pendulums that the export carries.
-  1. `simulation` `put` on the skirt, sleeve, bow and hair meshes.
-     Not `model_apply_preset`: psd2live marks it for legacy projects, without a modifier stack.
-  2. Pin weights decide what stays put: 1 follows the body (waistband, shoulder seam, hair roots), 0 swings freely
-     (hem, tips). Fix them with `vertex_group_paint`.
-  3. Head and body angle inputs are filled in when the simulation is created; check they are there. Cloth takes only
-     `ParamBodyAngleY` for vertical motion.
-  4. `simulation` `bake`, then `compare`. An unbaked simulation is not exported, and a stale one exports the old result,
-     so bake again after any change.
-  5. Preview with body X and Y moving, and run `audit_moc3.py`: simulation parameters from an app-imported project
-     may be named `modifier:...` (first recipe above), which the audit rejects. Then rename them in the simulation's
-     Output section and export again.
+- **Hair and cloth motion (simulation)** (Yumi: hakama, sleeves, ribbon, ponytail). The simulation moves each mesh
+  from weights, then bakes to `ParamSim...` parameters and pendulums that the export carries.
+  1. Paint pins: `vertex_group_paint` through `workspace_call` (it is not a tool of its own), `kind: "pin"`,
+     `action: "gradient"` with weight 1 at `from` and 0 at `to`. Pin 1 follows the body (waistband, hair roots), 0 swings
+     freely. On a sleeve that shares its mesh with the arm, pin everything (a gradient below the mesh), then
+     `brush` `subtract` 0.7 on the outer hem corner only.
+  2. `simulation` `put` with `id`, `kind` (`cloth` or `hair`), `targets` (mesh ids) and `material_preset` (`cotton`,
+     `silk`, `hair`). Head and body inputs are filled in. Then `simulation` `bake`. Not `model_apply_preset`.
+  3. A long skirt swung to its limits and its hem broke apart at the defaults. What held: `material` `goal` 0.4 and
+     `damping` 2.5, `exaggeration` 1.0, `outputs` `gain` 0.5, then bake again. `compare` metrics did not show this;
+     look at the preview.
+  4. After every export run `python -I scripts/rename_sim_params.py <export folder>`: an app-imported project exports
+     these parameters as `modifier:...`, which `audit_moc3.py` rejects, and renaming through `outputs` `id` had no
+     effect. Then audit.
+  5. Preview with `contact_sheet.py --motion` and look at the frames of the widest swing: art hidden under the cloth
+     (here the tops of the socks) can show. The
+     split must give the cloth layer its whole edge, lines included (a hem strip left on the feet layer stayed put and
+     looked torn off), and the layer under it a plain extension up behind the cloth. After fixing art use `project`
+     `reload_psd`, then bake each simulation again.
 - **Brows (or lashes) show through the bangs.** psd2live does this on purpose with copies drawn over the hair. Turn it
   off: `modifier` `stack` gives the ids, then `enable` with `enabled: false` on `brow.see-through` (lashes:
   `eye.see-through`). `settings_update` refuses `seeThroughBrows` on a project with a modifier stack.
+- **Neck shifted sideways in the export** (Yumi, app-imported project). The app view shows the neck centred, the
+  exported `.moc3` pulls it left of the chin. Turning off `face.neck` fixed it (`modifier` `enable`, `enabled: false`).
+  Check the export, not the app view.
+- **Head looks flat when turning.** Small head limits leave little parallax. `modifier` `update` the `face/fitted`
+  entry (`type`, `id` and its whole `config` from `modifier` `stack`): `strength` 1.25, `values` `depth` 130 and
+  `perspective` 30 held on Yumi; `strength` 1.4 with `depth` 150 and `nodDepth` 50 opened a gap under the hair bow.
+  The same strength pulls the
+  eyes together when looking up: set `values` `look` to 30 (default 100), which stopped it on Yumi.
+  `settings_update` refuses `headStrength` on a project with a modifier stack. Do this before the head limits.
 - **Head angle limits in the model.** `parameter` `update` with `min` and `max` on `ParamAngleX/Y/Z`. The export clamps
   and the rig stays the same inside the limits, so no byte patching is needed. Do this **last**: with narrowed limits,
   later geometry edits fail ("Geometry cannot be evaluated"), because the keys at 45 and 30 degrees are out of range.

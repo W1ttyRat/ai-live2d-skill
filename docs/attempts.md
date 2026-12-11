@@ -26,7 +26,17 @@ Judged by eye from 8 preview frames against one frame of the showcase.
 - One frame shows a see-through patch on the chest guard, probably from the arm crossfade. Not investigated.
 - The preview is only 400x533, so check at full size before changing art.
 
+## Yumi cloth and hair simulation (2026-12-11)
+| Attempt | Result |
+| --- | --- |
+| Simulation on hakama, sleeves, ribbon and ponytail, default materials | Bakes and exports; the audit needs `rename_sim_params.py`. Hakama swings to its limits and the hem breaks up |
+| Hakama stiffer, output gain 0.5 | Leftover hem pieces: the split had put the hem edge on the footwear layer. Fixed in the split, PSD reloaded |
+| Sleeves and ribbon | Move only a little in the preview |
+| Neck left of the chin in every app export | Cause: `face.neck`; turned off |
+| Flat head turn | Face turn strength 1.25, depth 130, perspective 30; more depth, no new gaps seen |
+| Eyes move together when looking up | Face `look` 100 to 30; spacing changes 2 px instead of 13 |
+| Chest see-through patch | Cause: the arm crossfade. Fixed by swapping the arms between 0.48 and 0.52 |
+
 ## Not tried yet
-- Hair and cloth simulation (recipe written from psd2live's docs, never run). First test: Yumi's hakama.
 - A character with more loose parts, each generated separately (second character, phase C).
 - Playing `physics3.json` in desktop-hub ([desktop-hub#54](https://github.com/W1ttyRat/desktop-hub/issues/54)).
