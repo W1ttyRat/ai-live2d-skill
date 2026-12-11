@@ -64,7 +64,7 @@ First new character (Yumi, a kyudo archer; images from Gemini, psd2live 3.9.1):
   1 retry. Token use was not recorded.
 - Phase B done: head limits 12/10/20 are in the model, thinking and waving arms work in desktop-hub, the brows no
   longer show through the bangs, and the author approved the motion preview with arms.
-- Phase C: a moth girl model is built and packed (13 image generations plus 2 for arms). The author approved the
+- Phase C: a moth girl model is built and packed (13 image generations, 2 of them for arms). The author approved the
   motion preview (2026-12-11); parts and layers were not checkpoint-approved.
 - Phase D: skill, README, evals and licence notes updated; plugin install checked in an empty Claude config. Still
   needs real people: a fresh user finishing one model from text and one from an image.
