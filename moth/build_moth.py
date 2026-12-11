@@ -1,6 +1,8 @@
 # build_moth.py: psd2live MCP steps on the imported project: legacy hair with named swings, cloth and hair
-# simulations, rig fixes, head limits, save. Run after project import_psd with modifiers minimal.
+# simulations, rig fixes, head limits, save, export, parameter rename. Run after project import_psd with modifiers minimal.
 import json
+import subprocess
+import sys
 import uuid
 from pathlib import Path
 
@@ -28,7 +30,9 @@ def run(tool, op, req, wait=True):
     while '"status":"running"' in r or '"status":"queued"' in r:
         r = mcp.call("job", {"op": "wait", "request": {"id": json.loads(r)["data"]["id"]}, "wait_ms": 30000})
     bad = r.startswith("ERROR") or '"status":"failed"' in r or '"ok":false' in r[:200]
-    print(tool, op or "", "FAILED " + r[:900] if bad else "ok", flush=True)
+    if bad:
+        sys.exit(f"{tool} {op or ''} FAILED {r[:900]}")
+    print(tool, op or "", "ok", flush=True)
     return r
 
 
@@ -132,3 +136,5 @@ for axis, limit in (("AngleX", 12), ("AngleY", 10), ("AngleZ", 20)):
     run("parameter", "update", {"parameter_id": "Param" + axis, "min": -limit, "max": limit}, wait=False)
 run("project", "save_as", {"path": (HERE / "moth.psd2live").as_posix()})
 run("project", "export_model", {"output_directory": (HERE / "export/app").as_posix()})
+subprocess.run([sys.executable, "-I", HERE.parent / "ai-live2d-pet/scripts/rename_sim_params.py", HERE / "export/app"],
+               check=True)

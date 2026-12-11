@@ -10,7 +10,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ai-live2d-pet/scripts"))
-from split_lib import ellipse, poly, smear, warp  # noqa: E402
+from split_lib import ellipse, hull, poly, warp  # noqa: E402
 
 W, H = 3456, 4608  # sheet x2
 SIZE = (W, H)
@@ -82,11 +82,9 @@ for side, cx, x0, x1 in (("R", 1608, 1505, 1668), ("L", 1849, 1789, 1952)):
     iris = eye & disk & ~lash
     rgb = f[..., :3].astype(int)
     pale = eye & (lum(f) > 170) & (rgb[..., 0] - rgb[..., 2] < 14) & ~disk
-    opening = np.zeros((H, W), np.uint8)
-    ys, xs = np.where(pale | (iris & (Y > 970)))
-    cv2.fillConvexPoly(opening, cv2.convexHull(np.stack([xs, ys], 1).astype(np.int32)), 1)
+    opening = hull(pale | (iris & (Y > 970)))
     white = np.zeros_like(f)
-    white[opening > 0] = (250, 248, 248, 255)
+    white[opening] = (250, 248, 248, 255)
     white[pale | lower] = f[pale | lower]
     white[iris] = (250, 248, 248, 255)
     L[f"eyewhite_{side}"] = white
@@ -111,7 +109,6 @@ L["face"] = face
 n = place(key("neck"), HEAD)
 neck = n.copy()
 top = 1245
-column = box(1668, 1100, 1791, top) & ~(box(0, 0, 1668, H) | box(1791, 0, W, H))
 neck[1100:top, 1668:1791] = neck[top, 1668:1791]
 neck[:1100] = 0
 L["neck"] = neck
