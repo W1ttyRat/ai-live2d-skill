@@ -1,0 +1,106 @@
+{
+  "name": "moth",
+  "idea": "original moth girl: twin low ponytails, fuzzy antennae, scalloped wing-pattern shawl, bell-sleeved dress",
+  "originality_confirmed": true,
+  "browser": "chrome",
+  "image_tool": "gemini",
+  "rights_confirmed": false,
+  "mode": "guide",
+  "cubism_edition": "",
+  "models": [
+    "stand"
+  ],
+  "key_colour": "green",
+  "stage": "export",
+  "images": [
+    {
+      "file": "art-src/ai/sheet-1.jpg",
+      "kind": "sheet",
+      "approved": true,
+      "prompt": "single front view of the moth girl from the concept lineup, 3:4, green key",
+      "notes": "ponytails overlap shawl and fur collar; paint hidden art there"
+    },
+    {
+      "file": "art-src/ai/head.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "head close-up",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/face-bald.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "bald face",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/hair-front.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "front hair",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/hair-back.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "back hair",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/shawl.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "shawl",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/body.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "body without arms",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/arm.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "arm",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/eyes.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "eye states",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/neck.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "neck",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    },
+    {
+      "file": "art-src/ai/mouth.jpg",
+      "kind": "part",
+      "approved": false,
+      "prompt": "open mouth",
+      "notes": "Gemini, 1 try; accepted by Claude while the user was away"
+    }
+  ],
+  "checkpoints": {
+    "sheet": true,
+    "parts": false,
+    "layers": false
+  },
+  "rig": {
+    "parameters": 77,
+    "meshes": 34,
+    "deformers": 38
+  },
+  "notes": "User asked to finish the pipeline without waiting; parts, layers and motion are NOT user-approved. 11 generations (1 sheet, 10 parts), 0 retries. Gemini chat aa04925f51700485 for all parts in one chat. split_moth.py -> rename_moth.py -> psd2live 3.9.1 app: import_psd (modifiers minimal) -> build_moth.py (legacy hair, cloth and hair sims, see-through brows off, head caps 12/10/20, export) -> rename_sim_params.py -> make_pack.py. Audit: moc3 v5, no BAD IDS. Open: ponytails show a flat fill beside the shawl at head Z tilts; no gesture arms; not loaded in desktop-hub. Legs no longer cross on ParamBodyAngleY -10 (Legs warp reset on that side, build_moth.py). Fixed after user review: exported neck offset (face.neck off), thigh strip on the skirt layer, jagged half blink, flat ponytail fill.",
+  "next": "User reviews preview.webp, then imports export/moth-pack.zip in desktop-hub."
+}

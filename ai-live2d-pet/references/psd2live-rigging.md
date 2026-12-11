@@ -130,6 +130,14 @@ canvas size from the overview; a wrong rectangle renders blank).
   The same strength pulls the
   eyes together when looking up: set `values` `look` to 30 (default 100), which stopped it on Yumi.
   `settings_update` refuses `headStrength` on a project with a modifier stack. Do this before the head limits.
+- **Knees cross on a body nod down** (moth girl, `ParamBodyAngleY` -10). The generated `Legs` warp pinches the legs
+  together; splitting `legwear` per side does not help. `keyform_apply` `reset` on that warp with `along`
+  `["ParamBodyAngleY"]` for every key at Y -10 (each X and `ParamProportion` value). The legs then hold still there.
+- **A half blink looks jagged** (moth girl, heavy lashes). Give the `eyelash` layer the upper lid only, then cut over to
+  the closed lash: `keyform_apply` `set` `opacity` on the `ParamEyeLOpen` keys 0, 0.06, 0.55, 0.6 (lash, eye white
+  and iris 0, 0, 0, 1; `EyeClose` 1, 1, 1, 0), same for the right eye.
+- **Legs look cut off when the body moves.** The skirt layer carried thigh pixels below its hem. Cut the skirt along
+  the hem edge itself and fill the thighs under it in the tone just below the hem.
 - **Head angle limits in the model.** `parameter` `update` with `min` and `max` on `ParamAngleX/Y/Z`. The export clamps
   and the rig stays the same inside the limits, so no byte patching is needed. Do this **last**: with narrowed limits,
   later geometry edits fail ("Geometry cannot be evaluated"), because the keys at 45 and 30 degrees are out of range.
