@@ -1,5 +1,8 @@
 # Export and licensing
 
+The main path exports from psd2live (`psd2live-rigging.md`). The limits and export steps below are for the Cubism
+Editor fallback; the licence points about publishing with the Cubism SDK apply to both.
+
 ## Cubism edition limits (observed on Editor 5.3 FREE; re-check on live2d.com)
 - Max 2 parameters per object, 1 texture (2048x2048), 30 parameters (3 of them blend shapes), 100 meshes,
   50 deformers, 30 parts, 9x9 warp divisions. Start with
@@ -11,11 +14,14 @@
   larger organisations need PRO. Trial use is for evaluation, not commercial. Publishing with the Cubism SDK needs
   an SDK Release License and a fee for larger businesses; individuals and small businesses are exempt, except for
   "expandable applications" (avatar or streaming apps that take any number of models; a pet that loads user models may
-  count), which need Live2D's review and a special publication agreement before release. Checked 2026-12-10, confirm
-  current terms on live2d.com before shipping.
+  count), which need Live2D's review and a special publication agreement before release, whatever the publisher's size;
+  the Expandable page says free apps are generally not approved. Checked 2026-12-11, confirm current terms on
+  live2d.com before shipping.
+- psd2live models: Live2D's pages do not mention `.moc3` files made without the Editor, and psd2live does not state who
+  owns its output. Tell the user these are open questions (README of the repo, "Licence notes").
 - Never copy parts from Live2D sample models.
 
-## Export
+## Export (Cubism Editor fallback)
 1. Texture Atlas > Edit, new 2048x2048, Automatic layout (before the first export).
 2. File > Export For Runtime > moc3, **Export Version = SDK 4.0 / Cubism 4.0**. The 5.3 default writes moc3 v6 which a
    Core 5.1.0 runtime rejects ("Core unsupport later than moc3 ver 5"). Use the oldest version your runtime accepts.
