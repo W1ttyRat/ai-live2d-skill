@@ -37,7 +37,7 @@ def connect():
 def call(tool, args):
     msg = rpc("tools/call", {"name": tool, "arguments": args})
     if "error" in msg:
-        return json.dumps(msg["error"])
+        return "ERROR " + json.dumps(msg["error"])
     out = []
     for i, c in enumerate(msg["result"]["content"]):
         if c["type"] == "image":
