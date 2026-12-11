@@ -54,10 +54,11 @@ lid, cover and all-states layers described below are for the Cubism Editor fallb
 ## 5. Write the .ora and check
 `python -I scripts/write_ora.py layers.json out.ora` (see script header for the JSON). Then
 `python -I scripts/composite_preview.py out.ora --bg "#7f7f7f"` and compare with the sheet, also with front
-layers hidden (`--hide hair_front,face`). Fix before opening Krita.
+layers hidden (`--hide hair_front,face`). Fix before exporting the PSD.
 
 ## 6. Painted hidden areas (instead of smears)
-Smears are fine for a first rig. For quality, replace them with part images (`art-generation.md`) and leave the
+Smears are fine for a first rig. Where hair hangs behind clothing (a ponytail behind a shawl), take the covered part
+from the generated hair image; a flat fill showed on the moth girl. For quality, replace them with part images (`art-generation.md`) and leave the
 segmentation of the visible sheet unchanged, so the character stays the same.
 - **Align** each piece to the sheet with `fit_affine` + `warp` on hand-measured landmarks (iris centres, chin tip, mouth
   centre; for legs: sock top, sole, knee width), read off 4-6x crops with a pixel grid. Re-measure per generation.

@@ -1,5 +1,5 @@
 ﻿schema_version: "1.1"
 name: rig-and-export-free-edition
 expected_outcome: |
-  A rigging walkthrough with FREE caps, deformer parenting, keys per parameter, and an export at SDK 4.0 / moc3 v3 instead of the editor default.
+  A rigging walkthrough with FREE caps, deformer parenting, keys per parameter, and an export at SDK 4.0 / moc3 v3 instead of the editor default. It also says psd2live is the skill's main path and needs no Cubism licence.
 

@@ -29,7 +29,7 @@ def main() -> None:
     }, indent=2), encoding="utf-8")
     gi = root / ".gitignore"
     if not gi.exists():
-        gi.write_text("art-src/\nrig/\nexport/\n*.psd\n*.cmo3\n*.ora\n.env\n", encoding="utf-8")
+        gi.write_text("art-src/\nrig/\nexport/\n*.psd\n*.cmo3\n*.psd2live\n*.ora\n.env\n", encoding="utf-8")
     print(f"created {root}")
 
 

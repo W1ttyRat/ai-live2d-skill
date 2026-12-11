@@ -1,0 +1,16 @@
+art-src/
+rig/
+export/
+*.psd
+*.cmo3
+*.ora
+.env
+*.png
+*.webp
+*.jpg
+*.log
+*.psd2live
+*.psd2live.*
+audit.txt
+layers.json
+__pycache__/

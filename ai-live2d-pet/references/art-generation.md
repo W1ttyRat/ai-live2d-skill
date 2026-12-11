@@ -1,8 +1,8 @@
 # Art generation (prompts and image-tool notes)
 
 Original characters only. Never name an existing character, artist, game or app in a prompt.
-Generate one character sheet, pick it, then attach it as the reference image in every later prompt (new chat per
-part, check the thumbnail really is in the prompt box or the tool invents another character).
+Generate one character sheet, pick it, then attach it as the reference image for the part prompts (a new chat per part
+is safest; check the thumbnail really is in the prompt box or the tool invents another character).
 
 ## Sheet requirements (what rigs well)
 2000+ px tall figure, flat key background, calm front pose, clean thick dark outline, flat cel shading with two

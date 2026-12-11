@@ -5,6 +5,13 @@ run it, never copy its code into this repo. It turns the layered PSD into a rig 
 physics, `.moc3`, `.cmo3`) and is also the editor for fixing it, so no Cubism Editor or licence is needed. The manual
 recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix.
 
+## Setup (once per machine)
+- The user installs psd2live from its [releases page](https://github.com/tsunehimatoi/psd2live/releases) (tried on
+  3.9.1, Windows; the packages bundle Java). Ask before downloading it for them.
+- MCP: with the app open, the server listens on `http://127.0.0.1:23871/mcp` and needs the token from Settings -> MCP.
+  The user adds it themselves, so the token never enters the chat or the repo, then starts a new session:
+  `claude mcp add --transport http psd2live http://127.0.0.1:23871/mcp --header "Authorization: Bearer <token>"`
+
 ## Steps
 1. **Prepare the PSD** (the workarounds that Phase 0 needed; each failed without it):
    - Rename layers to psd2live's names (left and right are the character's own). Check its layer spec first.
@@ -48,8 +55,7 @@ recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix
 ## Fix through the MCP
 psd2live's MCP server changes deformers, meshes, keyforms and parameters, and renders poses itself. Tried on 3.9.1
 with one character (Yumi, 2026-12-11); edits survive "export model" from the app.
-- Set up: open the desktop app (the server is on by default), copy the host config from Settings -> MCP (HTTP on port
-  23871 with a token; keep the token out of the repo). Keep the default slim toolset.
+- Open the desktop app first (see "Setup"; the server is on by default). Keep the default slim toolset.
 - Read with `workspace_overview` / `workspace_inspect` (text), edit with `keyform_apply`, `rig_deform` and the
   `parameter` tools, and check with `view_render_poses` (1 to 9 poses on one labelled sheet, no desktop screenshot).
 - Head turns too strong: lower `rigTuning` through `settings_update` and render again, instead of only capping the
@@ -92,7 +98,9 @@ canvas size from the overview; a wrong rectangle renders blank).
   about 1.7x here). Think: shift the forearm so the elbow stays in the cuff and the finger reaches the chin; put the
   layer above the face. Wave: place sleeve and forearm below `topwear`, so the flat shoulder edge is hidden, as two
   layers with skin painted on under the cuff. Name them `handwear N-*` with numbers the resting arm layers do not use
-  (2 and 3 on Yumi). After import: `parameter` `create`
+  (2 and 3 on Yumi). psd2live numbers the mesh ids
+  of same-tag layers in its own order (`ArtMeshHandwearL` was layer `handwear 3-l` on the moth), so look each id up by
+  its name (`workspace_inspect` `target`). After import: `parameter` `create`
   (`ParamArmThinkL`, `ParamArmWaveR`, 0 to 1; `ParamHandR`, -1 to 1), `keyform_apply` `set` `opacity` 0 and 1 on the
   gesture meshes and 1 and 0 on the resting arm they replace, plus keys at 0.48 (still resting) and 0.52 (swapped): a
   long crossfade leaves both arms half transparent and the chest shows through. Then `rig_deform` `rotate` (+-10 degrees, `pivot`
@@ -130,6 +138,14 @@ canvas size from the overview; a wrong rectangle renders blank).
   The same strength pulls the
   eyes together when looking up: set `values` `look` to 30 (default 100), which stopped it on Yumi.
   `settings_update` refuses `headStrength` on a project with a modifier stack. Do this before the head limits.
+- **Knees cross on a body nod down** (moth girl, `ParamBodyAngleY` -10). The generated `Legs` warp pinches the legs
+  together; splitting `legwear` per side does not help. `keyform_apply` `reset` on that warp with `along`
+  `["ParamBodyAngleY"]` for every key at Y -10 (each X and `ParamProportion` value). The legs then hold still there.
+- **A half blink looks jagged** (moth girl, heavy lashes). Give the `eyelash` layer the upper lid only, then cut over to
+  the closed lash: `keyform_apply` `set` `opacity` on the `ParamEyeLOpen` keys 0, 0.06, 0.55, 0.6 (lash, eye white
+  and iris 0, 0, 0, 1; `EyeClose` 1, 1, 1, 0), same for the right eye.
+- **Legs look cut off when the body moves.** The skirt layer carried thigh pixels below its hem. Cut the skirt along
+  the hem edge itself and fill the thighs under it in the tone just below the hem.
 - **Head angle limits in the model.** `parameter` `update` with `min` and `max` on `ParamAngleX/Y/Z`. The export clamps
   and the rig stays the same inside the limits, so no byte patching is needed. Do this **last**: with narrowed limits,
   later geometry edits fail ("Geometry cannot be evaluated"), because the keys at 45 and 30 degrees are out of range.

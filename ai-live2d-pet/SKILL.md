@@ -5,7 +5,7 @@ description: Turn an original, AI-generated character into a rigged Live2D model
 
 # AI art to Live2D desktop pet
 
-Pipeline (the Cubism rigging fallback made three original characters; the psd2live path has made one, see `docs/PLAN.md` in the repo):
+Pipeline (the Cubism rigging fallback made three original characters; the psd2live path has made two, see `docs/PLAN.md` in the repo):
 
 ```
 character sheet (AI, flat key background)
@@ -37,7 +37,8 @@ tools exist or whether to do this by hand at all.
 3. **Checkpoint 1, sheet:** show candidates, the user picks one. **Checkpoint 2, parts:** show the part images, the user
    approves or lists redos. Ask permission before each download batch.
 4. Key and split into layers (paint hidden areas from part images), write the `.ora`, **Checkpoint 3, layer preview:** show it, the user approves.
-5. Export the `.psd`, then rig, fix and export with psd2live (`references/psd2live-rigging.md`). Check poses with
+5. Export the `.psd`, then rig, fix and export with psd2live (`references/psd2live-rigging.md`; if psd2live or its MCP
+   server is not set up yet, start with its "Setup" section). Check poses with
    `view_render_poses` or `contact_sheet.py`, not desktop screenshots.
 Never mark a checkpoint done without the user's own approval, and never go past one on your own.
 
@@ -49,7 +50,9 @@ Never mark a checkpoint done without the user's own approval, and never go past 
    mode is slower and fragile, so recommend it only for repetitive GUI steps.
 3. **Cubism edition** (only if the Cubism fallback is needed). psd2live needs no licence. For the fallback ask, do not
    assume: PRO needs a paid or trial licence; FREE has hard caps that psd2live's output exceeds (see
-   `export-runtime.md`). Save `cubism_edition` (`pro` or `free`) in the manifest.
+   `export-runtime.md`). Save `cubism_edition` (`pro` or `free`) in the manifest. If
+   the user asks to rig in Cubism, still say first that psd2live does it without a licence (a FREE Editor cannot open
+   its rig for edits), then follow their choice.
 4. **Which models.** A front-facing standing model is the finished result. Walk and seated models are optional extras for
    a pet that moves around or perches; each is a separate, simpler rig.
 5. **Image source.** Web tool (Gemini, ChatGPT; see the terms warning in `browser-generation.md`) or user-supplied images. Never upload art to a service the
@@ -65,8 +68,8 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   past where they are covered and a neck that runs up under the jaw, and expect to cap the head angles (psd2live's depth
   layers show back hair at the extremes); check the PSD before psd2live (`psd2live-rigging.md`, section on hidden art for head turns).
 - **Paint gestures, do not rotate flat arms.** Rotating arm layers at shoulder and elbow does not read as a gesture.
-  Generate a separate painted arm per pose and crossfade to it (`cubism-rigging.md`).
-  Each one costs a parameter (in a FREE Cubism Editor only about 3 are spare past the standard 27).
+  Generate a separate painted arm per pose and crossfade to it (`psd2live-rigging.md`, "Recipes").
+  In the Cubism fallback each one costs a parameter (FREE has only about 3 spare past the standard 27).
 - **Judge at the size it will be shown.** Small brow bends and eye smiles vanish on a mascot; check in the target app,
   not only in the Editor, before keying more subtle shapes.
 - **Re-measure every character.** Crop boxes, regions and pivot coordinates never transfer between characters.
@@ -75,7 +78,7 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   front layers, and compare against the sheet. Cheap here, expensive after rigging.
 - **Rig the minimum that reads well first** (head angle, blink, mouth open, breath), then add. Every extra
   parameter costs hand-keying time.
-- **Back up the hand-made files** (`.cmo3`, `.psd`, source art). A rig cannot be regenerated from the sheet.
+- **Back up the hand-made files** (`.psd2live`, `.cmo3`, `.psd`, source art). A rig cannot be regenerated from the sheet.
 
 ## Bundled scripts (Python, needs Pillow, numpy, scipy, plus opencv-python for `split_lib.py`; run with `python -I`)
 - `scripts/init_project.py`: create the character folder, `.gitignore` and starting `manifest.json`.
@@ -84,7 +87,7 @@ Never mark a checkpoint done without the user's own approval, and never go past 
   match, landmark affine fit, key by distance, despill).
 - `scripts/write_ora.py`: folder of full-canvas layer PNGs + a small JSON order/groups file -> `.ora`.
 - `scripts/export_psd.py`: `.ora` -> layered 8-bit PSD with groups, faint edge halos cleaned (needs psd-tools).
-- `scripts/check_psd.py`: validate a PSD before Cubism import: depth, mode, duplicate or empty layers, masks, halos
+- `scripts/check_psd.py`: validate a PSD before rigging: depth, mode, duplicate or empty layers, masks, halos
   (needs psd-tools).
 - `scripts/composite_preview.py`: composite layers over a chosen colour to check a split.
 - `scripts/audit_moc3.py`: print parts, deformers, meshes and parameters of exported `.moc3` files and flag FREE caps
@@ -94,6 +97,6 @@ The per-character *split script* is a short file of measurements (polygons, land
 `split_lib.py`; see `layer-split.md`. Do not copy another character's numbers.
 
 ## When something fails
-Check the "traps" sections at the end of `cubism-rigging.md`, `computer-use.md` and `art-generation.md` first;
+Check "Recipes" in `psd2live-rigging.md` and the "traps" sections at the end of `cubism-rigging.md`, `computer-use.md` and `art-generation.md` first;
 most failures seen so far (Gemini refusals, wrong parent deformers, moc3 version rejected by the runtime,
 opacity field stuck grey, second Cubism instance) are listed there with the fix.
