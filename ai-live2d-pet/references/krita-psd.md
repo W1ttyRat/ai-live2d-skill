@@ -11,10 +11,11 @@ Install `psd-tools numpy pillow` in a venv in the project folder, after the user
 `krita.com --export --export-filename x.psd x.ora` also works; it hangs while Krita is open. Layer groups must be PSD
 groups, not Krita-only features (clone, vector, filter layers do not survive).
 
-Use a new file name per iteration (`name_v2.psd`) so a Cubism import never overwrites a file that is open. A PSD
-without real transparency makes the Cubism project unusable: run `check_psd.py` or look before importing.
+Use a new file name per iteration (`name_v2.psd`) so an import never overwrites a file that is open. A PSD
+without real transparency makes the rig unusable: run `check_psd.py` or look before importing.
 
 **Repainting hidden areas** (face under bangs, neck, legs under skirt): paint on the layer itself in Krita, keep it
-inside the layer's own alpha footprint, re-save as a new PSD, then use Cubism "Replace" import (keeps rig and keys).
+inside the layer's own alpha footprint, re-save as a new PSD, then use psd2live "Model -> Reload PSD" (in the Cubism fallback,
+"Replace" import); both keep the rig.
 Optional: a Krita MCP server can paint for you, but community servers are unaudited; review the code and keep it
 project-scoped before installing.

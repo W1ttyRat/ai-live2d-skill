@@ -5,6 +5,13 @@ run it, never copy its code into this repo. It turns the layered PSD into a rig 
 physics, `.moc3`, `.cmo3`) and is also the editor for fixing it, so no Cubism Editor or licence is needed. The manual
 recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix.
 
+## Setup (once per machine)
+- The user installs psd2live from its [releases page](https://github.com/tsunehimatoi/psd2live/releases) (tried on
+  3.9.1, Windows; the packages bundle Java). Ask before downloading it for them.
+- MCP: with the app open, the server listens on `http://127.0.0.1:23871/mcp` and needs the token from Settings -> MCP.
+  The user adds it themselves, so the token never enters the chat or the repo, then starts a new session:
+  `claude mcp add --transport http psd2live http://127.0.0.1:23871/mcp --header "Authorization: Bearer <token>"`
+
 ## Steps
 1. **Prepare the PSD** (the workarounds that Phase 0 needed; each failed without it):
    - Rename layers to psd2live's names (left and right are the character's own). Check its layer spec first.
@@ -48,8 +55,7 @@ recipe in `cubism-rigging.md` is the fallback, only for what psd2live cannot fix
 ## Fix through the MCP
 psd2live's MCP server changes deformers, meshes, keyforms and parameters, and renders poses itself. Tried on 3.9.1
 with one character (Yumi, 2026-12-11); edits survive "export model" from the app.
-- Set up: open the desktop app (the server is on by default), copy the host config from Settings -> MCP (HTTP on port
-  23871 with a token; keep the token out of the repo). Keep the default slim toolset.
+- Open the desktop app first (see "Setup"; the server is on by default). Keep the default slim toolset.
 - Read with `workspace_overview` / `workspace_inspect` (text), edit with `keyform_apply`, `rig_deform` and the
   `parameter` tools, and check with `view_render_poses` (1 to 9 poses on one labelled sheet, no desktop screenshot).
 - Head turns too strong: lower `rigTuning` through `settings_update` and render again, instead of only capping the

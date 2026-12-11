@@ -35,8 +35,9 @@ before you send each part prompt. Never claim a reference was attached without s
   to do it in the browser. Never bypass a CAPTCHA, never type credentials or tokens, never accept terms for them.
 - Sites need the user's approval in the session; if refused, say so and move on.
 - Put only the art prompt in the page. Never paste the user's name, email, project paths or other personal details.
-- One chat per part image, sheet attached as reference each time; confirm the thumbnail is in the prompt box before
-  sending (`art-generation.md`). Start Gemini prompts with "Generate an image:". Work in at most two chats at a time.
+- Prefer one chat per part image with the sheet attached; one Gemini chat for all parts also worked on one character
+  (each part on the first try). Either way, confirm the sheet thumbnail is there and check every part against the sheet
+  (`art-generation.md`). Start Gemini prompts with "Generate an image:". Work in at most two chats at a time.
 - Daily image limits: when hit, stop, tell the user, offer to resume tomorrow or switch tool. Do not upgrade, do not
   open a second account.
 - Each failure or refusal: reword once using the safe wordings in `art-generation.md`, then ask the user.
@@ -61,7 +62,7 @@ before you send each part prompt. Never claim a reference was attached without s
 2. **Parts:** show the part images (head without bangs, hair pieces, arm, eyes, mouth, plus seated or walk if wanted)
    side by side. User approves or lists which to redo. Bad parts cost layer and rig time later.
 3. **Layer preview:** after splitting, show `composite_preview.py` output with and without front layers. User approves
-   before Krita and Cubism work starts.
+   before the PSD and rig work starts.
 Between checkpoints stay silent: no per-step messages, no screenshots of uploads, typing or waiting. Verify the
 reference thumbnail with one zoomed, low-scale screenshot. Generate all part images first, then open each result once
 and build a single contact sheet for checkpoint 2 (save the page images, or screenshot the chat once per image, then
