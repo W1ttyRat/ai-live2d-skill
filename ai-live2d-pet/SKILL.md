@@ -50,7 +50,9 @@ Never mark a checkpoint done without the user's own approval, and never go past 
    mode is slower and fragile, so recommend it only for repetitive GUI steps.
 3. **Cubism edition** (only if the Cubism fallback is needed). psd2live needs no licence. For the fallback ask, do not
    assume: PRO needs a paid or trial licence; FREE has hard caps that psd2live's output exceeds (see
-   `export-runtime.md`). Save `cubism_edition` (`pro` or `free`) in the manifest.
+   `export-runtime.md`). Save `cubism_edition` (`pro` or `free`) in the manifest. If
+   the user asks to rig in Cubism, still say first that psd2live does it without a licence (a FREE Editor cannot open
+   its rig for edits), then follow their choice.
 4. **Which models.** A front-facing standing model is the finished result. Walk and seated models are optional extras for
    a pet that moves around or perches; each is a separate, simpler rig.
 5. **Image source.** Web tool (Gemini, ChatGPT; see the terms warning in `browser-generation.md`) or user-supplied images. Never upload art to a service the
