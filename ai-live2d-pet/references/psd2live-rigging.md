@@ -84,8 +84,9 @@ canvas size from the overview; a wrong rectangle renders blank).
   4. `author_axis` once for each of `ParamHairFront`, `ParamHairSide`, `ParamHairBack`: `mirror: true`, one shape at
      value 1 on the matching hair warp, operation `arc` (`root` `[0.5, 0.05]`, `tip` `[0.5, 1]`, `root_pin` 0.2, 3 to 5
      degrees). Bending the hair meshes instead was rejected as invalid topology.
-  5. `modifier` `add` `physics` for each: `targets` that warp, `config` with `id`, `name`, `inputs` (AngleX, AngleZ,
-     BodyAngleX, BodyAngleZ), `outputs` and `segments`. `author_physics` refuses generated parameters as inputs.
+  5. `modifier` `add` `physics` for each: `targets` that warp, `config` with `id`, `name`, `inputs` (AngleX, AngleY,
+     AngleZ, BodyAngleX, BodyAngleY, BodyAngleZ; the two Y inputs are not tried yet), `outputs` and `segments`.
+     `author_physics` refuses generated parameters as inputs.
 - **Gesture arms** (think, wave; Yumi, shown in desktop-hub). Generate each posed arm alone, shoulder to fingertips,
   on the key colour with the sheet attached. Scale it by hand and forearm length (the generator draws it larger,
   about 1.7x here). Think: shift the forearm so the elbow stays in the cuff and the finger reaches the chin; put the
@@ -100,11 +101,12 @@ canvas size from the overview; a wrong rectangle renders blank).
 - **Hair and cloth motion (simulation), untested here.** From psd2live's `docs/en/guide/SIMULATION.md` and
   `docs/en/agent/MCP_AUTHORING.md`; correct this entry after the first run. The simulation moves each mesh from
   weights, then bakes to `ParamSim...` parameters and `PhysicsSim_...` pendulums that the export carries.
-  1. `simulation` `put` on the skirt, sleeve, bow and hair meshes, or add a simulation preset with `modifier` `add`.
+  1. `simulation` `put` on the skirt, sleeve, bow and hair meshes.
      Not `model_apply_preset`: psd2live marks it for legacy projects, without a modifier stack.
   2. Pin weights decide what stays put: 1 follows the body (waistband, shoulder seam, hair roots), 0 swings freely
      (hem, tips). Fix them with `vertex_group_paint`.
-  3. Inputs must include head and body angles; cloth takes only `ParamBodyAngleY` for vertical motion.
+  3. Head and body angle inputs are filled in when the simulation is created; check they are there. Cloth takes only
+     `ParamBodyAngleY` for vertical motion.
   4. `simulation` `bake`, then `compare`. An unbaked simulation is not exported, and a stale one exports the old result,
      so bake again after any change.
   5. Preview with body X and Y moving, and run `audit_moc3.py`: simulation parameters from an app-imported project
