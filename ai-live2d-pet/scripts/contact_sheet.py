@@ -129,7 +129,8 @@ try {
     // [name, seconds, parameter ids, curve from 0..1 time to -1..1]
     const parts = [
       ['head X', 2, ['ParamAngleX'], wave], ['head Y', 2, ['ParamAngleY'], wave], ['head Z', 2, ['ParamAngleZ'], wave],
-      ['body X', 2, ['ParamBodyAngleX'], wave], ['head snap', 2.5, ['ParamAngleX'], snap], ['settle', 2, [], wave],
+      ['body X', 2, ['ParamBodyAngleX'], wave],
+      ['body Y', 2, ['ParamBodyAngleY'], wave], ['head snap', 2.5, ['ParamAngleX'], snap], ['settle', 2, [], wave],
       ['blink', 1, ['ParamEyeLOpen', 'ParamEyeROpen'], (t) => -bump(t)], ['mouth', 1.5, ['ParamMouthOpenY'], bump],
       ['mouth form', 2, ['ParamMouthForm'], wave], ['breath', 2, ['ParamBreath'], bump],
     ]

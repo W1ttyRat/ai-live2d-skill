@@ -84,8 +84,9 @@ canvas size from the overview; a wrong rectangle renders blank).
   4. `author_axis` once for each of `ParamHairFront`, `ParamHairSide`, `ParamHairBack`: `mirror: true`, one shape at
      value 1 on the matching hair warp, operation `arc` (`root` `[0.5, 0.05]`, `tip` `[0.5, 1]`, `root_pin` 0.2, 3 to 5
      degrees). Bending the hair meshes instead was rejected as invalid topology.
-  5. `modifier` `add` `physics` for each: `targets` that warp, `config` with `id`, `name`, `inputs` (AngleX, AngleZ,
-     BodyAngleX, BodyAngleZ), `outputs` and `segments`. `author_physics` refuses generated parameters as inputs.
+  5. `modifier` `add` `physics` for each: `targets` that warp, `config` with `id`, `name`, `inputs` (AngleX, AngleY,
+     AngleZ, BodyAngleX, BodyAngleY, BodyAngleZ; the two Y inputs are not tried yet), `outputs` and `segments`.
+     `author_physics` refuses generated parameters as inputs.
 - **Gesture arms** (think, wave; Yumi, shown in desktop-hub). Generate each posed arm alone, shoulder to fingertips,
   on the key colour with the sheet attached. Scale it by hand and forearm length (the generator draws it larger,
   about 1.7x here). Think: shift the forearm so the elbow stays in the cuff and the finger reaches the chin; put the
@@ -97,6 +98,20 @@ canvas size from the overview; a wrong rectangle renders blank).
   normalised to the mesh bounds, at the elbow) on the forearm at `ParamHandR` -1 and 1. `author_axis` with
   `mirror: true` reported success for this rotation but did not move the mesh. desktop-hub's wave pose drives
   `ParamArmWaveR` and `ParamHandR`; the thinking state drives `ParamArmThinkL`.
+- **Hair and cloth motion (simulation), untested here.** From psd2live's `docs/en/guide/SIMULATION.md` and
+  `docs/en/agent/MCP_AUTHORING.md`; correct this entry after the first run. The simulation moves each mesh from
+  weights, then bakes to `ParamSim...` parameters and `PhysicsSim_...` pendulums that the export carries.
+  1. `simulation` `put` on the skirt, sleeve, bow and hair meshes.
+     Not `model_apply_preset`: psd2live marks it for legacy projects, without a modifier stack.
+  2. Pin weights decide what stays put: 1 follows the body (waistband, shoulder seam, hair roots), 0 swings freely
+     (hem, tips). Fix them with `vertex_group_paint`.
+  3. Head and body angle inputs are filled in when the simulation is created; check they are there. Cloth takes only
+     `ParamBodyAngleY` for vertical motion.
+  4. `simulation` `bake`, then `compare`. An unbaked simulation is not exported, and a stale one exports the old result,
+     so bake again after any change.
+  5. Preview with body X and Y moving, and run `audit_moc3.py`: simulation parameters from an app-imported project
+     may be named `modifier:...` (first recipe above), which the audit rejects. Then rename them in the simulation's
+     Output section and export again.
 - **Brows (or lashes) show through the bangs.** psd2live does this on purpose with copies drawn over the hair. Turn it
   off: `modifier` `stack` gives the ids, then `enable` with `enabled: false` on `brow.see-through` (lashes:
   `eye.see-through`). `settings_update` refuses `seeThroughBrows` on a project with a modifier stack.
@@ -143,7 +158,7 @@ running it, check the PSD for each of these (the first two are scripted in `rena
 - **Covered edges of hair pieces, braids and sleeves are drawn, not cut.** Hair pieces end where the head hid them; at
   a tilt that edge shows as a chopped end. Paint 20 to 40 px past the covered edge, and put body art behind a braid.
 - **Check by turning, not at rest.** Run `contact_sheet.py` face crop and look at X, Y and Z at the cap and at the
-  extreme; the scripted `--motion` preview drives head, body X, blink, mouth and breath to their full ranges (head 45/30/30), so judge a preview
+  extreme; the scripted `--motion` preview drives head, body X and Y, blink, mouth and breath to their full ranges (head 45/30/30), so judge a preview
   made on a copy with the ranges patched to the caps (Ember: X 12, Y 10, Z 20), or it shows poses no app will use.
 
 **Next character: generate turned and tilted art.** Parallax of front art cannot invent the hidden sides. Ask the image
@@ -169,7 +184,9 @@ is held to these checks only as far as the caps allow.
 6. Mouth: open 0 to 1 and form -1, 0, +1 alone and with the head turned, no teeth or tongue outside the lips.
 7. Brows and expressions: every `.exp3.json` and each blush or other effect parameter in its own tile, no pieces or
    leaks.
-8. Motion: `contact_sheet.py --motion` with physics. Hair, breath and fades move without popping.
+8. Motion: `contact_sheet.py --motion` with physics. Hair, breath and fades move without popping. Every loose part
+   (hair, cloth, ornaments) lags behind head and body movement (X and Y) and settles; if the target app cannot play the
+   physics, judge this in psd2live's preview.
 9. If the target app uses gestures: each one reads at mascot size; both arm layers do not ghost during the crossfade.
 10. Identity: side by side with the approved sheet; same face, colours and proportions.
 11. Loads in the target app's Cubism runtime.

@@ -33,10 +33,17 @@ text or image -> approved sheet -> part images (list in references/art-generatio
   GPL fork. Do not copy its code into this MIT repo.
 
 ## Quality bar (done when all pass, judged in the target app at real size)
+
+Reference: psd2live's [star-orbit](https://github.com/tsunehimatoi/psd2live/blob/master/docs/imgs/readme/star-orbit.webp)
+showcase. It sets the level of finish (clean layers, hair and cloth lagging behind body movement), not the look: the
+user picks the character's design and style, and the model must reach that level with it. Yumi (phase B) is below it.
+Where the target app cannot play the physics yet, judge motion in psd2live's preview.
+
 1. Same identity as the approved sheet.
 2. No gaps, specks, halos or doubled parts at the app's parameter limits, alone and combined (head X/Y/Z, body).
    Head limits may be capped.
-3. Blink, mouth open and form, breathing and hair physics move without popping.
+3. Blink, mouth open and form and breathing move without popping. Every loose part the design has (hair, cloth,
+   ornaments) lags behind head and body movement (X and Y) and settles.
 4. Loads in the target app's Cubism runtime.
 5. The user approves a short preview recording.
 

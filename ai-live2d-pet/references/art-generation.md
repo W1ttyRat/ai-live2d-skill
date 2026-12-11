@@ -7,9 +7,15 @@ part, check the thumbnail really is in the prompt box or the tool invents anothe
 ## Sheet requirements (what rigs well)
 2000+ px tall figure, flat key background, calm front pose, clean thick dark outline, flat cel shading with two
 tones per colour, light from upper left, no glow, halo, scanlines or glitch squares, arms held a little away from the
-body, visible background gaps between torso, sleeves, hair and legs, mouth closed. Slim, bold silhouette, few tiny
-details. Key colour: magenta `#FF00FF`, or green `#00FF00` when the character has magenta in it. Never a colour that
-is in the character.
+body, visible background gaps between torso, sleeves, hair and legs, mouth closed.
+
+The look is the user's choice. Motion comes from loose parts (long or layered hair, a skirt or coat hem, loose
+sleeves, ribbons, hanging ornaments), so if the design has few, say that it will animate less and suggest some, but
+keep the user's design if they say no. Keep each part large and clearly outlined; avoid tiny details that vanish at
+pet size.
+
+Key colour: magenta `#FF00FF`, or green `#00FF00` when the character has magenta in it. Never a colour that is in the
+character.
 
 ## Character sheet prompt (template)
 ```
@@ -43,6 +49,10 @@ symmetrical pose". Take the largest size offered: the sheet limits the detail of
 | 8 | Eyes | open, half, closed; full iris circles |
 | 9 | Open mouth | widest opening, teeth and tongue; the closed one is on the sheet |
 | 10 | Neck | complete column running up behind the jaw, flat top edge |
+
+Each piece that sways is its own image and its own layer, painted complete, including what other layers hide: each
+hair group, the skirt (up to the waist, under the top), each sleeve, each ribbon, bow and hanging ornament. Attach
+the sheet and ask for one piece at a time ("Writing part prompts" below).
 
 Add one image per painted gesture arm, and one sheet each for walk and seated models. Turned and tilted heads (below)
 are optional reference, not layers.
