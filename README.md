@@ -15,7 +15,7 @@ only a fallback and Krita is optional.
 ## Status
 
 The main rigging path is psd2live. Two characters have gone through it from Gemini art: Yumi (to the desktop-hub desktop
-pet, with gesture arms) and a moth girl (its parts, layers and motion are not fully approved by its author yet). Kohaku
+pet, with gesture arms) and a moth girl (the author approved its motion preview; its parts and layers were not separately approved). Kohaku
 above and the Kohaku sections below show the earlier Cubism Editor path. Not yet shown: a new user finishing a model on
 their own, from text or from a picture. Progress and next steps: [docs/PLAN.md](docs/PLAN.md).
 
