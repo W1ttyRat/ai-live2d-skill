@@ -12,7 +12,8 @@ NAMES = {
     "legwear": "legwear", "footwear": "footwear", "neck": "neck", "topwear": "topwear 1", "arm_R": "handwear-r",
     "arm_L": "handwear-l", "skirt": "bottomwear", "shawl": "neckwear", "ear_R": "ears-r", "ear_L": "ears-l",
     "face": "face", "mouth": "mouth close", "mouth_open": "mouth open", "hair_front": "front hair 1",
-    "antennae": "headwear", "hair_side_R": "front hair 4-r", "hair_side_L": "front hair 4-l",
+    "antennae": "headwear",
+    "wave_upper": "handwear 2-r", "wave_fore": "handwear 3-r", "think_upper": "handwear 2-l", "think_fore": "handwear 3-l", "hair_side_R": "front hair 4-r", "hair_side_L": "front hair 4-l",
 }
 for side in "RL":
     for ours, theirs in (("eyewhite", "eyewhite"), ("iris", "irides"), ("lash", "eyelash"),

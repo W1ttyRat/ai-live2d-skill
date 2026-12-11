@@ -92,7 +92,9 @@ canvas size from the overview; a wrong rectangle renders blank).
   about 1.7x here). Think: shift the forearm so the elbow stays in the cuff and the finger reaches the chin; put the
   layer above the face. Wave: place sleeve and forearm below `topwear`, so the flat shoulder edge is hidden, as two
   layers with skin painted on under the cuff. Name them `handwear N-*` with numbers the resting arm layers do not use
-  (2 and 3 on Yumi). After import: `parameter` `create`
+  (2 and 3 on Yumi). psd2live numbers the mesh ids
+  of same-tag layers in its own order (`ArtMeshHandwearL` was layer `handwear 3-l` on the moth), so look each id up by
+  its name (`workspace_inspect` `target`). After import: `parameter` `create`
   (`ParamArmThinkL`, `ParamArmWaveR`, 0 to 1; `ParamHandR`, -1 to 1), `keyform_apply` `set` `opacity` 0 and 1 on the
   gesture meshes and 1 and 0 on the resting arm they replace, plus keys at 0.48 (still resting) and 0.52 (swapped): a
   long crossfade leaves both arms half transparent and the chest shows through. Then `rig_deform` `rotate` (+-10 degrees, `pivot`

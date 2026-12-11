@@ -70,6 +70,16 @@ for side in "LR":
         for at, shown in ((0, closed), (0.06, closed), (0.55, closed), (0.6, not closed))]})
 
 
+def mesh_id(name):
+    r = json.loads(mcp.call("workspace_inspect", {"request": {"target": "mesh:ArtMesh" + name}}))
+    return r.get("data", {}).get("name"), "ArtMesh" + name
+
+
+# psd2live numbers same-tag meshes in its own order: find each arm by its layer name
+ARM = dict(mesh_id("Handwear" + side + n) for side in "RL" for n in ("", "2", "3"))
+REST = [ARM["handwear-r"], ARM["handwear-l"]]
+
+
 def paint(mesh, **edit):
     run("vertex_group_paint", None, {"edit": {"targets": ["ArtMesh" + mesh], "kind": "pin", **edit}})
 
@@ -84,13 +94,13 @@ grad("Neckwear", 1500, 2150)
 grad("Headwear", 680, 300)
 grad("BackHair", 1180, 1900)
 grad("BackHair2", 1180, 1900)
-for mesh, x in (("HandwearR", 960), ("HandwearL", 2494)):
+for mesh, x in zip((m.removeprefix("ArtMesh") for m in REST), (960, 2494)):
     paint(mesh, action="gradient", mode="set", **{"from": [1727, 4000], "to": [1727, 4500]})  # all pinned
     paint(mesh, action="brush", mode="subtract", points=[[x, 2270]], radius=200, strength=0.7, falloff="smooth")
 
 for sid, kind, preset, meshes in (("Skirt", "cloth", "cotton", ["Bottomwear"]),
                                   ("Shawl", "cloth", "cotton", ["Neckwear"]),
-                                  ("Sleeves", "cloth", "cotton", ["HandwearR", "HandwearL"]),
+                                  ("Sleeves", "cloth", "cotton", [m.removeprefix("ArtMesh") for m in REST]),
                                   ("Antennae", "cloth", "silk", ["Headwear"]),
                                   ("Tails", "hair", "hair", ["BackHair", "BackHair2"])):
     run("simulation", "put", {"id": sid, "name": sid, "kind": kind, "material_preset": preset,
@@ -99,6 +109,20 @@ for sid, kind, preset, meshes in (("Skirt", "cloth", "cotton", ["Bottomwear"]),
         run("simulation", "put", {"id": sid, "material": {"goal": 0.4, "damping": 2.5}, "exaggeration": 1.0,
                                   "outputs": {f"ParamSim{sid}_{m}": {"gain": 0.5} for m in ("1", "2", "Y")}})
     run("simulation", "bake", {"id": sid})
+
+# gesture arms: each painted pose crossfades with the resting arm it replaces
+for pid, name, low in (("ParamArmThinkL", "Arm think", 0), ("ParamArmWaveR", "Arm wave", 0), ("ParamHandR", "Hand", -1)):
+    run("parameter", "create", {"parameter_id": pid, "name": name, "min": low, "max": 1, "default": 0}, wait=False)
+# handwear 2/3-r is the wave, 2/3-l the thinking pose (rename_moth.py)
+for pid, side in (("ParamArmThinkL", "l"), ("ParamArmWaveR", "r")):
+    run("keyform_apply", None, {"changes": [
+        {"op": "set", "target": "mesh:" + mesh, "key": {pid: at}, "channels": {"opacity": float(shown)}}
+        for mesh, rest in ((ARM[f"handwear-{side}"], True), (ARM[f"handwear 2-{side}"], False),
+                           (ARM[f"handwear 3-{side}"], False))
+        for at, shown in ((0, rest), (0.48, rest), (0.52, not rest), (1, not rest))]})
+run("rig_deform", None, {"changes": [
+    {"target": "mesh:" + ARM["handwear 3-r"], "key": {"ParamHandR": v},
+     "operations": [{"type": "rotate", "degrees": 10 * v, "pivot": [0.74, 0.93]}]} for v in (-1, 1)]})
 
 # brows stay under the bangs
 for entry in ("m8", "m15"):  # m8 face.neck shifts the exported neck

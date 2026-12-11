@@ -227,6 +227,24 @@ ok = (xs >= 0) & (xs < W)
 mir[:, ok] = L["arm_R"][:, xs[ok]]
 L["arm_L"] = mir
 
+# gesture arms, hidden until their parameter is on. Each is cut in two: the upper arm goes under the shawl,
+# the forearm and hand over it. Points are read off half-size previews of the 1728 px images.
+def gesture(name, mirror, shoulder, target, scale, fore):
+    a = key(name)
+    fore = poly([(2 * x, 2 * y) for x, y in fore], (a.shape[1], a.shape[0])) > 0
+    if mirror:
+        a, fore = a[:, ::-1], fore[:, ::-1]
+        shoulder = (a.shape[1] - shoulder[0], shoulder[1])
+    m = sim(scale, shoulder, target)
+    return place(cut(a, ~fore), m), place(cut(a, fore), m)
+
+
+L["think_upper"], L["think_fore"] = gesture("arm-think", False, (1400, 1000), (1990, 1400), 0.62,
+    [(330, 300), (570, 300), (570, 620), (590, 735), (650, 860), (670, 1000), (560, 990), (330, 890)])
+# the wave drawing points the wrong way for this side, so it is mirrored
+L["wave_upper"], L["wave_fore"] = gesture("arm-wave", True, (240, 960), (1450, 1500), 0.58,
+    [(300, 100), (600, 100), (600, 760), (460, 900), (320, 920), (250, 850), (300, 640), (330, 500), (300, 300)])
+
 # ponytails: the sheet's visible pixels, extended behind the shawl
 sheet = place(key("sheet-1"), SHEET)
 def half(p):
@@ -253,8 +271,8 @@ for side, m, u in (("R", seen[0], behind[0]), ("L", seen[1], behind[1])):
     L[f"tail_{side}"] = t
 
 ORDER = ["tail_R", "tail_L", "hair_back", "shawl_back", "legwear", "footwear", "neck", "topwear", "arm_R", "arm_L",
-         "skirt", "shawl", "ear_R", "ear_L", "face", "mouth", "mouth_open", "eyewhite_R", "eyewhite_L", "iris_R", "iris_L", "lash_R",
-         "lash_L", "eye_closed_R", "eye_closed_L", "brows_R", "brows_L", "hair_front", "antennae", "hair_side_L", "hair_side_R"]
+         "skirt", "wave_upper", "think_upper", "shawl", "ear_R", "ear_L", "face", "mouth", "mouth_open", "eyewhite_R", "eyewhite_L", "iris_R", "iris_L", "lash_R",
+         "lash_L", "eye_closed_R", "eye_closed_L", "brows_R", "brows_L", "hair_front", "antennae", "wave_fore", "think_fore", "hair_side_L", "hair_side_R"]
 assert set(ORDER) == set(L), set(L) ^ set(ORDER)
 Path("art-src/layers").mkdir(parents=True, exist_ok=True)
 for name in ORDER:
@@ -272,7 +290,7 @@ def comp(hide):
     return c
 
 
-rest = {"mouth_open", "eye_closed_R", "eye_closed_L"}
+rest = {"mouth_open", "eye_closed_R", "eye_closed_L", "wave_upper", "wave_fore", "think_upper", "think_fore"}
 ref = Image.new("RGBA", SIZE, (128, 128, 128, 255))
 ref.alpha_composite(Image.fromarray(sheet))
 shut = {"mouth", "lash_R", "lash_L", "iris_R", "iris_L", "eyewhite_R", "eyewhite_L"}
